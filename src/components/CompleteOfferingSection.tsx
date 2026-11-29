@@ -47,6 +47,17 @@ const PATHWAYS = [
     gradient: "from-white via-sky-50/45 to-soft-sage/25",
     badgeBg: "bg-sage-700 text-white",
   },
+  {
+    badge: "Membership · Recurring",
+    title: "THE GROWTH CIRCLE",
+    href: "/articles/the-growth-circle",
+    subtitle: "Belong. Participate. Keep Growing.",
+    description:
+      "Our signature recurring membership community with live sessions, guided discussions, monthly challenges, and lasting connection.",
+    tags: ["Live Sessions", "Community", "Growth Challenges", "Continued Connection"],
+    gradient: "from-white via-amber-50/50 to-orange-50/30",
+    badgeBg: "bg-amber-700 text-white",
+  },
 ];
 
 const EXPERIENCES = [
@@ -129,10 +140,10 @@ export default function CompleteOfferingSection() {
             <span>Our Complete Offering</span>
           </div>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold text-dark-charcoal tracking-tight">
-            Three Signature Growth Pathways
+            Our Signature Growth Pathways &amp; The Growth Circle
           </h2>
           <p className="text-sm sm:text-base text-dark-charcoal/75 leading-relaxed">
-            Structured programmes designed for teenagers, adults, shy children, and diverse abilities—choose group interaction, private one-to-one, or the complete journey.
+            Structured programmes and ongoing membership community designed for teenagers, adults, shy children, and diverse abilities—choose group interaction, private one-to-one, or the complete journey.
           </p>
           <div className="pt-1">
             <Link
@@ -145,16 +156,16 @@ export default function CompleteOfferingSection() {
           </div>
         </div>
 
-        {/* 1. THREE SIGNATURE GROWTH PATHWAYS (Mobile: Horizontal Scroll | Desktop: 3-Col Grid) */}
+        {/* 1. SIGNATURE GROWTH PATHWAYS & THE GROWTH CIRCLE (Mobile: Horizontal Scroll | Desktop: 4-Col Grid) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between md:hidden text-xs font-medium text-dark-charcoal/60 px-1">
-            <span>Swipe to explore pathways</span>
+            <span>Swipe to explore pathways &amp; membership</span>
             <span className="inline-flex items-center gap-1 text-muted-green font-semibold">
-              Scroll <ChevronRight className="w-3.5 h-3.5" />
+              Swipe Left / Right <ChevronRight className="w-3.5 h-3.5" />
             </span>
           </div>
 
-          <div className="flex md:grid md:grid-cols-3 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
             {PATHWAYS.map((item) => (
               <Link
                 key={item.title}

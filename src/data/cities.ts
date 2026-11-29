@@ -18,7 +18,10 @@ export interface CityData {
   nearbyCitySlugs: string[];
 }
 
+import { INDIAN_CITIES_DATA } from "./indianCities";
+
 export const CITIES_DATA: CityData[] = [
+  ...INDIAN_CITIES_DATA,
   // ================= UNITED STATES =================
   {
     slug: "new-york",
@@ -730,7 +733,8 @@ export function getCityBySlug(countrySlug: string, citySlug: string): CityData |
         (countrySlug === "uk" && c.countrySlug === "united-kingdom") ||
         (countrySlug === "ca" && c.countrySlug === "canada") ||
         (countrySlug === "au" && c.countrySlug === "australia") ||
-        (countrySlug === "ae" && c.countrySlug === "uae")) &&
+        (countrySlug === "ae" && c.countrySlug === "uae") ||
+        (countrySlug === "in" && c.countrySlug === "india")) &&
       c.slug === citySlug
   );
 }
@@ -743,6 +747,7 @@ export function getCitiesByCountry(countrySlug: string): CityData[] {
       (countrySlug === "uk" && c.countrySlug === "united-kingdom") ||
       (countrySlug === "ca" && c.countrySlug === "canada") ||
       (countrySlug === "au" && c.countrySlug === "australia") ||
-      (countrySlug === "ae" && c.countrySlug === "uae")
+      (countrySlug === "ae" && c.countrySlug === "uae") ||
+      (countrySlug === "in" && c.countrySlug === "india")
   );
 }

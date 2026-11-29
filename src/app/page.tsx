@@ -145,8 +145,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Emotional Photography & Floating Social Proof */}
-            <div className="lg:col-span-5 flex justify-center w-full">
+            {/* Right Emotional Photography & Floating Social Proof (Desktop / Laptop Only, Hidden on Mobile) */}
+            <div className="hidden lg:flex lg:col-span-5 justify-center w-full">
               <div className="relative w-full max-w-md">
                 {/* Main Card */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-4/3 sm:aspect-square w-full">
@@ -206,17 +206,21 @@ export default function HomePage() {
       </section>
 
       {/* ========================================================= */}
-      {/* 1.5 THE INNER COMPASS 23 JOURNEY SECTION                  */}
+      {/* 2. WHAT ARE YOU GOING THROUGH? (Support Categories)       */}
+      {/* ========================================================= */}
+      <div id="categories-section" className="scroll-mt-16">
+        <SupportCategoriesSection />
+      </div>
+
+      {/* ========================================================= */}
+      {/* 3. THE INNER COMPASS 23 JOURNEY (Placed Below Categories)  */}
       {/* ========================================================= */}
       <InnerCompassSection />
 
       {/* ========================================================= */}
-      {/* 2. SUPPORT CATEGORIES (What You Can Talk About)           */}
+      {/* 4. COMPLETE OFFERING & SIGNATURE PATHWAYS                 */}
       {/* ========================================================= */}
-      <div id="categories-section" className="scroll-mt-16">
-        <SupportCategoriesSection />
       <CompleteOfferingSection />
-      </div>
 
       {/* ========================================================= */}
       {/* 4. FEATURED SEO ARTICLES (Magazine Style)                 */}
@@ -245,7 +249,7 @@ export default function HomePage() {
                 <span>Local Timezones &amp; Active Listening Hubs</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-dark-charcoal">
-                Available in 50+ Cities Across the US &amp; Worldwide
+                Available in 60+ Cities Across India, the US &amp; Worldwide
               </h2>
               <p className="text-xs sm:text-sm text-dark-charcoal/70 max-w-xl">
                 Connect with an attentive human listener in your local timezone. 100% confidential, remote via WhatsApp.
@@ -255,12 +259,84 @@ export default function HomePage() {
               href="/locations"
               className="text-xs font-semibold text-muted-green hover:underline inline-flex items-center gap-1 shrink-0"
             >
-              <span>Explore All Global Cities</span>
+              <span>Explore All 60+ Global Cities</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <Link
+              href="/locations/india/delhi"
+              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+            >
+              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
+                Delhi NCR
+              </div>
+              <div className="text-[11px] text-dark-charcoal/50">
+                IST &bull; Career &amp; Stress
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/india/mumbai"
+              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+            >
+              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
+                Mumbai
+              </div>
+              <div className="text-[11px] text-dark-charcoal/50">
+                IST &bull; Late-Night Venting
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/india/bengaluru"
+              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+            >
+              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
+                Bengaluru
+              </div>
+              <div className="text-[11px] text-dark-charcoal/50">
+                IST &bull; Tech Burnout
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/india/hyderabad"
+              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+            >
+              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
+                Hyderabad
+              </div>
+              <div className="text-[11px] text-dark-charcoal/50">
+                IST &bull; Life Transitions
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/india/pune"
+              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+            >
+              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
+                Pune
+              </div>
+              <div className="text-[11px] text-dark-charcoal/50">
+                IST &bull; Empathy &amp; Clarity
+              </div>
+            </Link>
+
+            <Link
+              href="/locations/india/chennai"
+              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+            >
+              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
+                Chennai
+              </div>
+              <div className="text-[11px] text-dark-charcoal/50">
+                IST &bull; Relationships
+              </div>
+            </Link>
+
             <Link
               href="/locations/united-states/new-york"
               className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
@@ -270,78 +346,6 @@ export default function HomePage() {
               </div>
               <div className="text-[11px] text-dark-charcoal/50">
                 EST &bull; Late-Night Venting
-              </div>
-            </Link>
-
-            <Link
-              href="/locations/united-states/los-angeles"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                Los Angeles, CA
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                PST &bull; Career &amp; Breakups
-              </div>
-            </Link>
-
-            <Link
-              href="/locations/united-states/chicago"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                Chicago, IL
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                CST &bull; Divorce &amp; Loneliness
-              </div>
-            </Link>
-
-            <Link
-              href="/locations/united-states/miami"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                Miami, FL
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                EST &bull; 24/7 Anonymous Support
-              </div>
-            </Link>
-
-            <Link
-              href="/locations/united-states/san-francisco"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                San Francisco, CA
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                PST &bull; Startup Burnout &amp; Empathy
-              </div>
-            </Link>
-
-            <Link
-              href="/locations/united-states/seattle"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                Seattle, WA
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                PST &bull; Seasonal Blues
-              </div>
-            </Link>
-
-            <Link
-              href="/locations/united-states/boston"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                Boston, MA
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                EST &bull; Young Adult Support
               </div>
             </Link>
 

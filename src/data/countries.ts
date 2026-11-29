@@ -374,6 +374,95 @@ export const COUNTRIES_DATA: CountryData[] = [
       }
     ],
     emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. In a crisis in New Zealand, call or text 1737 or dial 111."
+  },
+  {
+    slug: "india",
+    shortCode: "in",
+    name: "India",
+    flag: "🇮🇳",
+    currency: "INR",
+    symbol: "₹",
+    timezones: ["IST (UTC+5:30)"],
+    heroImage: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Empathetic Human Emotional Support & Confidential Peer Listening Across India",
+    metaTitle: "Someone to Talk to Online in India — Emotional Support & Peer Listening | The Inner Compass 23",
+    metaDescription: "Feeling lonely, heartbroken, stressed, or misunderstood in India? Connect with a compassionate human listener. Real conversations, no judgment, 100% confidential via WhatsApp.",
+    intro: "From high-pressure corporate hubs in Delhi NCR, Bengaluru, and Mumbai to growing metropolitan centers across India, the emotional weight of loneliness, career stress, marital expectations, and heartbreak is often carried in silence. The Inner Compass 23 provides a confidential, empathetic human listener who truly understands without giving unsolicited lectures or cultural judgment.",
+    listeningExplanation: "The Inner Compass 23 offers non-clinical human peer listening and emotional companionship. We are not psychiatric doctors or medical clinicians. Our dedicated listeners provide an attentive, warm, and completely private space for everyday adults dealing with loneliness, breakups, marriage friction, anxiety, and emotional overwhelm.",
+    situations: [
+      "Isolation and loneliness while living away from hometown in Tier 1 metros",
+      "Late-night overthinking, insomnia, and mental restlessness",
+      "Heartbreak, silent grief, and breakups in modern dating",
+      "Marital stress, joint family friction, and divorce separation recovery",
+      "Tech and corporate burnout in high-demand startup environments",
+      "Feeling misunderstood and unable to share vulnerabilities with family or friends"
+    ],
+    tier1CitySlugs: [
+      "delhi",
+      "gurugram",
+      "noida",
+      "mumbai",
+      "bengaluru",
+      "hyderabad",
+      "chennai",
+      "pune",
+      "kolkata",
+      "ahmedabad"
+    ],
+    tier2CitySlugs: [
+      "jaipur",
+      "lucknow",
+      "chandigarh",
+      "indore",
+      "bhopal",
+      "surat",
+      "vadodara",
+      "nagpur",
+      "nashik",
+      "patna",
+      "ranchi",
+      "dehradun",
+      "kanpur",
+      "agra",
+      "varanasi",
+      "meerut",
+      "ludhiana",
+      "amritsar",
+      "jalandhar",
+      "kochi",
+      "coimbatore",
+      "mysuru",
+      "visakhapatnam",
+      "vijayawada",
+      "bhubaneswar",
+      "raipur",
+      "rajkot",
+      "jodhpur",
+      "udaipur",
+      "guwahati",
+      "thiruvananthapuram",
+      "gwalior",
+      "jabalpur",
+      "faridabad",
+      "ghaziabad",
+      "greater-noida"
+    ],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "How does The Inner Compass 23 work in India?",
+        a: "You select your city, share what you are going through, and our empathetic listening team connects with you directly for a private, confidential one-on-one WhatsApp conversation."
+      },
+      {
+        q: "Is the conversation confidential and judgment-free?",
+        a: "Yes, 100%. All conversations are private, encrypted, and handled with strict confidentiality. There is zero clinical labeling, unsolicited lecturing, or societal judgment."
+      },
+      {
+        q: "What timings and language support are available in India?",
+        a: "We operate across Indian Standard Time (IST) including late evening and midnight hours. Our listeners connect warmly in English, Hindi, and regional conversational contexts."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is a non-clinical human peer listening service. If you are experiencing an acute mental health crisis or require medical emergency assistance in India, please contact Tele-MANAS at 14416 or Vandrevala Foundation at +91 9999 666 555."
   }
 ];
 

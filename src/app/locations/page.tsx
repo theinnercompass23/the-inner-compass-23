@@ -31,19 +31,23 @@ export default function LocationsPage() {
     return matchesCountry && matchesSearch;
   });
 
+  const tier1Cities = filteredCities.filter((c) => c.tier === 1);
+  const tier2Cities = filteredCities.filter((c) => c.tier === 2);
+  const otherCities = filteredCities.filter((c) => c.tier !== 1 && c.tier !== 2);
+
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-sage/25 border border-soft-sage/40 text-xs font-semibold text-muted-green shadow-xs">
           <MapPin className="w-3.5 h-3.5" />
-          <span>Explore Cities Worldwide</span>
+          <span>Explore 60+ Cities Worldwide</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-dark-charcoal">
           City-Wise Human Emotional Support
         </h1>
         <p className="text-xs sm:text-sm text-dark-charcoal/70 leading-relaxed">
-          From bustling financial hubs like New York and London to coastal cities like Sydney and Vancouver, find confidential, remote human listening support tailored to your local timezone and pace of life.
+          From major Indian metropolitan hubs like Delhi NCR, Mumbai, and Bengaluru to international centers like New York and London, find confidential, remote human listening support tailored to your local timezone and pace of life.
         </p>
       </div>
 
@@ -95,45 +99,172 @@ export default function LocationsPage() {
         </div>
       </div>
 
-      {/* Cities Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredCities.map((city) => (
-          <Link
-            key={`${city.countrySlug}-${city.slug}`}
-            href={`/locations/${city.countrySlug}/${city.slug}`}
-            className="p-6 rounded-3xl bg-white/75 hover:bg-white backdrop-blur-xs border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-xl transition-all group block space-y-3"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="font-serif font-bold text-lg text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  {city.name}
-                </span>
-                <p className="text-[11px] text-dark-charcoal/50">
-                  {city.stateOrRegion}, {city.countryName}
+      {/* Selected Country Specific Notice for India */}
+      {selectedCountry === "india" && (
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-50/60 via-white to-soft-sage/20 border border-soft-sage/40 space-y-1.5">
+          <h2 className="font-serif font-bold text-base text-dark-charcoal flex items-center gap-2">
+            <span>🇮🇳</span>
+            <span>Indian Cities Directory &bull; Tier 1 &amp; Tier 2 Coverage</span>
+          </h2>
+          <p className="text-xs text-dark-charcoal/75 leading-relaxed">
+            Our active listening and life alchemist services are available across all major metropolitan and growth centers in India, operating in Indian Standard Time (IST) via private WhatsApp messaging.
+          </p>
+        </div>
+      )}
+
+      {/* Tier 1 Cities (Higher Visibility & Priority) */}
+      {tier1Cities.length > 0 && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between border-b border-soft-sage/30 pb-2">
+            <h2 className="font-serif font-bold text-xl text-dark-charcoal flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+              <span>Priority Tier 1 Metropolitan Cities</span>
+              <span className="text-xs font-normal text-dark-charcoal/60">({tier1Cities.length} Cities)</span>
+            </h2>
+            <span className="text-[11px] font-semibold text-muted-green uppercase tracking-wider hidden sm:inline">
+              Highest Service Availability
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tier1Cities.map((city) => (
+              <Link
+                key={`${city.countrySlug}-${city.slug}`}
+                href={`/locations/${city.countrySlug}/${city.slug}`}
+                className="p-6 rounded-3xl bg-white hover:bg-white backdrop-blur-xs border-2 border-soft-sage/50 hover:border-muted-green shadow-xs hover:shadow-xl transition-all group block space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="font-serif font-bold text-lg text-dark-charcoal group-hover:text-muted-green transition-colors">
+                      {city.name}
+                    </span>
+                    <p className="text-[11px] text-dark-charcoal/50">
+                      {city.stateOrRegion}, {city.countryName}
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-bold text-white bg-emerald-600 px-2.5 py-0.5 rounded-full shadow-2xs">
+                    Tier 1 Priority
+                  </span>
+                </div>
+
+                <p className="text-xs text-dark-charcoal/75 line-clamp-2 leading-relaxed">
+                  {city.intro}
                 </p>
-              </div>
-              <span className="text-[10px] font-semibold text-muted-green bg-soft-sage/20 px-2 py-0.5 rounded-full">
-                Tier {city.tier}
-              </span>
-            </div>
 
-            <p className="text-xs text-dark-charcoal/75 line-clamp-2 leading-relaxed">
-              {city.intro}
-            </p>
+                <div className="pt-2 border-t border-soft-sage/20 flex items-center justify-between text-xs">
+                  <span className="text-[11px] text-dark-charcoal/60 flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-muted-green" />
+                    <span className="truncate max-w-[140px]">{city.timezone.split("(")[0]}</span>
+                  </span>
+                  <span className="font-semibold text-muted-green flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span>View City Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
-            <div className="pt-2 border-t border-soft-sage/20 flex items-center justify-between text-xs">
-              <span className="text-[11px] text-dark-charcoal/60 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-muted-green" />
-                <span className="truncate max-w-[140px]">{city.timezone.split("(")[0]}</span>
-              </span>
-              <span className="font-semibold text-muted-green flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                <span>View City</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
+      {/* Tier 2 Cities */}
+      {tier2Cities.length > 0 && (
+        <div className="space-y-4 pt-6">
+          <div className="flex items-center justify-between border-b border-soft-sage/30 pb-2">
+            <h2 className="font-serif font-bold text-xl text-dark-charcoal flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-muted-green/60 inline-block" />
+              <span>Tier 2 Regional &amp; Growth Hubs</span>
+              <span className="text-xs font-normal text-dark-charcoal/60">({tier2Cities.length} Cities)</span>
+            </h2>
+            <span className="text-[11px] font-semibold text-dark-charcoal/50 uppercase tracking-wider hidden sm:inline">
+              100% Online via WhatsApp
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tier2Cities.map((city) => (
+              <Link
+                key={`${city.countrySlug}-${city.slug}`}
+                href={`/locations/${city.countrySlug}/${city.slug}`}
+                className="p-6 rounded-3xl bg-white/75 hover:bg-white backdrop-blur-xs border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-xl transition-all group block space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="font-serif font-bold text-lg text-dark-charcoal group-hover:text-muted-green transition-colors">
+                      {city.name}
+                    </span>
+                    <p className="text-[11px] text-dark-charcoal/50">
+                      {city.stateOrRegion}, {city.countryName}
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-dark-charcoal/70 bg-soft-sage/25 px-2 py-0.5 rounded-full">
+                    Tier 2
+                  </span>
+                </div>
+
+                <p className="text-xs text-dark-charcoal/75 line-clamp-2 leading-relaxed">
+                  {city.intro}
+                </p>
+
+                <div className="pt-2 border-t border-soft-sage/20 flex items-center justify-between text-xs">
+                  <span className="text-[11px] text-dark-charcoal/60 flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-muted-green" />
+                    <span className="truncate max-w-[140px]">{city.timezone.split("(")[0]}</span>
+                  </span>
+                  <span className="font-semibold text-muted-green flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span>View City Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Other Cities (Tier 3 or unclassified if any) */}
+      {otherCities.length > 0 && (
+        <div className="space-y-4 pt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {otherCities.map((city) => (
+              <Link
+                key={`${city.countrySlug}-${city.slug}`}
+                href={`/locations/${city.countrySlug}/${city.slug}`}
+                className="p-6 rounded-3xl bg-white/75 hover:bg-white backdrop-blur-xs border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-xl transition-all group block space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="font-serif font-bold text-lg text-dark-charcoal group-hover:text-muted-green transition-colors">
+                      {city.name}
+                    </span>
+                    <p className="text-[11px] text-dark-charcoal/50">
+                      {city.stateOrRegion}, {city.countryName}
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-muted-green bg-soft-sage/20 px-2 py-0.5 rounded-full">
+                    Tier {city.tier}
+                  </span>
+                </div>
+
+                <p className="text-xs text-dark-charcoal/75 line-clamp-2 leading-relaxed">
+                  {city.intro}
+                </p>
+
+                <div className="pt-2 border-t border-soft-sage/20 flex items-center justify-between text-xs">
+                  <span className="text-[11px] text-dark-charcoal/60 flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-muted-green" />
+                    <span className="truncate max-w-[140px]">{city.timezone.split("(")[0]}</span>
+                  </span>
+                  <span className="font-semibold text-muted-green flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    <span>View City</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {filteredCities.length === 0 && (
         <div className="text-center py-12 p-8 rounded-3xl bg-white/70 border border-soft-sage/40 space-y-3">

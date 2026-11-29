@@ -37,7 +37,7 @@ export default function CountriesSection({
             href="/countries"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-green hover:text-dark-charcoal transition-colors group cursor-pointer"
           >
-            <span>View All Countries &bull; 10 Hubs</span>
+            <span>View All Countries &bull; {COUNTRIES_DATA.length} Hubs</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         )}

@@ -88,7 +88,7 @@ const COURSES = [
     pricingNote: "*Pricing coming soon, contact us for further queries",
   },
   {
-    id: "only-children",
+    id: "single-child",
     title: "Single Child",
     badge: "Peer Dynamics",
     description:
