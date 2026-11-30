@@ -211,7 +211,7 @@ export default function SupportTopicsPage() {
               Go to Contact Form
             </Link>
             <a
-              href="https://wa.me/918810381949?text=Hello%20The%20Inner%20Compass%2023%20Team%2C%20I%20would%20like%20to%20connect%20with%20someone%20to%20talk%20to."
+              href="https://wa.me/917022480055?text=Hello%20The%20Inner%20Compass%2023%20Team%2C%20I%20would%20like%20to%20connect%20with%20someone%20to%20talk%20to."
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all w-full sm:w-auto inline-flex items-center justify-center gap-2"

@@ -155,13 +155,13 @@ const jsonLd = {
       "description":
         "A private, safe, and confidential human emotional support and peer listening service for people navigating loneliness, heartbreak, separation, divorce, and personal struggles worldwide.",
       "email": "theinnercompass23.info@gmail.com",
-      "telephone": "+91-8810381949",
+      "telephone": "+91-7022480055",
       "founder": {
         "@id": "https://www.theinnercompass23.com/#founder"
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+91-8810381949",
+        "telephone": "+91-7022480055",
         "contactType": "customer support",
         "contactOption": "HearingImpairedSupported",
         "availableLanguage": ["English", "Hindi"],

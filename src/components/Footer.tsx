@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Heart, ChevronDown } from "lucide-react";
+import { Heart, ChevronDown, Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import RegionSelector from "@/components/RegionSelector";
 
@@ -78,9 +78,9 @@ export default function Footer() {
             <p className="text-dark-charcoal/70 leading-relaxed max-w-sm">
               &ldquo;Sometimes, you just need someone to listen.&rdquo; A private, safe, and confidential human emotional support service for anyone navigating loneliness, separation, divorce, heartbreak, or grief.
             </p>
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-3">
               <a
-                href="https://wa.me/918810381949"
+                href="https://wa.me/917022480055"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs text-dark-charcoal/80 inline-flex items-center gap-2 hover:text-[#25D366] transition-colors"
@@ -88,7 +88,15 @@ export default function Footer() {
                 <span className="w-5 h-5 rounded-full bg-[#25D366] flex items-center justify-center shadow-xs">
                   <WhatsAppIcon className="w-3 h-3" color="#FFFFFF" />
                 </span>
-                <span className="font-semibold">Chat with Us on WhatsApp</span>
+                <span className="font-semibold">WhatsApp: +91 7022480055</span>
+              </a>
+
+              <a
+                href="tel:+917022480055"
+                className="text-xs text-dark-charcoal/80 inline-flex items-center gap-1.5 hover:text-emerald-700 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-muted-green" />
+                <span className="font-semibold">Call: +91 7022480055</span>
               </a>
             </div>
             <div className="pt-2">

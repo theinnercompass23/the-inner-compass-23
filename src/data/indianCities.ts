@@ -27,7 +27,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Delhi?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Delhi?",
@@ -71,7 +71,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Gurugram?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Gurugram?",
@@ -114,7 +114,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Noida?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Noida?",
@@ -157,7 +157,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Mumbai?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Mumbai?",
@@ -200,7 +200,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Bengaluru?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Bengaluru?",
@@ -243,7 +243,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Hyderabad?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Hyderabad?",
@@ -286,7 +286,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Chennai?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Chennai?",
@@ -329,7 +329,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Pune?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Pune?",
@@ -372,7 +372,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Kolkata?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Kolkata?",
@@ -415,7 +415,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Ahmedabad?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Ahmedabad?",
@@ -458,7 +458,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Jaipur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Jaipur?",
@@ -501,7 +501,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Lucknow?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Lucknow?",
@@ -544,7 +544,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Chandigarh?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Chandigarh?",
@@ -587,7 +587,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Indore?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Indore?",
@@ -630,7 +630,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Bhopal?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Bhopal?",
@@ -673,7 +673,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Surat?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Surat?",
@@ -716,7 +716,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Vadodara?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Vadodara?",
@@ -759,7 +759,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Nagpur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Nagpur?",
@@ -802,7 +802,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Nashik?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Nashik?",
@@ -845,7 +845,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Patna?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Patna?",
@@ -888,7 +888,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Ranchi?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Ranchi?",
@@ -931,7 +931,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Dehradun?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Dehradun?",
@@ -974,7 +974,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Kanpur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Kanpur?",
@@ -1017,7 +1017,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Agra?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Agra?",
@@ -1060,7 +1060,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Varanasi?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Varanasi?",
@@ -1103,7 +1103,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Meerut?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Meerut?",
@@ -1146,7 +1146,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Ludhiana?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Ludhiana?",
@@ -1189,7 +1189,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Amritsar?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Amritsar?",
@@ -1232,7 +1232,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Jalandhar?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Jalandhar?",
@@ -1275,7 +1275,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Kochi?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Kochi?",
@@ -1318,7 +1318,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Coimbatore?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Coimbatore?",
@@ -1361,7 +1361,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Mysuru?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Mysuru?",
@@ -1404,7 +1404,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Visakhapatnam?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Visakhapatnam?",
@@ -1447,7 +1447,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Vijayawada?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Vijayawada?",
@@ -1490,7 +1490,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Bhubaneswar?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Bhubaneswar?",
@@ -1533,7 +1533,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Raipur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Raipur?",
@@ -1576,7 +1576,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Rajkot?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Rajkot?",
@@ -1619,7 +1619,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Jodhpur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Jodhpur?",
@@ -1662,7 +1662,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Udaipur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Udaipur?",
@@ -1705,7 +1705,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Guwahati?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Guwahati?",
@@ -1748,7 +1748,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Thiruvananthapuram?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Thiruvananthapuram?",
@@ -1791,7 +1791,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Gwalior?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Gwalior?",
@@ -1834,7 +1834,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Jabalpur?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Jabalpur?",
@@ -1877,7 +1877,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Faridabad?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Faridabad?",
@@ -1920,7 +1920,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Ghaziabad?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Ghaziabad?",
@@ -1963,7 +1963,7 @@ export const INDIAN_CITIES_DATA: CityData[] = [
     "faqs": [
       {
         "q": "How can I talk to someone anonymously in Greater Noida?",
-        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 8810381949). You do not need to share identifying personal details."
+        "a": "You can book through our simple online form or message us directly on WhatsApp (+91 7022480055). You do not need to share identifying personal details."
       },
       {
         "q": "Is this service different from clinical psychiatry in Greater Noida?",

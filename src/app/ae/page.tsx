@@ -78,7 +78,7 @@ export default function UnitedArabEmiratesPage() {
     },
     {
       q: "How does the WhatsApp connection work in the UAE?",
-      a: "WhatsApp text messaging works smoothly throughout the UAE. When you submit your request, our team connects with you directly on WhatsApp (+91 8810381949) for a focused 1-on-1 private messaging conversation.",
+      a: "WhatsApp text messaging works smoothly throughout the UAE. When you submit your request, our team connects with you directly on WhatsApp (+91 7022480055) for a focused 1-on-1 private messaging conversation.",
     },
     {
       q: "Is this a medical or psychiatric service?",

@@ -28,7 +28,7 @@ export default function EmotionalSupportIndiaPage() {
       readTime="5 min read"
       introParagraphs={[
         "Modern life in Indian metropolitan cities like Bangalore, Mumbai, Delhi-NCR, Pune, and Hyderabad has brought immense opportunity, but also unprecedented loneliness. Millions of young professionals and students move away from their hometowns, living alone in compact flats and working grueling hours.",
-        "When the workday ends and the silence takes over, the lack of authentic human connection can feel unbearable. The Inner Compass 23 bridges this gap by providing an accessible, immediate human listener directly on WhatsApp (+91 8810381949).",
+        "When the workday ends and the silence takes over, the lack of authentic human connection can feel unbearable. The Inner Compass 23 bridges this gap by providing an accessible, immediate human listener directly on WhatsApp (+91 7022480055).",
       ]}
       hindiHinglishNote="भारत में रहकर जब अकेलापन घेर ले ('Dil ki baat karne ke liye koi chahiye'), तो हमारी टीम आपके साथ है। अपनी पसंदीदा भाषा हिंदी या अंग्रेजी में खुलकर बात करें।"
       keySections={[

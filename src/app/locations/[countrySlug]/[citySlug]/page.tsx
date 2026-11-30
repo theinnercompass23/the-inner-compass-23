@@ -15,7 +15,13 @@ import {
   CityData,
 } from "@/data/cities";
 import { getCountryBySlug } from "@/data/countries";
-import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
+  CALL_DISPLAY,
+  CALL_NUMBER,
+  buildDirectWhatsAppUrl,
+} from "@/lib/constants";
 import {
   MapPin,
   Clock,
@@ -31,6 +37,7 @@ import {
   MessageCircle,
   Users,
   Compass,
+  Phone,
 } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -205,11 +212,17 @@ export default async function CityPage({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-10">
             <div className="flex-1 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-sage/25 border border-soft-sage/40 text-xs font-semibold text-muted-green shadow-xs">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>
-                  {city.name}, {city.stateOrRegion} &bull; {city.countryName}
-                </span>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-sage/25 border border-soft-sage/40 text-xs font-semibold text-muted-green shadow-xs">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>
+                    {city.name}, {city.stateOrRegion} &bull; {city.countryName}
+                  </span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-soft-sage/40 text-[11px] font-medium text-dark-charcoal/70">
+                  <BookOpen className="w-3 h-3 text-muted-green" />
+                  <span>Verified City Editorial Article</span>
+                </div>
               </div>
 
               {/* H1 */}
@@ -223,7 +236,7 @@ export default async function CityPage({
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                 <a
                   href="#support-form"
                   className="px-6 py-3 rounded-full bg-dark-charcoal hover:bg-black text-warm-white text-xs sm:text-sm font-semibold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
@@ -240,7 +253,14 @@ export default async function CityPage({
                   className="px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <WhatsAppIcon className="w-4 h-4" color="#FFFFFF" />
-                  <span>Chat on WhatsApp</span>
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
+                <a
+                  href={`tel:${CALL_NUMBER}`}
+                  className="px-5 py-3 rounded-full bg-white hover:bg-light-beige/60 text-dark-charcoal border border-soft-sage/50 text-xs sm:text-sm font-semibold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <Phone className="w-4 h-4 text-emerald-600" />
+                  <span>Call: {CALL_DISPLAY}</span>
                 </a>
               </div>
 

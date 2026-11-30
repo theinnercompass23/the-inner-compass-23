@@ -57,7 +57,7 @@ export const COUNTRIES_DATA: CountryData[] = [
       },
       {
         q: "How does the WhatsApp conversation work?",
-        a: "After you submit your request, our coordinator connects with you on WhatsApp (+91 8810381949). You will be paired with a dedicated human listener for a private, encrypted 1-on-1 chat."
+        a: "After you submit your request, our coordinator connects with you on WhatsApp (+91 7022480055). You will be paired with a dedicated human listener for a private, encrypted 1-on-1 chat."
       },
       {
         q: "Is The Inner Compass 23 an emergency crisis hotline?",

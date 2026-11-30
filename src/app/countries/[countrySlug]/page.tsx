@@ -12,7 +12,13 @@ import {
 } from "@/data/countries";
 import { getCitiesByCountry } from "@/data/cities";
 import { FEATURED_ARTICLES } from "@/data/articles";
-import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
+import {
+  WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
+  CALL_DISPLAY,
+  CALL_NUMBER,
+  buildDirectWhatsAppUrl,
+} from "@/lib/constants";
 import {
   MapPin,
   Clock,
@@ -25,6 +31,7 @@ import {
   CheckCircle2,
   Sparkles,
   BookOpen,
+  Phone,
 } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -171,7 +178,7 @@ export default async function CountryPage({
                 {country.intro}
               </p>
 
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                 <a
                   href="#support-form"
                   className="px-6 py-3 rounded-full bg-dark-charcoal hover:bg-black text-warm-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer"
@@ -188,7 +195,14 @@ export default async function CountryPage({
                   className="px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <WhatsAppIcon className="w-4 h-4" color="#FFFFFF" />
-                  <span>Chat on WhatsApp</span>
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
+                <a
+                  href={`tel:${CALL_NUMBER}`}
+                  className="px-5 py-3 rounded-full bg-white hover:bg-light-beige/60 text-dark-charcoal border border-soft-sage/50 text-xs sm:text-sm font-semibold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
+                >
+                  <Phone className="w-4 h-4 text-emerald-600" />
+                  <span>Call: {CALL_DISPLAY}</span>
                 </a>
               </div>
 

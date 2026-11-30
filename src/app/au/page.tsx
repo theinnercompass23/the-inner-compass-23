@@ -100,7 +100,7 @@ export default function AustraliaPage() {
     },
     {
       q: "How does the WhatsApp conversation work?",
-      a: "After you submit your request, our coordinator connects with you on WhatsApp (+91 8810381949). You can chat privately with a dedicated human listener who gives you their full, undivided attention.",
+      a: "After you submit your request, our coordinator connects with you on WhatsApp (+91 7022480055). You can chat privately with a dedicated human listener who gives you their full, undivided attention.",
     },
   ];
 

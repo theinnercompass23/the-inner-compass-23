@@ -146,7 +146,7 @@ export default function UnitedStatesPage() {
     },
     {
       q: "How does the WhatsApp conversation work?",
-      a: "When you submit your request, you are connected directly to our support team on WhatsApp (+91 8810381949). You speak with an attentive human listener in a private, encrypted 1-on-1 chat. You can share your story at your own pace.",
+      a: "When you submit your request, you are connected directly to our support team on WhatsApp (+91 7022480055). You speak with an attentive human listener in a private, encrypted 1-on-1 chat. You can share your story at your own pace.",
     },
   ];
 

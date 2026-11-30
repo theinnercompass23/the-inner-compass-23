@@ -95,7 +95,7 @@ const counselingSchema = {
         "name": "The Inner Compass 23",
         "url": "https://www.theinnercompass23.com",
         "logo": "https://www.theinnercompass23.com/the-inner-compass-logo.png",
-        "telephone": "+91-8810381949",
+        "telephone": "+91-7022480055",
         "founder": {
           "@type": "Person",
           "name": "Dr. Aarti Aggarwal, MPT",
@@ -110,7 +110,7 @@ const counselingSchema = {
         "serviceUrl": "https://www.theinnercompass23.com/counseling",
         "servicePhone": {
           "@type": "ContactPoint",
-          "telephone": "+91-8810381949",
+          "telephone": "+91-7022480055",
           "contactType": "counseling support"
         }
       },

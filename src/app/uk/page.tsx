@@ -96,7 +96,7 @@ export default function UnitedKingdomPage() {
     },
     {
       q: "How do I connect on WhatsApp?",
-      a: "Simply submit your details and preferred time slot using our form. You will be connected directly to our support coordinator on WhatsApp (+91 8810381949), where a friendly, respectful listener will welcome you.",
+      a: "Simply submit your details and preferred time slot using our form. You will be connected directly to our support coordinator on WhatsApp (+91 7022480055), where a friendly, respectful listener will welcome you.",
     },
     {
       q: "Is The Inner Compass 23 an emergency crisis service?",

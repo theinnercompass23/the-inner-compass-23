@@ -162,7 +162,7 @@ export default function AiFaqSection({
             </p>
           </div>
           <a
-            href="https://wa.me/918810381949?text=Hello%2C%20I%20would%20like%20to%20connect%20with%20someone%20to%20talk%20to%20for%20emotional%20support."
+            href="https://wa.me/917022480055?text=Hello%2C%20I%20would%20like%20to%20connect%20with%20someone%20to%20talk%20to%20for%20emotional%20support."
             target="_blank"
             rel="noopener noreferrer"
             className="px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-semibold shadow-xs transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-2 shrink-0"

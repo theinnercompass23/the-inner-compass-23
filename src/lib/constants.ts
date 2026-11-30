@@ -1,7 +1,7 @@
-export const WHATSAPP_NUMBER = "918810381949";
-export const WHATSAPP_DISPLAY = "+91 8810381949";
-export const CALL_NUMBER = "+918810381949";
-export const CALL_DISPLAY = "+91 8810381949";
+export const WHATSAPP_NUMBER = "917022480055";
+export const WHATSAPP_DISPLAY = "+91 7022480055";
+export const CALL_NUMBER = "+917022480055";
+export const CALL_DISPLAY = "+91 7022480055";
 export const buildDirectCallUrl = () => `tel:${CALL_NUMBER}`;
 
 export interface CategoryDefinition {
