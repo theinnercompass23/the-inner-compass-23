@@ -292,24 +292,25 @@ export default function CompleteOfferingSection() {
         {/* Highlighted Centered Children & Youth Support Banner (S.C.O.U.T) - Right Above Box 2 */}
         <div className="pt-6 sm:pt-8 pb-4 flex flex-col items-center justify-center w-full">
           <div className="flex items-center justify-center gap-2 mb-3.5">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-900 text-xs font-bold uppercase tracking-wider shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 border border-amber-300/90 text-amber-950 text-xs font-bold uppercase tracking-wider shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Featured Highlight &bull; S.C.O.U.T Children Support</span>
+              <span>Special Highlight &bull; S.C.O.U.T Children &amp; Youth Support</span>
             </span>
           </div>
 
           <Link
             href="/support-for-children"
-            className="w-full max-w-5xl rounded-[2.5rem] p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-[#eff7f2] via-[#f5fbf7] to-[#fbf8ed] border-2 border-[#a8c9b3]/85 hover:border-[#3d6554] shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group block text-center cursor-pointer relative overflow-hidden ring-4 ring-amber-400/25 hover:ring-amber-400/40"
+            className="w-full max-w-5xl rounded-[2.5rem] p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-[#FFF9F3] via-[#FFF3E6] to-[#FEEAD3] border-2 border-amber-300/85 hover:border-amber-500 shadow-[0_12px_45px_-8px_rgba(217,119,6,0.18)] hover:shadow-[0_20px_55px_-8px_rgba(217,119,6,0.28)] hover:-translate-y-1.5 transition-all duration-300 group block text-center cursor-pointer relative overflow-hidden ring-4 ring-amber-400/25 hover:ring-amber-400/45"
           >
-            {/* Rich warm golden/amber glow on top right and soft emerald on bottom left */}
-            <div className="absolute -top-16 -right-16 w-80 h-80 bg-amber-200/45 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-emerald-200/35 rounded-full blur-3xl pointer-events-none" />
+            {/* Rich warm golden/amber glow on top right and soft orange on bottom left */}
+            <div className="absolute -top-16 -right-16 w-80 h-80 bg-amber-300/35 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-orange-300/30 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-200/20 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 space-y-5">
               {/* Highlight Badge & S.C.O.U.T Emblem */}
               <div className="flex items-center justify-center gap-3">
-                <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#b2cfba] bg-white p-0.5 shadow-xs">
+                <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-amber-300 bg-white p-0.5 shadow-xs">
                   <Image
                     src="/scl/scout-logo-clean.png"
                     alt="S.C.O.U.T Logo"
@@ -318,40 +319,41 @@ export default function CompleteOfferingSection() {
                     className="object-contain"
                   />
                 </div>
-                <div className="inline-flex items-center px-4 sm:px-5 py-1.5 rounded-full bg-[#3d6554] text-white text-xs sm:text-xs font-semibold uppercase tracking-wider shadow-xs">
+                <div className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-full bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs sm:text-xs font-bold uppercase tracking-wider shadow-sm">
+                  <Sparkles className="w-3 h-3 text-amber-200" />
                   <span>S.C.O.U.T &bull; CHILDREN &amp; YOUTH SUPPORT</span>
                 </div>
               </div>
 
               {/* Title */}
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#142d24] group-hover:text-[#2d5746] transition-colors leading-[1.2] max-w-3xl mx-auto">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#2A180E] group-hover:text-[#B45309] transition-colors leading-[1.2] max-w-3xl mx-auto">
                 S.C.O.U.T: Helping Every Child Find Their Voice and Their Place
               </h3>
 
               {/* Description */}
-              <p className="text-sm sm:text-base text-[#243c33]/85 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4E3424]/90 max-w-2xl mx-auto leading-relaxed">
                 Dedicated support for shy, introverted, single, and specially-abled children to overcome loneliness, develop confident communication, and build meaningful peer friendships.
               </p>
 
               {/* Specialized Cohort Tags */}
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
+                <span className="px-4 py-2 rounded-full bg-white/95 text-[#4E3424] border border-amber-200/90 text-xs sm:text-sm font-medium shadow-2xs group-hover:border-amber-400 group-hover:bg-amber-50/70 transition-colors">
                   Social Skills Training
                 </span>
-                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
+                <span className="px-4 py-2 rounded-full bg-white/95 text-[#4E3424] border border-amber-200/90 text-xs sm:text-sm font-medium shadow-2xs group-hover:border-amber-400 group-hover:bg-amber-50/70 transition-colors">
                   Feeling Shy (Introvert)
                 </span>
-                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
+                <span className="px-4 py-2 rounded-full bg-white/95 text-[#4E3424] border border-amber-200/90 text-xs sm:text-sm font-medium shadow-2xs group-hover:border-amber-400 group-hover:bg-amber-50/70 transition-colors">
                   Single Child
                 </span>
-                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
+                <span className="px-4 py-2 rounded-full bg-white/95 text-[#4E3424] border border-amber-200/90 text-xs sm:text-sm font-medium shadow-2xs group-hover:border-amber-400 group-hover:bg-amber-50/70 transition-colors">
                   Specially Abled Loneliness
                 </span>
               </div>
 
               {/* Action Button */}
               <div className="pt-3 flex justify-center">
-                <span className="inline-flex items-center gap-2.5 px-8 py-3.5 sm:px-9 sm:py-4 rounded-full text-sm sm:text-base font-semibold bg-[#172535] group-hover:bg-black text-white shadow-lg group-hover:shadow-xl transition-all">
+                <span className="inline-flex items-center gap-2.5 px-8 py-3.5 sm:px-9 sm:py-4 rounded-full text-sm sm:text-base font-bold bg-gradient-to-r from-[#D97706] via-[#EA580C] to-[#C2410C] group-hover:from-[#B45309] group-hover:via-[#D97706] group-hover:to-[#9A3412] text-white shadow-lg shadow-orange-900/15 group-hover:shadow-xl group-hover:shadow-orange-900/25 transition-all">
                   <span>Explore S.C.O.U.T for Children</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </span>
