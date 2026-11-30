@@ -200,14 +200,19 @@ export default function SupportForChildrenClient() {
       {/* Spacer for Fixed Header so content is never covered */}
       <div className="h-[68px] sm:h-[78px]" aria-hidden="true" />
 
-      {/* 2. HERO SECTION: "Build real world confidence." (Exact match to Section 3 of Odoo) */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden border-b border-[#23493E]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. HERO SECTION: "Build real world confidence." (Enhanced with Subtle Premium Warm Orange Accent) */}
+      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden border-b border-amber-200/40 bg-gradient-to-b from-[#FFFDF9] via-[#FFF8F0] to-[#FAF8F5]">
+        {/* Subtle warm orange ambient light */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-200/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-200/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left Content */}
             <div className="lg:col-span-6 space-y-6">
               {/* S.C.O.U.T Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FDE5C1] text-[#23493E] text-xs font-bold shadow-2xs border border-[#23493E]/15">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7C2D12] text-xs font-bold shadow-2xs border border-amber-300/80">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 <span>S.C.O.U.T &bull; Social Confidence Oration &amp; Unfolding Talents</span>
               </div>
 

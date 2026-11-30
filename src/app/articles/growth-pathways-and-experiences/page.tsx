@@ -435,19 +435,20 @@ export default function GrowthPathwaysArticlePage() {
         </section>
 
         {/* Section 5: S.C.O.U.T */}
-        <section id="scout-link" className="rounded-3xl bg-gradient-to-br from-white via-soft-sage/20 to-amber-50/40 border-2 border-muted-green/35 p-6 sm:p-8 space-y-4 scroll-mt-24">
-          <span className="inline-block px-3 py-1 rounded-full bg-muted-green text-white text-xs font-bold uppercase tracking-wider">
-            Children &amp; Youth Wing
+        <section id="scout-link" className="rounded-3xl bg-gradient-to-br from-[#FFF9F3] via-[#FFF3E6] to-[#FEEAD3] border-2 border-amber-300/85 p-6 sm:p-8 space-y-4 scroll-mt-24 shadow-[0_8px_30px_-6px_rgba(217,119,6,0.15)] ring-4 ring-amber-400/20">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs font-bold uppercase tracking-wider shadow-xs">
+            <Sparkles className="w-3 h-3 text-amber-200" />
+            <span>Special Highlight &bull; Children &amp; Youth Wing</span>
           </span>
-          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-dark-charcoal">
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2A180E]">
             5. S.C.O.U.T — Helping Every Child Find Their Voice
           </h2>
-          <p className="text-sm sm:text-base text-dark-charcoal/80 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#4E3424]/90 leading-relaxed">
             For shy, introverted, single child, and specially-abled learners, our <strong>S.C.O.U.T</strong> (Social Confidence Oration &amp; Unfolding Talents) wing translates these same principles into age-appropriate, supportive sessions.
           </p>
           <Link
             href="/support-for-children"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark-charcoal hover:bg-black text-white text-xs sm:text-sm font-semibold transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D97706] via-[#EA580C] to-[#C2410C] hover:from-[#B45309] hover:via-[#D97706] hover:to-[#9A3412] text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-900/15 hover:shadow-lg transition-all"
           >
             <span>Explore S.C.O.U.T for Children</span>
             <ArrowRight className="w-4 h-4" />
