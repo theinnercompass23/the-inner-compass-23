@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ShieldCheck, Sparkles, ArrowRight, Users, Smile } from "lucide-react";
 
 interface CategoryCard {
@@ -128,70 +127,6 @@ export default function SupportCategoriesSection() {
               </div>
             </Link>
           ))}
-        </div>
-
-        {/* Highlighted Centered Children & Youth Support Banner (S.C.O.U.T) */}
-        <div className="pt-4 sm:pt-6 flex justify-center w-full">
-          <Link
-            href="/support-for-children"
-            className="w-full max-w-4xl rounded-3xl p-7 sm:p-10 bg-gradient-to-br from-[#f3f7f4] via-[#ecf4ee] to-[#e4eee6] border border-[#c6d7ca] hover:border-[#527462] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group block text-center cursor-pointer relative overflow-hidden ring-1 ring-amber-500/20"
-          >
-            {/* Soft subtle warm decorative glow */}
-            <div className="absolute -top-12 -right-12 w-40 h-40 bg-amber-200/25 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-muted-green/15 rounded-full blur-2xl pointer-events-none" />
-
-            <div className="relative z-10 space-y-4">
-              {/* Highlight Badge & S.C.O.U.T Emblem */}
-              <div className="flex items-center justify-center gap-2.5">
-                <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#c6d7ca] bg-white p-0.5 shadow-2xs">
-                  <Image
-                    src="/scl/scout-logo-clean.png"
-                    alt="S.C.O.U.T Logo"
-                    fill
-                    sizes="32px"
-                    className="object-contain"
-                  />
-                </div>
-                <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#527462] text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider shadow-xs">
-                  <span>S.C.O.U.T &bull; CHILDREN &amp; YOUTH SUPPORT</span>
-                </div>
-              </div>
-
-              {/* Title */}
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-dark-charcoal group-hover:text-muted-green transition-colors">
-                S.C.O.U.T: Helping Every Child Find Their Voice and Their Place
-              </h3>
-
-              {/* Description */}
-              <p className="text-xs sm:text-sm text-dark-charcoal/80 max-w-xl mx-auto leading-relaxed">
-                Dedicated support for shy, introverted, single, and specially-abled children to overcome loneliness, develop confident communication, and build meaningful peer friendships.
-              </p>
-
-              {/* Specialized Cohort Tags */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
-                  Social Skills Training
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
-                  Feeling Shy (Introvert)
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
-                  Single Child
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
-                  Specially Abled Loneliness
-                </span>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-2 flex justify-center">
-                <span className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#1E293B] group-hover:bg-black text-white shadow-md group-hover:shadow-lg transition-all">
-                  <span>Explore S.C.O.U.T for Children</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </div>
-            </div>
-          </Link>
         </div>
       </div>
     </section>
