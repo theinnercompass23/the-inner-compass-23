@@ -290,63 +290,70 @@ export default function CompleteOfferingSection() {
         </div>
 
         {/* Highlighted Centered Children & Youth Support Banner (S.C.O.U.T) - Right Above Box 2 */}
-        <div className="pt-2 flex justify-center w-full">
+        <div className="pt-6 sm:pt-8 pb-4 flex flex-col items-center justify-center w-full">
+          <div className="flex items-center justify-center gap-2 mb-3.5">
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-900 text-xs font-bold uppercase tracking-wider shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+              <span>Featured Highlight &bull; S.C.O.U.T Children Support</span>
+            </span>
+          </div>
+
           <Link
             href="/support-for-children"
-            className="w-full max-w-4xl rounded-3xl p-7 sm:p-10 bg-gradient-to-br from-[#f3f7f4] via-[#ecf4ee] to-[#e4eee6] border border-[#c6d7ca] hover:border-[#527462] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group block text-center cursor-pointer relative overflow-hidden ring-1 ring-amber-500/20"
+            className="w-full max-w-5xl rounded-[2.5rem] p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-[#eff7f2] via-[#f5fbf7] to-[#fbf8ed] border-2 border-[#a8c9b3]/85 hover:border-[#3d6554] shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group block text-center cursor-pointer relative overflow-hidden ring-4 ring-amber-400/25 hover:ring-amber-400/40"
           >
-            {/* Soft subtle warm decorative glow */}
-            <div className="absolute -top-12 -right-12 w-40 h-40 bg-amber-200/25 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-muted-green/15 rounded-full blur-2xl pointer-events-none" />
+            {/* Rich warm golden/amber glow on top right and soft emerald on bottom left */}
+            <div className="absolute -top-16 -right-16 w-80 h-80 bg-amber-200/45 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-emerald-200/35 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="relative z-10 space-y-4">
+            <div className="relative z-10 space-y-5">
               {/* Highlight Badge & S.C.O.U.T Emblem */}
-              <div className="flex items-center justify-center gap-2.5">
-                <div className="relative w-8 h-8 rounded-full overflow-hidden border border-[#c6d7ca] bg-white p-0.5 shadow-2xs">
+              <div className="flex items-center justify-center gap-3">
+                <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#b2cfba] bg-white p-0.5 shadow-xs">
                   <Image
                     src="/scl/scout-logo-clean.png"
                     alt="S.C.O.U.T Logo"
                     fill
-                    sizes="32px"
+                    sizes="40px"
                     className="object-contain"
                   />
                 </div>
-                <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#527462] text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider shadow-xs">
+                <div className="inline-flex items-center px-4 sm:px-5 py-1.5 rounded-full bg-[#3d6554] text-white text-xs sm:text-xs font-semibold uppercase tracking-wider shadow-xs">
                   <span>S.C.O.U.T &bull; CHILDREN &amp; YOUTH SUPPORT</span>
                 </div>
               </div>
 
               {/* Title */}
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-dark-charcoal group-hover:text-muted-green transition-colors">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#142d24] group-hover:text-[#2d5746] transition-colors leading-[1.2] max-w-3xl mx-auto">
                 S.C.O.U.T: Helping Every Child Find Their Voice and Their Place
               </h3>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-dark-charcoal/80 max-w-xl mx-auto leading-relaxed">
+              <p className="text-sm sm:text-base text-[#243c33]/85 max-w-2xl mx-auto leading-relaxed">
                 Dedicated support for shy, introverted, single, and specially-abled children to overcome loneliness, develop confident communication, and build meaningful peer friendships.
               </p>
 
               {/* Specialized Cohort Tags */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
                   Social Skills Training
                 </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
+                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
                   Feeling Shy (Introvert)
                 </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
+                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
                   Single Child
                 </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white text-dark-charcoal/85 border border-[#c6d7ca] text-xs font-medium shadow-2xs">
+                <span className="px-4 py-2 rounded-full bg-white text-[#1f3a30] border border-[#bcd3c3] text-xs sm:text-sm font-medium shadow-2xs group-hover:border-[#3d6554] transition-colors">
                   Specially Abled Loneliness
                 </span>
               </div>
 
               {/* Action Button */}
-              <div className="pt-2 flex justify-center">
-                <span className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold bg-[#1E293B] group-hover:bg-black text-white shadow-md group-hover:shadow-lg transition-all">
+              <div className="pt-3 flex justify-center">
+                <span className="inline-flex items-center gap-2.5 px-8 py-3.5 sm:px-9 sm:py-4 rounded-full text-sm sm:text-base font-semibold bg-[#172535] group-hover:bg-black text-white shadow-lg group-hover:shadow-xl transition-all">
                   <span>Explore S.C.O.U.T for Children</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </span>
               </div>
             </div>
