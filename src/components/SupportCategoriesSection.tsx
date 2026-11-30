@@ -164,7 +164,7 @@ export default function SupportCategoriesSection() {
 
               {/* Description */}
               <p className="text-xs sm:text-sm text-dark-charcoal/80 max-w-xl mx-auto leading-relaxed">
-                Dedicated support for shy, introverted, single child, and specially-abled children to overcome loneliness, develop confident communication, and build meaningful peer friendships.
+                Dedicated support for shy, introverted, single, and specially-abled children to overcome loneliness, develop confident communication, and build meaningful peer friendships.
               </p>
 
               {/* Specialized Cohort Tags */}

@@ -114,6 +114,13 @@ const EXPERIENCES = [
   },
 ];
 
+const AUDIENCES = [
+  "Teenagers",
+  "Adults",
+  "Shy & Socially Hesitant Children",
+  "Children with Diverse Abilities",
+];
+
 const PARTICIPATION = [
   { icon: Users, label: "Group Interaction" },
   { icon: User, label: "Private One-to-One" },
@@ -137,20 +144,20 @@ export default function CompleteOfferingSection() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-soft-sage/25 border border-muted-green/30 text-dark-charcoal text-xs font-bold uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5 text-muted-green" />
-            <span>Our Complete Offering</span>
+            <span>Box 1 &bull; Flagship Programmes</span>
           </div>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-bold text-dark-charcoal tracking-tight">
-            Our Signature Growth Pathways &amp; The Growth Circle
+            Our Three Signature Growth Pathways
           </h2>
           <p className="text-sm sm:text-base text-dark-charcoal/75 leading-relaxed">
-            Structured programmes and ongoing membership community designed for teenagers, adults, shy children, and diverse abilities—choose group interaction, private one-to-one, or the complete journey.
+            Three programmes designed to develop confidence, connection, and independence.
           </p>
           <div className="pt-1">
             <Link
               href="/articles/growth-pathways-and-experiences"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-muted-green hover:text-dark-charcoal transition-colors"
             >
-              <span>Read Complete Guide &amp; FAQs</span>
+              <span>Read Complete Offering Guide &amp; FAQs</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -217,21 +224,40 @@ export default function CompleteOfferingSection() {
           </div>
         </div>
 
-        {/* Ways to Participate & Growth Levels Strip */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Audience Categories, Ways to Participate & Growth Levels Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-2xl bg-white border border-soft-sage/40 p-5 sm:p-6 shadow-2xs space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-green">
+              <Users className="w-4 h-4" />
+              <span>Our Four Audience Categories</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {AUDIENCES.map((audience) => (
+                <div
+                  key={audience}
+                  className="rounded-xl bg-warm-white border border-soft-sage/40 p-2.5 text-center flex items-center justify-center"
+                >
+                  <span className="text-[11px] font-semibold text-dark-charcoal leading-snug">
+                    {audience}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="rounded-2xl bg-white border border-soft-sage/40 p-5 sm:p-6 shadow-2xs space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-muted-green">
               <Sparkles className="w-4 h-4" />
               <span>Three Ways to Participate</span>
             </div>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-2">
               {PARTICIPATION.map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="rounded-xl bg-warm-white border border-soft-sage/40 p-3 text-center flex flex-col items-center justify-center gap-1.5"
+                  className="rounded-xl bg-warm-white border border-soft-sage/40 p-2.5 text-center flex flex-col items-center justify-center gap-1.5"
                 >
                   <Icon className="w-4 h-4 text-muted-green" />
-                  <span className="text-[11px] sm:text-xs font-semibold text-dark-charcoal leading-tight">
+                  <span className="text-[11px] font-semibold text-dark-charcoal leading-tight">
                     {label}
                   </span>
                 </div>
@@ -244,16 +270,16 @@ export default function CompleteOfferingSection() {
               <Layers className="w-4 h-4" />
               <span>Three Progressive Growth Levels</span>
             </div>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-2">
               {LEVELS.map((l) => (
                 <div
                   key={l.level}
-                  className="rounded-xl bg-warm-white border border-soft-sage/40 p-3 text-center flex flex-col items-center justify-center gap-1"
+                  className="rounded-xl bg-warm-white border border-soft-sage/40 p-2.5 text-center flex flex-col items-center justify-center gap-1"
                 >
-                  <span className="px-2 py-0.5 rounded-full bg-soft-sage/30 text-[10px] font-bold uppercase text-dark-charcoal">
+                  <span className="px-1.5 py-0.5 rounded-full bg-soft-sage/30 text-[10px] font-bold uppercase text-dark-charcoal">
                     {l.level}
                   </span>
-                  <span className="text-[11px] sm:text-xs font-semibold text-dark-charcoal leading-tight">
+                  <span className="text-[11px] font-semibold text-dark-charcoal leading-tight">
                     {l.name}
                   </span>
                 </div>
@@ -262,14 +288,17 @@ export default function CompleteOfferingSection() {
           </div>
         </div>
 
-        {/* 2. ASSESSMENTS & SPECIALISED EXPERIENCES (Mobile: Horizontal Scroll | Desktop: Grid) */}
-        <div className="space-y-5 pt-2">
+        {/* 2. BOX 2: ASSESSMENTS & SPECIALISED EXPERIENCES (Mobile: Horizontal Scroll | Desktop: Grid) */}
+        <div className="space-y-5 pt-4">
           <div className="text-center max-w-2xl mx-auto space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft-sage/25 border border-muted-green/30 text-dark-charcoal text-xs font-bold uppercase tracking-wider">
+              <span>Box 2 &bull; Additional Offerings &amp; Entry Experiences</span>
+            </div>
             <h3 className="text-xl sm:text-3xl font-serif font-bold text-dark-charcoal">
-              Assessments &amp; Specialised Experiences
+              Our Assessments &amp; Specialised Experiences
             </h3>
             <p className="text-xs sm:text-sm text-dark-charcoal/75">
-              Focused entry points, ongoing community membership, and topic-specific live workshops.
+              Focused entry experiences, specialised learning and opportunities to explore our approach.
             </p>
           </div>
 
@@ -328,6 +357,18 @@ export default function CompleteOfferingSection() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+
+        {/* Our Purpose Highlight Banner */}
+        <div className="pt-2 flex justify-center">
+          <div className="w-full max-w-3xl rounded-2xl bg-white border border-soft-sage/40 p-6 sm:p-8 text-center shadow-xs space-y-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-muted-green">
+              Our Purpose
+            </span>
+            <p className="text-base sm:text-lg font-serif font-medium text-dark-charcoal leading-relaxed">
+              &ldquo;Help individuals understand themselves, connect meaningfully and develop the confidence to navigate life independently.&rdquo;
+            </p>
           </div>
         </div>
       </div>
