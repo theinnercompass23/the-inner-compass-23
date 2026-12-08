@@ -32,8 +32,28 @@ import {
   CALL_NUMBER,
   buildDirectWhatsAppUrl,
 } from "@/lib/constants";
+import { useGeo } from "@/context/GeoContext";
+import { CITIES_DATA } from "@/data/cities";
 
 export default function HomePage() {
+  const { pricing } = useGeo();
+
+  const localCities = React.useMemo(() => {
+    const matched = CITIES_DATA.filter((c) => c.countrySlug === pricing.countrySlug);
+    if (matched.length >= 8) {
+      return matched.slice(0, 12);
+    }
+    const others = CITIES_DATA.filter((c) => c.countrySlug !== pricing.countrySlug);
+    return [...matched, ...others].slice(0, 12);
+  }, [pricing.countrySlug]);
+
+  const locationHeading =
+    pricing.code === "US"
+      ? "Available Across US States & Major Cities"
+      : pricing.code === "IN"
+      ? "Available in 50+ Cities Across India"
+      : `Available Across ${pricing.countryName} & Worldwide`;
+
   return (
     <div className="bg-warm-white text-dark-charcoal w-full max-w-full overflow-x-hidden">
       {/* ========================================================= */}
@@ -248,238 +268,54 @@ export default function HomePage() {
       />
 
       {/* ========================================================= */}
-      {/* 7. PROGRAMMATIC CITY DIRECTORY (US & GLOBAL HUBS)         */}
+      {/* 7. PROGRAMMATIC CITY DIRECTORY (AUTO-LOCALIZED BY REGION) */}
       {/* ========================================================= */}
       <section className="py-14 sm:py-20 border-t border-soft-sage/30 bg-warm-white/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-sage/25 text-xs font-semibold text-muted-green">
-                <Globe className="w-3.5 h-3.5" />
-                <span>India Tier 1 Metros &amp; Global Active Listening Hubs</span>
+                <span>{pricing.flag}</span>
+                <span>{pricing.countryName} &bull; State &amp; City Active Listening Hubs</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-dark-charcoal">
-                Available in 50+ Cities Across India &amp; Worldwide
+                {locationHeading}
               </h2>
               <p className="text-xs sm:text-sm text-dark-charcoal/70 max-w-xl">
-                Connect with an attentive human listener in your local timezone. 100% confidential, remote via WhatsApp or Call on {WHATSAPP_DISPLAY}.
+                Connect with an attentive human listener in your local timezone ({pricing.timezoneLabel}). 100% confidential, remote via WhatsApp or Call on {WHATSAPP_DISPLAY}.
               </p>
             </div>
             <Link
-              href="/locations"
+              href={`/countries/${pricing.countrySlug}#cities-section`}
               className="text-xs font-semibold text-muted-green hover:underline inline-flex items-center gap-1 shrink-0"
             >
-              <span>Explore All 60+ Cities &amp; Articles</span>
+              <span>Explore All {pricing.countryName} Cities</span>
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {/* 1. Delhi NCR */}
-            <Link
-              href="/locations/india/delhi"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Delhi NCR
+            {localCities.map((city) => (
+              <Link
+                key={`${city.countrySlug}-${city.slug}`}
+                href={`/locations/${city.countrySlug}/${city.slug}`}
+                className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors truncate">
+                    {city.name}
+                  </div>
+                  {city.tier === 1 && (
+                    <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full shrink-0">
+                      Tier 1
+                    </span>
+                  )}
                 </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Career &amp; Burnout
-              </div>
-            </Link>
-
-            {/* 2. Gurugram */}
-            <Link
-              href="/locations/india/gurugram"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Gurugram
+                <div className="text-[11px] text-dark-charcoal/55 truncate">
+                  {city.stateOrRegion} &bull; {city.timezone.split(" ")[0]}
                 </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Corporate Fatigue
-              </div>
-            </Link>
-
-            {/* 3. Noida */}
-            <Link
-              href="/locations/india/noida"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Noida
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Late-Night Venting
-              </div>
-            </Link>
-
-            {/* 4. Mumbai */}
-            <Link
-              href="/locations/india/mumbai"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Mumbai
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Urban Isolation
-              </div>
-            </Link>
-
-            {/* 5. Bengaluru */}
-            <Link
-              href="/locations/india/bengaluru"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Bengaluru
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Tech Burnout
-              </div>
-            </Link>
-
-            {/* 6. Hyderabad */}
-            <Link
-              href="/locations/india/hyderabad"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Hyderabad
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Life Transitions
-              </div>
-            </Link>
-
-            {/* 7. Chennai */}
-            <Link
-              href="/locations/india/chennai"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Chennai
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Relationships
-              </div>
-            </Link>
-
-            {/* 8. Pune */}
-            <Link
-              href="/locations/india/pune"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Pune
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Empathy &amp; Clarity
-              </div>
-            </Link>
-
-            {/* 9. Kolkata */}
-            <Link
-              href="/locations/india/kolkata"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Kolkata
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Silent Solitude
-              </div>
-            </Link>
-
-            {/* 10. Ahmedabad */}
-            <Link
-              href="/locations/india/ahmedabad"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="flex items-center justify-between">
-                <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                  Ahmedabad
-                </div>
-                <span className="text-[9px] font-bold text-white bg-emerald-600 px-1.5 py-0.5 rounded-full">
-                  Tier 1
-                </span>
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                IST &bull; Business &amp; Stress
-              </div>
-            </Link>
-
-            {/* Global: New York */}
-            <Link
-              href="/locations/united-states/new-york"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                New York City, NY
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                EST &bull; Late-Night Venting
-              </div>
-            </Link>
-
-            {/* Global: London */}
-            <Link
-              href="/locations/united-kingdom/london"
-              className="p-4 rounded-2xl bg-white border border-soft-sage/40 hover:border-muted-green shadow-xs hover:shadow-md transition-all group block space-y-1"
-            >
-              <div className="font-semibold text-xs sm:text-sm text-dark-charcoal group-hover:text-muted-green transition-colors">
-                London, UK
-              </div>
-              <div className="text-[11px] text-dark-charcoal/50">
-                GMT &bull; Tube Isolation
-              </div>
-            </Link>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

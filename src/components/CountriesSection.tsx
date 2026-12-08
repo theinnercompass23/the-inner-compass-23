@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import SafeImage from "@/components/SafeImage";
 import { COUNTRIES_DATA } from "@/data/countries";
+import { useGeo } from "@/context/GeoContext";
 import { Globe, MapPin, ArrowRight, ShieldCheck, Clock, Sparkles } from "lucide-react";
 
 export default function CountriesSection({
@@ -15,6 +16,14 @@ export default function CountriesSection({
   subtitle?: string;
   showViewAll?: boolean;
 }) {
+  const { pricing } = useGeo();
+
+  const sortedCountries = React.useMemo(() => {
+    const matched = COUNTRIES_DATA.find((c) => c.slug === pricing.countrySlug);
+    if (!matched) return COUNTRIES_DATA;
+    return [matched, ...COUNTRIES_DATA.filter((c) => c.slug !== pricing.countrySlug)];
+  }, [pricing.countrySlug]);
+
   return (
     <section className="space-y-8">
       {/* Section Header */}
@@ -45,7 +54,7 @@ export default function CountriesSection({
 
       {/* Country Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {COUNTRIES_DATA.map((country) => {
+        {sortedCountries.map((country) => {
           const totalCities =
             country.tier1CitySlugs.length +
             country.tier2CitySlugs.length +

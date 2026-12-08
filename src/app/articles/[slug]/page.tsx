@@ -15,6 +15,7 @@ import {
   getOfferingArticleBySlug,
 } from "@/data/offeringArticles";
 import FinalWhatsAppCta from "@/components/FinalWhatsAppCta";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 
 export function generateStaticParams() {
   return OFFERING_ARTICLES.map((article) => ({
@@ -183,6 +184,12 @@ export default async function OfferingArticlePage({
             )}
           </section>
         ))}
+
+        {/* Localized Pricing Card */}
+        <LocalizedPricingCard
+          slug={article.slug}
+          title={article.title.split(":")[0]}
+        />
 
         {/* Action Banner */}
         <div className="rounded-3xl bg-gradient-to-br from-white via-soft-sage/20 to-amber-50/40 border-2 border-muted-green/35 p-6 sm:p-8 text-center space-y-4">

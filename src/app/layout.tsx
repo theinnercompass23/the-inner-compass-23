@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { LeadProvider } from "@/context/LeadContext";
+import { GeoProvider } from "@/context/GeoContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -354,12 +355,14 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-warm-white text-dark-charcoal font-sans">
-        <LeadProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <FloatingWhatsApp />
-        </LeadProvider>
+        <GeoProvider>
+          <LeadProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <FloatingWhatsApp />
+          </LeadProvider>
+        </GeoProvider>
       </body>
     </html>
   );

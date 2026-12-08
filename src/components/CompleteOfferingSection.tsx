@@ -12,7 +12,11 @@ import {
   User,
   Route,
   ChevronRight,
+  Building2,
+  Check,
 } from "lucide-react";
+import { useGeo } from "@/context/GeoContext";
+import { buildDirectWhatsAppUrl } from "@/lib/constants";
 
 const PATHWAYS = [
   {
@@ -135,6 +139,35 @@ const LEVELS = [
 ];
 
 export default function CompleteOfferingSection() {
+  const { pricing } = useGeo();
+
+  const pathwayPriceMap: Record<string, { label: string; sub: string }> = {
+    INNERVA: {
+      label: `From ${pricing.programmes.group8Weeks.teen}`,
+      sub: "8-Wk Group · Private & Complete Journey available",
+    },
+    KINORA: {
+      label: `From ${pricing.programmes.group8Weeks.teen}`,
+      sub: "8-Wk Group · Private & Complete Journey available",
+    },
+    NEXTORA: {
+      label: `From ${pricing.programmes.group8Weeks.teen}`,
+      sub: "8-Wk Group · Private & Complete Journey available",
+    },
+    "THE GROWTH CIRCLE": {
+      label: `${pricing.membership.plus}/mo`,
+      sub: `Basic ${pricing.membership.basic}/mo · Premium ${pricing.membership.premium}/mo`,
+    },
+  };
+
+  const experiencePriceMap: Record<string, string> = {
+    "Loneliness & Connection Assessment": pricing.entry.lonelinessAssessment,
+    "TIC23 Self-Discovery Test": pricing.entry.tic23Test,
+    "The Discovery Experience": pricing.entry.discoveryExperience,
+    "The Growth Circle": `From ${pricing.membership.basic}/mo`,
+    "Special Themed Workshops": `${pricing.entry.singleWorkshop} / workshop · 3-Bundle ${pricing.entry.threeWorkshopBundle}`,
+  };
+
   return (
     <section
       id="complete-offering"
@@ -202,17 +235,30 @@ export default function CompleteOfferingSection() {
                     {item.description}
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 rounded-full bg-white/90 border border-soft-sage/50 text-[11px] font-semibold text-dark-charcoal/80"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                    <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                      {item.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-full bg-white/90 border border-soft-sage/50 text-[11px] font-semibold text-dark-charcoal/80"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {pathwayPriceMap[item.title] && (
+                      <div className="pt-2">
+                        <div className="inline-flex flex-col items-center px-3.5 py-1.5 rounded-2xl bg-white/90 border border-muted-green/25 shadow-2xs">
+                          <span className="text-sm font-serif font-bold text-dark-charcoal">
+                            {pathwayPriceMap[item.title].label}
+                          </span>
+                          <span className="text-[10px] text-dark-charcoal/65">
+                            {pathwayPriceMap[item.title].sub}
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
 
                 <div className="pt-5 flex justify-center">
                   <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-dark-charcoal group-hover:bg-black text-white shadow-sm transition-all">
@@ -289,6 +335,150 @@ export default function CompleteOfferingSection() {
           </div>
         </div>
 
+        {/* Transparent Country-Localized Pricing Breakdown (Auto-Detected, Zero Dropdowns) */}
+        <div className="rounded-3xl bg-white border border-soft-sage/45 shadow-sm p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-soft-sage/25 pb-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft-sage/25 text-dark-charcoal text-[11px] font-bold uppercase tracking-wider">
+                <span>{pricing.flag}</span>
+                <span>{pricing.countryName} Pricing ({pricing.currency})</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-dark-charcoal">
+                Programme &amp; Membership Investment
+              </h3>
+              <p className="text-xs text-dark-charcoal/70">
+                Educational personal-development &amp; social-confidence programmes · No insurance required.
+              </p>
+            </div>
+            <span className="text-[11px] font-medium text-muted-green">
+              {pricing.timezoneLabel}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Three Main Programmes Matrix */}
+            <div className="lg:col-span-7 rounded-2xl bg-warm-white/80 border border-soft-sage/35 p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-serif font-bold text-dark-charcoal">
+                  INNERVA &middot; KINORA &middot; NEXTORA
+                </h4>
+                <span className="text-[11px] font-semibold text-muted-green">
+                  Per Programme
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-soft-sage/35 text-dark-charcoal/65">
+                      <th className="py-2 pr-3 font-semibold">Format</th>
+                      <th className="py-2 px-2 font-semibold text-center">Teenagers</th>
+                      <th className="py-2 px-2 font-semibold text-center">Adults</th>
+                      <th className="py-2 pl-2 font-semibold text-center">Children</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-soft-sage/20">
+                    <tr>
+                      <td className="py-2.5 pr-3">
+                        <div className="font-semibold text-dark-charcoal">Group Interaction</div>
+                        <div className="text-[10px] text-dark-charcoal/60">8 Weeks</div>
+                      </td>
+                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.group8Weeks.teen}</td>
+                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.group8Weeks.adult}</td>
+                      <td className="py-2.5 pl-2 text-center font-bold text-dark-charcoal">{pricing.programmes.group8Weeks.child}</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pr-3">
+                        <div className="font-semibold text-dark-charcoal">Private 1-to-1</div>
+                        <div className="text-[10px] text-dark-charcoal/60">8 Weeks</div>
+                      </td>
+                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.private8Weeks.teen}</td>
+                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.private8Weeks.adult}</td>
+                      <td className="py-2.5 pl-2 text-center font-bold text-dark-charcoal">{pricing.programmes.private8Weeks.child}</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pr-3">
+                        <div className="font-semibold text-dark-charcoal">Complete Journey</div>
+                        <div className="text-[10px] text-dark-charcoal/60">16&ndash;24 Weeks</div>
+                      </td>
+                      <td className="py-2.5 px-2 text-center font-bold text-muted-green">{pricing.programmes.completeJourney.teen}</td>
+                      <td className="py-2.5 px-2 text-center font-bold text-muted-green">{pricing.programmes.completeJourney.adult}</td>
+                      <td className="py-2.5 pl-2 text-center font-bold text-muted-green">{pricing.programmes.completeJourney.child}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* The Growth Circle Membership Tiers */}
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-amber-50/50 via-white to-soft-sage/15 border border-soft-sage/35 p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-serif font-bold text-dark-charcoal">
+                  The Growth Circle Membership
+                </h4>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                  Monthly
+                </span>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-soft-sage/30 text-xs">
+                  <div>
+                    <div className="font-semibold text-dark-charcoal">Basic</div>
+                    <div className="text-[10px] text-dark-charcoal/65">Community &amp; group activities</div>
+                  </div>
+                  <div className="font-serif font-bold text-sm text-dark-charcoal">{pricing.membership.basic}/mo</div>
+                </div>
+
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border-2 border-muted-green/60 shadow-2xs text-xs">
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-dark-charcoal">Plus</span>
+                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-muted-green text-white">
+                        Most Popular
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-dark-charcoal/70">Community &amp; guided sessions</div>
+                  </div>
+                  <div className="font-serif font-bold text-base text-muted-green">{pricing.membership.plus}/mo</div>
+                </div>
+
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-soft-sage/30 text-xs">
+                  <div>
+                    <div className="font-semibold text-dark-charcoal">Premium</div>
+                    <div className="text-[10px] text-dark-charcoal/65">Facilitated activities &amp; progress reviews</div>
+                  </div>
+                  <div className="font-serif font-bold text-sm text-dark-charcoal">{pricing.membership.premium}/mo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Corporate & Institutional Programmes Strip */}
+          <div className="rounded-2xl bg-dark-charcoal text-warm-white p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-soft-sage">
+                <Building2 className="w-3.5 h-3.5" />
+                <span>Corporate, Schools &amp; Institutional Programmes</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
+                <span>90-Min Workshop: <strong>{pricing.corporate.awareness90Min}</strong></span>
+                <span>&bull; Half-Day: <strong>{pricing.corporate.halfDayWorkshop}</strong></span>
+                <span>&bull; 4-Wk Group: <strong>{pricing.corporate.fourWeekGroup}</strong></span>
+                <span>&bull; 8-Wk Institutional: <strong>{pricing.corporate.eightWeekInstitutional}</strong></span>
+                <span>&bull; Custom: <strong>{pricing.corporate.customTransformation}</strong></span>
+              </div>
+            </div>
+            <a
+              href={buildDirectWhatsAppUrl(`Hello, I would like to enquire about Corporate / Institutional programmes (${pricing.countryName} pricing).`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white text-dark-charcoal hover:bg-soft-sage/30 hover:text-white text-xs font-semibold transition-colors shrink-0"
+            >
+              <span>Enquire for Organisations</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
         {/* Highlighted Centered Children & Youth Support Banner (S.C.O.U.T) - Right Above Box 2 */}
         <div className="pt-6 sm:pt-8 pb-4 flex flex-col items-center justify-center w-full">
           <div className="flex items-center justify-center gap-2 mb-3.5">
@@ -348,6 +538,17 @@ export default function CompleteOfferingSection() {
                 </span>
                 <span className="px-4 py-2 rounded-full bg-white/95 text-[#4E3424] border border-amber-200/90 text-xs sm:text-sm font-medium shadow-2xs group-hover:border-amber-400 group-hover:bg-amber-50/70 transition-colors">
                   Specially Abled Loneliness
+                </span>
+              </div>
+
+              {/* Localized Children Programme Pricing Pill */}
+              <div className="pt-1 flex justify-center">
+                <span className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-amber-300/80 text-xs font-semibold text-[#4E3424] shadow-2xs">
+                  <span>8-Wk Group: <strong className="text-[#9A3412]">{pricing.programmes.group8Weeks.child}</strong></span>
+                  <span>&bull;</span>
+                  <span>Private 1-to-1: <strong className="text-[#9A3412]">{pricing.programmes.private8Weeks.child}</strong></span>
+                  <span>&bull;</span>
+                  <span>Complete Journey: <strong className="text-[#9A3412]">{pricing.programmes.completeJourney.child}</strong></span>
                 </span>
               </div>
 
@@ -421,6 +622,14 @@ export default function CompleteOfferingSection() {
                       </span>
                     ))}
                   </div>
+
+                  {experiencePriceMap[exp.title] && (
+                    <div className="pt-2">
+                      <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
+                        {experiencePriceMap[exp.title]}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="pt-5 flex justify-center">

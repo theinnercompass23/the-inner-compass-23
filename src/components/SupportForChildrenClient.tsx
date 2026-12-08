@@ -16,6 +16,7 @@ import {
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import GuardianSupportForm from "@/components/GuardianSupportForm";
 import MeetFounderSection from "@/components/MeetFounderSection";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { buildDirectWhatsAppUrl } from "@/lib/constants";
 
 // 6 Pillars data directly matching the Odoo carousel
@@ -860,6 +861,13 @@ export default function SupportForChildrenClient() {
 
       {/* 8.5 MEET OUR FOUNDER */}
       <MeetFounderSection id="about-founder" className="bg-[#FFFBF6]" />
+
+      {/* 8.8 LOCALIZED S.C.O.U.T CHILDREN PRICING */}
+      <section className="py-12 sm:py-16 bg-[#FFFBF6] border-b border-amber-200/40">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <LocalizedPricingCard variant="children" />
+        </div>
+      </section>
 
       {/* 9. GUARDIAN CONSULTATION & ENQUIRY FORM */}
       <section

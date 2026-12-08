@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import FinalWhatsAppCta from "@/components/FinalWhatsAppCta";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 
 const CANONICAL_URL =
   "https://www.theinnercompass23.com/articles/growth-pathways-and-experiences";
@@ -454,6 +455,9 @@ export default function GrowthPathwaysArticlePage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </section>
+
+        {/* Localized Complete Pricing Overview */}
+        <LocalizedPricingCard variant="full" />
 
         {/* Section 6: Comprehensive FAQs */}
         <section id="faqs" className="space-y-6 scroll-mt-24">
