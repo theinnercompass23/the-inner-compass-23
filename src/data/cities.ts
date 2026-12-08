@@ -599,7 +599,7 @@ export const CITIES_DATA: CityData[] = [
         a: "Wir bieten Unterstützung auf Englisch und Deutsch an."
       }
     ],
-    nearbyCitySlugs: ["munich", "frankfurt", "amsterdam"]
+    nearbyCitySlugs: ["munich", "frankfurt", "hamburg"]
   },
 
   // ================= NETHERLANDS =================
@@ -630,7 +630,7 @@ export const CITIES_DATA: CityData[] = [
         a: "Yes, our listeners communicate fluently in English, serving international expats and locals across Amsterdam."
       }
     ],
-    nearbyCitySlugs: ["rotterdam", "berlin", "london"]
+    nearbyCitySlugs: ["rotterdam", "utrecht", "the-hague"]
   },
 
   // ================= SINGAPORE =================
@@ -661,7 +661,7 @@ export const CITIES_DATA: CityData[] = [
         a: "We support Singapore Time (SGT) with evening and night-time availability."
       }
     ],
-    nearbyCitySlugs: ["dubai", "sydney"]
+    nearbyCitySlugs: ["orchard-river-valley", "marina-bay", "tampines", "jurong-east"]
   },
 
   // ================= IRELAND =================
@@ -692,7 +692,7 @@ export const CITIES_DATA: CityData[] = [
         a: "No. For emergency crisis support in Ireland, contact Samaritans on 116 123 or call 999."
       }
     ],
-    nearbyCitySlugs: ["london", "edinburgh"]
+    nearbyCitySlugs: ["cork", "galway", "limerick"]
   },
 
   // ================= NEW ZEALAND =================
@@ -723,33 +723,45 @@ export const CITIES_DATA: CityData[] = [
         a: "We accommodate NZST and NZDT hours across the country."
       }
     ],
-    nearbyCitySlugs: ["sydney", "melbourne"]
+    nearbyCitySlugs: ["wellington", "christchurch", "hamilton"]
   }
 ];
 
+const SHORT_CODE_TO_COUNTRY_SLUG: Record<string, string> = {
+  us: "united-states",
+  uk: "united-kingdom",
+  gb: "united-kingdom",
+  ca: "canada",
+  au: "australia",
+  ae: "uae",
+  in: "india",
+  sg: "singapore",
+  de: "germany",
+  nl: "netherlands",
+  ie: "ireland",
+  nz: "new-zealand",
+  fr: "france",
+  ch: "switzerland",
+  my: "malaysia",
+  jp: "japan",
+  ph: "philippines",
+  sa: "saudi-arabia",
+  za: "south-africa",
+  br: "brazil",
+  mx: "mexico",
+};
+
+function resolveCanonicalCountrySlug(countrySlug: string): string {
+  const lower = countrySlug.trim().toLowerCase();
+  return SHORT_CODE_TO_COUNTRY_SLUG[lower] || lower;
+}
+
 export function getCityBySlug(countrySlug: string, citySlug: string): CityData | undefined {
-  return CITIES_DATA.find(
-    (c) =>
-      (c.countrySlug === countrySlug ||
-        (countrySlug === "us" && c.countrySlug === "united-states") ||
-        (countrySlug === "uk" && c.countrySlug === "united-kingdom") ||
-        (countrySlug === "ca" && c.countrySlug === "canada") ||
-        (countrySlug === "au" && c.countrySlug === "australia") ||
-        (countrySlug === "ae" && c.countrySlug === "uae") ||
-        (countrySlug === "in" && c.countrySlug === "india")) &&
-      c.slug === citySlug
-  );
+  const canonical = resolveCanonicalCountrySlug(countrySlug);
+  return CITIES_DATA.find((c) => c.countrySlug === canonical && c.slug === citySlug);
 }
 
 export function getCitiesByCountry(countrySlug: string): CityData[] {
-  return CITIES_DATA.filter(
-    (c) =>
-      c.countrySlug === countrySlug ||
-      (countrySlug === "us" && c.countrySlug === "united-states") ||
-      (countrySlug === "uk" && c.countrySlug === "united-kingdom") ||
-      (countrySlug === "ca" && c.countrySlug === "canada") ||
-      (countrySlug === "au" && c.countrySlug === "australia") ||
-      (countrySlug === "ae" && c.countrySlug === "uae") ||
-      (countrySlug === "in" && c.countrySlug === "india")
-  );
+  const canonical = resolveCanonicalCountrySlug(countrySlug);
+  return CITIES_DATA.filter((c) => c.countrySlug === canonical);
 }

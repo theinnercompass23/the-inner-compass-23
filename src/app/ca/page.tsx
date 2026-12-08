@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -252,6 +253,11 @@ export default function CanadaPage() {
             Finding accessible mental healthcare in Canada can sometimes require months of navigating public waitlists. The Inner Compass 23 does not provide psychiatric diagnoses, medical treatments, or formal psychotherapy. We offer immediate, private peer listening from compassionate human listeners who care about your story.
           </p>
         </div>
+      </section>
+
+      {/* Canada Localized Pricing */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard variant="full" countryOverride="CA" title="Canada Programmes & Membership Pricing (CAD)" />
       </section>
 
       {/* Direct Booking Form Section */}

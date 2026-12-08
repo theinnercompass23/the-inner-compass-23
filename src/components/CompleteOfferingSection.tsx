@@ -13,9 +13,10 @@ import {
   Route,
   ChevronRight,
   Building2,
-  Check,
+  Tag,
 } from "lucide-react";
 import { useGeo } from "@/context/GeoContext";
+import { getStrikethroughPrice, resolveRegionPricing } from "@/data/pricing";
 import { buildDirectWhatsAppUrl } from "@/lib/constants";
 
 const PATHWAYS = [
@@ -138,34 +139,128 @@ const LEVELS = [
   { level: "Level 3", name: "Mastery & Application" },
 ];
 
-export default function CompleteOfferingSection() {
-  const { pricing } = useGeo();
+function DiscountPriceCell({
+  price,
+  highlight = false,
+}: {
+  price: string;
+  highlight?: boolean;
+}) {
+  const mrp = getStrikethroughPrice(price);
+  return (
+    <div className="flex flex-col items-center leading-tight">
+      <span className="text-[10px] text-dark-charcoal/45 line-through font-normal">
+        {mrp}
+      </span>
+      <span className={`font-bold ${highlight ? "text-muted-green" : "text-dark-charcoal"}`}>
+        {price}
+      </span>
+    </div>
+  );
+}
 
-  const pathwayPriceMap: Record<string, { label: string; sub: string }> = {
+export default function CompleteOfferingSection({
+  countryOverride,
+}: {
+  countryOverride?: string;
+} = {}) {
+  const { pricing: geoPricing } = useGeo();
+  const pricing = countryOverride ? resolveRegionPricing(countryOverride) : geoPricing;
+
+  const pathwayPriceMap: Record<
+    string,
+    { prefix?: string; mrp: string; main: string; suffix?: string; sub: string }
+  > = {
     INNERVA: {
-      label: `From ${pricing.programmes.group8Weeks.teen}`,
+      prefix: "From ",
+      mrp: getStrikethroughPrice(pricing.programmes.group8Weeks.teen),
+      main: pricing.programmes.group8Weeks.teen,
       sub: "8-Wk Group · Private & Complete Journey available",
     },
     KINORA: {
-      label: `From ${pricing.programmes.group8Weeks.teen}`,
+      prefix: "From ",
+      mrp: getStrikethroughPrice(pricing.programmes.group8Weeks.teen),
+      main: pricing.programmes.group8Weeks.teen,
       sub: "8-Wk Group · Private & Complete Journey available",
     },
     NEXTORA: {
-      label: `From ${pricing.programmes.group8Weeks.teen}`,
+      prefix: "From ",
+      mrp: getStrikethroughPrice(pricing.programmes.group8Weeks.teen),
+      main: pricing.programmes.group8Weeks.teen,
       sub: "8-Wk Group · Private & Complete Journey available",
     },
     "THE GROWTH CIRCLE": {
-      label: `${pricing.membership.plus}/mo`,
-      sub: `Basic ${pricing.membership.basic}/mo · Premium ${pricing.membership.premium}/mo`,
+      mrp: getStrikethroughPrice(pricing.membership.plus),
+      main: pricing.membership.plus,
+      suffix: "/mo",
+      sub: `Plus Plan · Premium ${pricing.membership.premium}/mo`,
     },
   };
 
-  const experiencePriceMap: Record<string, string> = {
-    "Loneliness & Connection Assessment": pricing.entry.lonelinessAssessment,
-    "TIC23 Self-Discovery Test": pricing.entry.tic23Test,
-    "The Discovery Experience": pricing.entry.discoveryExperience,
-    "The Growth Circle": `From ${pricing.membership.basic}/mo`,
-    "Special Themed Workshops": `${pricing.entry.singleWorkshop} / workshop · 3-Bundle ${pricing.entry.threeWorkshopBundle}`,
+  const renderExperiencePrice = (title: string) => {
+    if (title === "Loneliness & Connection Assessment") {
+      const p = pricing.entry.lonelinessAssessment;
+      return (
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
+          <span className="line-through text-dark-charcoal/45 font-normal text-[11px]">
+            {getStrikethroughPrice(p)}
+          </span>
+          <span className="text-muted-green">{p}</span>
+        </span>
+      );
+    }
+    if (title === "TIC23 Self-Discovery Test") {
+      const p = pricing.entry.tic23Test;
+      return (
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
+          <span className="line-through text-dark-charcoal/45 font-normal text-[11px]">
+            {getStrikethroughPrice(p)}
+          </span>
+          <span className="text-muted-green">{p}</span>
+        </span>
+      );
+    }
+    if (title === "The Discovery Experience") {
+      const p = pricing.entry.discoveryExperience;
+      return (
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
+          <span className="line-through text-dark-charcoal/45 font-normal text-[11px]">
+            {getStrikethroughPrice(p)}
+          </span>
+          <span className="text-muted-green">{p}</span>
+        </span>
+      );
+    }
+    if (title === "The Growth Circle") {
+      const p = pricing.membership.plus;
+      return (
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
+          <span className="text-[11px] font-sans font-medium text-dark-charcoal/65">From</span>
+          <span className="line-through text-dark-charcoal/45 font-normal text-[11px]">
+            {getStrikethroughPrice(p)}
+          </span>
+          <span className="text-muted-green">{p}/mo</span>
+        </span>
+      );
+    }
+    if (title === "Special Themed Workshops") {
+      const single = pricing.entry.singleWorkshop;
+      const bundle = pricing.entry.threeWorkshopBundle;
+      return (
+        <span className="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
+          <span className="line-through text-dark-charcoal/45 font-normal text-[11px]">
+            {getStrikethroughPrice(single)}
+          </span>
+          <span className="text-muted-green">{single}</span>
+          <span className="text-dark-charcoal/60 font-sans font-normal text-[11px]">/ workshop &middot; 3-Bundle</span>
+          <span className="line-through text-dark-charcoal/45 font-normal text-[11px]">
+            {getStrikethroughPrice(bundle)}
+          </span>
+          <span className="text-muted-green">{bundle}</span>
+        </span>
+      );
+    }
+    return null;
   };
 
   return (
@@ -207,33 +302,35 @@ export default function CompleteOfferingSection() {
           </div>
 
           <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
-            {PATHWAYS.map((item) => (
-              <Link
-                key={item.title}
-                href={item.href}
-                className={`w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center rounded-3xl p-6 sm:p-7 bg-gradient-to-br ${item.gradient} border-2 border-muted-green/35 hover:border-muted-green shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group flex flex-col justify-between text-center relative overflow-hidden`}
-              >
-                <div className="space-y-3.5">
-                  <div className="flex justify-center">
-                    <span
-                      className={`inline-flex items-center px-3.5 py-1 rounded-full ${item.badgeBg} text-[11px] font-bold uppercase tracking-wider shadow-2xs`}
-                    >
-                      {item.badge}
-                    </span>
-                  </div>
+            {PATHWAYS.map((item) => {
+              const pInfo = pathwayPriceMap[item.title];
+              return (
+                <Link
+                  key={item.title}
+                  href={item.href}
+                  className={`w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center rounded-3xl p-6 sm:p-7 bg-gradient-to-br ${item.gradient} border-2 border-muted-green/35 hover:border-muted-green shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group flex flex-col justify-between text-center relative overflow-hidden`}
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex justify-center">
+                      <span
+                        className={`inline-flex items-center px-3.5 py-1 rounded-full ${item.badgeBg} text-[11px] font-bold uppercase tracking-wider shadow-2xs`}
+                      >
+                        {item.badge}
+                      </span>
+                    </div>
 
-                  <div>
-                    <h3 className="text-2xl sm:text-3xl font-serif font-bold text-dark-charcoal group-hover:text-muted-green transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-muted-green mt-1">
-                      {item.subtitle}
+                    <div>
+                      <h3 className="text-2xl sm:text-3xl font-serif font-bold text-dark-charcoal group-hover:text-muted-green transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-muted-green mt-1">
+                        {item.subtitle}
+                      </p>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-dark-charcoal/80 leading-relaxed">
+                      {item.description}
                     </p>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-dark-charcoal/80 leading-relaxed">
-                    {item.description}
-                  </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
                       {item.tags.map((tag) => (
@@ -246,28 +343,40 @@ export default function CompleteOfferingSection() {
                       ))}
                     </div>
 
-                    {pathwayPriceMap[item.title] && (
+                    {pInfo && (
                       <div className="pt-2">
-                        <div className="inline-flex flex-col items-center px-3.5 py-1.5 rounded-2xl bg-white/90 border border-muted-green/25 shadow-2xs">
-                          <span className="text-sm font-serif font-bold text-dark-charcoal">
-                            {pathwayPriceMap[item.title].label}
-                          </span>
+                        <div className="inline-flex flex-col items-center px-3.5 py-1.5 rounded-2xl bg-white/95 border border-muted-green/25 shadow-2xs">
+                          <div className="flex items-baseline gap-1.5">
+                            {pInfo.prefix && (
+                              <span className="text-[11px] font-medium text-dark-charcoal/65">
+                                {pInfo.prefix}
+                              </span>
+                            )}
+                            <span className="text-xs text-dark-charcoal/45 line-through">
+                              {pInfo.mrp}
+                            </span>
+                            <span className="text-sm font-serif font-bold text-muted-green">
+                              {pInfo.main}
+                              {pInfo.suffix || ""}
+                            </span>
+                          </div>
                           <span className="text-[10px] text-dark-charcoal/65">
-                            {pathwayPriceMap[item.title].sub}
+                            {pInfo.sub}
                           </span>
                         </div>
                       </div>
                     )}
                   </div>
 
-                <div className="pt-5 flex justify-center">
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-dark-charcoal group-hover:bg-black text-white shadow-sm transition-all">
-                    <span>Explore {item.title}</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+                  <div className="pt-5 flex justify-center">
+                    <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-dark-charcoal group-hover:bg-black text-white shadow-sm transition-all">
+                      <span>Explore {item.title}</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
@@ -339,15 +448,21 @@ export default function CompleteOfferingSection() {
         <div className="rounded-3xl bg-white border border-soft-sage/45 shadow-sm p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-soft-sage/25 pb-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft-sage/25 text-dark-charcoal text-[11px] font-bold uppercase tracking-wider">
-                <span>{pricing.flag}</span>
-                <span>{pricing.countryName} Pricing ({pricing.currency})</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft-sage/25 text-dark-charcoal text-[11px] font-bold uppercase tracking-wider">
+                  <span>{pricing.flag}</span>
+                  <span>{pricing.countryName} Pricing ({pricing.currency})</span>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                  <Tag className="w-3 h-3" />
+                  <span>Special Offer Active</span>
+                </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-dark-charcoal">
                 Programme &amp; Membership Investment
               </h3>
               <p className="text-xs text-dark-charcoal/70">
-                Educational personal-development &amp; social-confidence programmes · No insurance required.
+                Educational personal-development &amp; social-confidence programmes &middot; No insurance required.
               </p>
             </div>
             <span className="text-[11px] font-medium text-muted-green">
@@ -382,73 +497,108 @@ export default function CompleteOfferingSection() {
                         <div className="font-semibold text-dark-charcoal">Group Interaction</div>
                         <div className="text-[10px] text-dark-charcoal/60">8 Weeks</div>
                       </td>
-                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.group8Weeks.teen}</td>
-                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.group8Weeks.adult}</td>
-                      <td className="py-2.5 pl-2 text-center font-bold text-dark-charcoal">{pricing.programmes.group8Weeks.child}</td>
+                      <td className="py-2.5 px-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.group8Weeks.teen} />
+                      </td>
+                      <td className="py-2.5 px-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.group8Weeks.adult} />
+                      </td>
+                      <td className="py-2.5 pl-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.group8Weeks.child} />
+                      </td>
                     </tr>
                     <tr>
                       <td className="py-2.5 pr-3">
                         <div className="font-semibold text-dark-charcoal">Private 1-to-1</div>
                         <div className="text-[10px] text-dark-charcoal/60">8 Weeks</div>
                       </td>
-                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.private8Weeks.teen}</td>
-                      <td className="py-2.5 px-2 text-center font-bold text-dark-charcoal">{pricing.programmes.private8Weeks.adult}</td>
-                      <td className="py-2.5 pl-2 text-center font-bold text-dark-charcoal">{pricing.programmes.private8Weeks.child}</td>
+                      <td className="py-2.5 px-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.private8Weeks.teen} />
+                      </td>
+                      <td className="py-2.5 px-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.private8Weeks.adult} />
+                      </td>
+                      <td className="py-2.5 pl-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.private8Weeks.child} />
+                      </td>
                     </tr>
                     <tr>
                       <td className="py-2.5 pr-3">
                         <div className="font-semibold text-dark-charcoal">Complete Journey</div>
                         <div className="text-[10px] text-dark-charcoal/60">16&ndash;24 Weeks</div>
                       </td>
-                      <td className="py-2.5 px-2 text-center font-bold text-muted-green">{pricing.programmes.completeJourney.teen}</td>
-                      <td className="py-2.5 px-2 text-center font-bold text-muted-green">{pricing.programmes.completeJourney.adult}</td>
-                      <td className="py-2.5 pl-2 text-center font-bold text-muted-green">{pricing.programmes.completeJourney.child}</td>
+                      <td className="py-2.5 px-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.completeJourney.teen} highlight />
+                      </td>
+                      <td className="py-2.5 px-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.completeJourney.adult} highlight />
+                      </td>
+                      <td className="py-2.5 pl-2 text-center">
+                        <DiscountPriceCell price={pricing.programmes.completeJourney.child} highlight />
+                      </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
-            {/* The Growth Circle Membership Tiers */}
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-amber-50/50 via-white to-soft-sage/15 border border-soft-sage/35 p-4 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-serif font-bold text-dark-charcoal">
-                  The Growth Circle Membership
-                </h4>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                  Monthly
-                </span>
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-soft-sage/30 text-xs">
-                  <div>
-                    <div className="font-semibold text-dark-charcoal">Basic</div>
-                    <div className="text-[10px] text-dark-charcoal/65">Community &amp; group activities</div>
-                  </div>
-                  <div className="font-serif font-bold text-sm text-dark-charcoal">{pricing.membership.basic}/mo</div>
+            {/* The Growth Circle Membership Tiers (Plus & Premium Only — Basic Removed) */}
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-amber-50/50 via-white to-soft-sage/15 border border-soft-sage/35 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-serif font-bold text-dark-charcoal">
+                    The Growth Circle Membership
+                  </h4>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                    Monthly
+                  </span>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border-2 border-muted-green/60 shadow-2xs text-xs">
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-bold text-dark-charcoal">Plus</span>
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-muted-green text-white">
-                        Most Popular
-                      </span>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border-2 border-muted-green/65 shadow-2xs text-xs">
+                    <div className="pr-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-bold text-dark-charcoal text-sm">Plus</span>
+                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-muted-green text-white">
+                          Most Popular
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-dark-charcoal/70 mt-0.5">
+                        Live guided sessions, community &amp; monthly growth challenges
+                      </div>
                     </div>
-                    <div className="text-[10px] text-dark-charcoal/70">Community &amp; guided sessions</div>
+                    <div className="text-right shrink-0">
+                      <div className="text-[11px] text-dark-charcoal/45 line-through">
+                        {getStrikethroughPrice(pricing.membership.plus)}/mo
+                      </div>
+                      <div className="font-serif font-bold text-base sm:text-lg text-muted-green">
+                        {pricing.membership.plus}/mo
+                      </div>
+                    </div>
                   </div>
-                  <div className="font-serif font-bold text-base text-muted-green">{pricing.membership.plus}/mo</div>
-                </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-soft-sage/30 text-xs">
-                  <div>
-                    <div className="font-semibold text-dark-charcoal">Premium</div>
-                    <div className="text-[10px] text-dark-charcoal/65">Facilitated activities &amp; progress reviews</div>
+                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-soft-sage/35 text-xs">
+                    <div className="pr-2">
+                      <div className="font-bold text-dark-charcoal text-sm">Premium</div>
+                      <div className="text-[11px] text-dark-charcoal/65 mt-0.5">
+                        All Plus benefits, extra facilitated activities &amp; 1-on-1 progress reviews
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div className="text-[11px] text-dark-charcoal/45 line-through">
+                        {getStrikethroughPrice(pricing.membership.premium)}/mo
+                      </div>
+                      <div className="font-serif font-bold text-base text-dark-charcoal">
+                        {pricing.membership.premium}/mo
+                      </div>
+                    </div>
                   </div>
-                  <div className="font-serif font-bold text-sm text-dark-charcoal">{pricing.membership.premium}/mo</div>
                 </div>
               </div>
+
+              <p className="text-[11px] text-dark-charcoal/60 pt-1">
+                Flexible monthly recurring membership &middot; Cancel anytime with zero lock-in.
+              </p>
             </div>
           </div>
 
@@ -460,11 +610,37 @@ export default function CompleteOfferingSection() {
                 <span>Corporate, Schools &amp; Institutional Programmes</span>
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90">
-                <span>90-Min Workshop: <strong>{pricing.corporate.awareness90Min}</strong></span>
-                <span>&bull; Half-Day: <strong>{pricing.corporate.halfDayWorkshop}</strong></span>
-                <span>&bull; 4-Wk Group: <strong>{pricing.corporate.fourWeekGroup}</strong></span>
-                <span>&bull; 8-Wk Institutional: <strong>{pricing.corporate.eightWeekInstitutional}</strong></span>
-                <span>&bull; Custom: <strong>{pricing.corporate.customTransformation}</strong></span>
+                <span>
+                  90-Min Workshop:{" "}
+                  <span className="line-through text-white/45 mr-1">
+                    {getStrikethroughPrice(pricing.corporate.awareness90Min)}
+                  </span>
+                  <strong>{pricing.corporate.awareness90Min}</strong>
+                </span>
+                <span>
+                  &bull; Half-Day:{" "}
+                  <span className="line-through text-white/45 mr-1">
+                    {getStrikethroughPrice(pricing.corporate.halfDayWorkshop)}
+                  </span>
+                  <strong>{pricing.corporate.halfDayWorkshop}</strong>
+                </span>
+                <span>
+                  &bull; 4-Wk Group:{" "}
+                  <span className="line-through text-white/45 mr-1">
+                    {getStrikethroughPrice(pricing.corporate.fourWeekGroup)}
+                  </span>
+                  <strong>{pricing.corporate.fourWeekGroup}</strong>
+                </span>
+                <span>
+                  &bull; 8-Wk Institutional:{" "}
+                  <span className="line-through text-white/45 mr-1">
+                    {getStrikethroughPrice(pricing.corporate.eightWeekInstitutional)}
+                  </span>
+                  <strong>{pricing.corporate.eightWeekInstitutional}</strong>
+                </span>
+                <span>
+                  &bull; Custom: <strong>{pricing.corporate.customTransformation}</strong>
+                </span>
               </div>
             </div>
             <a
@@ -492,7 +668,6 @@ export default function CompleteOfferingSection() {
             href="/support-for-children"
             className="w-full max-w-5xl rounded-[2.5rem] p-8 sm:p-12 lg:p-14 bg-gradient-to-br from-[#FFF9F3] via-[#FFF3E6] to-[#FEEAD3] border-2 border-amber-300/85 hover:border-amber-500 shadow-[0_12px_45px_-8px_rgba(217,119,6,0.18)] hover:shadow-[0_20px_55px_-8px_rgba(217,119,6,0.28)] hover:-translate-y-1.5 transition-all duration-300 group block text-center cursor-pointer relative overflow-hidden ring-4 ring-amber-400/25 hover:ring-amber-400/45"
           >
-            {/* Rich warm golden/amber glow on top right and soft orange on bottom left */}
             <div className="absolute -top-16 -right-16 w-80 h-80 bg-amber-300/35 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-orange-300/30 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-200/20 rounded-full blur-3xl pointer-events-none" />
@@ -541,14 +716,32 @@ export default function CompleteOfferingSection() {
                 </span>
               </div>
 
-              {/* Localized Children Programme Pricing Pill */}
+              {/* Localized Children Programme Pricing Pill with Strikethrough Discount */}
               <div className="pt-1 flex justify-center">
-                <span className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-amber-300/80 text-xs font-semibold text-[#4E3424] shadow-2xs">
-                  <span>8-Wk Group: <strong className="text-[#9A3412]">{pricing.programmes.group8Weeks.child}</strong></span>
+                <span className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-amber-300/80 text-xs font-semibold text-[#4E3424] shadow-2xs">
+                  <span>
+                    8-Wk Group:{" "}
+                    <span className="line-through text-[#4E3424]/45 font-normal mr-1">
+                      {getStrikethroughPrice(pricing.programmes.group8Weeks.child)}
+                    </span>
+                    <strong className="text-[#9A3412]">{pricing.programmes.group8Weeks.child}</strong>
+                  </span>
                   <span>&bull;</span>
-                  <span>Private 1-to-1: <strong className="text-[#9A3412]">{pricing.programmes.private8Weeks.child}</strong></span>
+                  <span>
+                    Private 1-to-1:{" "}
+                    <span className="line-through text-[#4E3424]/45 font-normal mr-1">
+                      {getStrikethroughPrice(pricing.programmes.private8Weeks.child)}
+                    </span>
+                    <strong className="text-[#9A3412]">{pricing.programmes.private8Weeks.child}</strong>
+                  </span>
                   <span>&bull;</span>
-                  <span>Complete Journey: <strong className="text-[#9A3412]">{pricing.programmes.completeJourney.child}</strong></span>
+                  <span>
+                    Complete Journey:{" "}
+                    <span className="line-through text-[#4E3424]/45 font-normal mr-1">
+                      {getStrikethroughPrice(pricing.programmes.completeJourney.child)}
+                    </span>
+                    <strong className="text-[#9A3412]">{pricing.programmes.completeJourney.child}</strong>
+                  </span>
                 </span>
               </div>
 
@@ -623,13 +816,7 @@ export default function CompleteOfferingSection() {
                     ))}
                   </div>
 
-                  {experiencePriceMap[exp.title] && (
-                    <div className="pt-2">
-                      <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white border border-muted-green/30 text-xs font-serif font-bold text-dark-charcoal shadow-2xs">
-                        {experiencePriceMap[exp.title]}
-                      </span>
-                    </div>
-                  )}
+                  <div className="pt-2">{renderExperiencePrice(exp.title)}</div>
                 </div>
 
                 <div className="pt-5 flex justify-center">

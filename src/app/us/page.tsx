@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -361,6 +362,11 @@ export default function UnitedStatesPage() {
             Many Americans find that traditional therapy is financially out of reach or bogged down by month-long waiting lists. Other platforms force you to speak to artificial intelligence bots that sound empty and formulaic. The Inner Compass 23 is built on a timeless premise: <strong>pure human presence</strong>. We do not provide clinical therapy, medical prescriptions, or psychiatric evaluation. We provide attentive, private, respectful listening from one human being to another.
           </p>
         </div>
+      </section>
+
+      {/* US Localized Pricing */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard variant="full" countryOverride="US" title="United States Programmes & Membership Pricing (USD)" />
       </section>
 
       {/* Direct Booking Form Section */}

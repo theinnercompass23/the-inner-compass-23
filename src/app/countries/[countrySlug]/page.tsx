@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import SafeImage from "@/components/SafeImage";
 import VideoStoriesSection from "@/components/VideoStoriesSection";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import {
   COUNTRIES_DATA,
   getCountryBySlug,
@@ -321,6 +322,15 @@ export default async function CountryPage({
             </Link>
           ))}
         </div>
+      </section>
+
+      {/* 5B. Country-Locked Localized Pricing (Discounted, Zero Mixing) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard
+          variant="full"
+          countryOverride={country.slug}
+          title={`${country.name} Programmes & Membership Pricing (${country.currency})`}
+        />
       </section>
 
       {/* 6. Clickable Cities Section (Tier 1, 2, 3) */}

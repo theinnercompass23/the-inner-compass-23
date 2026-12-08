@@ -41,8 +41,8 @@ export default function CountriesPage() {
 
       {/* Main Countries Grid */}
       <CountriesSection
-        title="10 International Hubs"
-        subtitle="Click any country below to explore city-level listening services, local timezones, and tailored support topics."
+        title="Your Local Country Hub"
+        subtitle="Explore city-level listening services, local timezones, and tailored support topics for your region."
         showViewAll={false}
       />
 

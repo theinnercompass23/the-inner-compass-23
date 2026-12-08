@@ -126,7 +126,47 @@ export function getRegionalModifiers(countrySlug: string): RegionalModifier {
     };
   }
 
-  if (countrySlug === "india" || countrySlug === "united-arab-emirates" || countrySlug === "singapore") {
+  if (countrySlug === "singapore" || countrySlug === "malaysia") {
+    return {
+      counselingSpelling: "counselling",
+      counselorSpelling: "counsellor",
+      primaryModifiers: [
+        "confidential & private",
+        "anonymous without sharing real name",
+        "no clinical records or waitlists",
+        "late night emotional support",
+        "safe space without judgment",
+      ],
+      systemComparison: "completely private 1-on-1 space separate from employers, insurers, and local institutions",
+      speedBenefit: "Instant private WhatsApp connection in local timezone",
+      currencyOrAffordability:
+        countrySlug === "singapore"
+          ? "Transparent local SGD (S$) pricing without long-term contracts"
+          : "Transparent local MYR (RM) pricing without long-term contracts",
+    };
+  }
+
+  if (countrySlug === "uae" || countrySlug === "united-arab-emirates" || countrySlug === "saudi-arabia") {
+    return {
+      counselingSpelling: "counseling",
+      counselorSpelling: "counselor",
+      primaryModifiers: [
+        "100% discreet & confidential",
+        "anonymous without sharing real name",
+        "private expat & resident support",
+        "late night emotional support",
+        "safe space without judgment",
+      ],
+      systemComparison: "100% discreet 1-on-1 space with zero employer or insurance disclosure",
+      speedBenefit: "Instant private WhatsApp connection in Gulf timezone",
+      currencyOrAffordability:
+        countrySlug === "saudi-arabia"
+          ? "Transparent local SAR pricing without long-term contracts"
+          : "Transparent local AED pricing without long-term contracts",
+    };
+  }
+
+  if (countrySlug === "india") {
     return {
       counselingSpelling: "counseling",
       counselorSpelling: "counselor",
@@ -139,7 +179,7 @@ export function getRegionalModifiers(countrySlug: string): RegionalModifier {
       ],
       systemComparison: "completely private 1-on-1 space free from social stigma or family gossip",
       speedBenefit: "Instant WhatsApp connection in English or Hindi",
-      currencyOrAffordability: "Accessible, transparent session pricing without long-term contracts",
+      currencyOrAffordability: "Accessible, transparent INR (₹) session pricing without long-term contracts",
     };
   }
 

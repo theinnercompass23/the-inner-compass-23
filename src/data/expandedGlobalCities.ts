@@ -112,17 +112,97 @@ const SPECS: QuickCitySpec[] = [
   { slug: "rotterdam", countrySlug: "netherlands", countryName: "Netherlands", name: "Rotterdam", stateOrRegion: "South Holland", tier: 1, population: "660K", timezone: "CET / CEST", nearby: ["amsterdam", "the-hague"] },
   { slug: "the-hague", countrySlug: "netherlands", countryName: "Netherlands", name: "The Hague", stateOrRegion: "South Holland", tier: 2, population: "560K", timezone: "CET / CEST", nearby: ["rotterdam", "amsterdam"] },
   { slug: "utrecht", countrySlug: "netherlands", countryName: "Netherlands", name: "Utrecht", stateOrRegion: "Utrecht", tier: 2, population: "370K", timezone: "CET / CEST", nearby: ["amsterdam", "rotterdam"] },
+  { slug: "eindhoven", countrySlug: "netherlands", countryName: "Netherlands", name: "Eindhoven", stateOrRegion: "North Brabant", tier: 2, population: "245K", timezone: "CET / CEST", nearby: ["rotterdam", "utrecht"] },
 
-  { slug: "orchard-river-valley", countrySlug: "singapore", countryName: "Singapore", name: "Orchard & River Valley", stateOrRegion: "Central Region", tier: 1, population: "Central Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
-  { slug: "jurong-east", countrySlug: "singapore", countryName: "Singapore", name: "Jurong & West Hub", stateOrRegion: "West Region", tier: 2, population: "West Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
-  { slug: "tampines", countrySlug: "singapore", countryName: "Singapore", name: "Tampines & East Coast", stateOrRegion: "East Region", tier: 2, population: "East Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
-  { slug: "woodlands", countrySlug: "singapore", countryName: "Singapore", name: "Woodlands & North", stateOrRegion: "North Region", tier: 2, population: "North Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
+  // Singapore — All 5 Regions & Major Residential / Business Hubs
+  { slug: "orchard-river-valley", countrySlug: "singapore", countryName: "Singapore", name: "Orchard & River Valley", stateOrRegion: "Central Region", tier: 1, population: "Central Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city", "marina-bay"] },
+  { slug: "marina-bay", countrySlug: "singapore", countryName: "Singapore", name: "Marina Bay & Raffles Place", stateOrRegion: "Central CBD", tier: 1, population: "CBD Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city", "orchard-river-valley"] },
+  { slug: "jurong-east", countrySlug: "singapore", countryName: "Singapore", name: "Jurong East & West Hub", stateOrRegion: "West Region", tier: 2, population: "West Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city", "bukit-timah"] },
+  { slug: "tampines", countrySlug: "singapore", countryName: "Singapore", name: "Tampines & East Coast", stateOrRegion: "East Region", tier: 2, population: "East Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city", "punggol-sengkang"] },
+  { slug: "woodlands", countrySlug: "singapore", countryName: "Singapore", name: "Woodlands & Yishun", stateOrRegion: "North Region", tier: 2, population: "North Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city", "bishan-toa-payoh"] },
+  { slug: "punggol-sengkang", countrySlug: "singapore", countryName: "Singapore", name: "Punggol & Sengkang", stateOrRegion: "North-East Region", tier: 2, population: "North-East Hub", timezone: "SGT (UTC+8)", nearby: ["tampines", "bishan-toa-payoh"] },
+  { slug: "bishan-toa-payoh", countrySlug: "singapore", countryName: "Singapore", name: "Bishan & Toa Payoh", stateOrRegion: "Central-North", tier: 2, population: "Heartland Hub", timezone: "SGT (UTC+8)", nearby: ["orchard-river-valley", "singapore-city"] },
+  { slug: "bukit-timah", countrySlug: "singapore", countryName: "Singapore", name: "Bukit Timah & Holland Village", stateOrRegion: "Central-West", tier: 2, population: "Residential Hub", timezone: "SGT (UTC+8)", nearby: ["orchard-river-valley", "jurong-east"] },
 
-  { slug: "cork", countrySlug: "ireland", countryName: "Ireland", name: "Cork", stateOrRegion: "Munster", tier: 2, population: "225K", timezone: "GMT / IST", nearby: ["dublin", "galway"] },
-  { slug: "galway", countrySlug: "ireland", countryName: "Ireland", name: "Galway", stateOrRegion: "Connacht", tier: 2, population: "85K", timezone: "GMT / IST", nearby: ["dublin", "cork"] },
+  // Ireland — Provinces & Major Cities
+  { slug: "cork", countrySlug: "ireland", countryName: "Ireland", name: "Cork", stateOrRegion: "Munster", tier: 1, population: "225K", timezone: "GMT / IST", nearby: ["dublin", "galway"] },
+  { slug: "galway", countrySlug: "ireland", countryName: "Ireland", name: "Galway", stateOrRegion: "Connacht", tier: 2, population: "85K", timezone: "GMT / IST", nearby: ["dublin", "limerick"] },
+  { slug: "limerick", countrySlug: "ireland", countryName: "Ireland", name: "Limerick", stateOrRegion: "Munster", tier: 2, population: "102K", timezone: "GMT / IST", nearby: ["cork", "galway"] },
+  { slug: "waterford", countrySlug: "ireland", countryName: "Ireland", name: "Waterford", stateOrRegion: "Munster", tier: 3, population: "60K", timezone: "GMT / IST", nearby: ["cork", "dublin"] },
 
+  // New Zealand — North & South Island Hubs
   { slug: "wellington", countrySlug: "new-zealand", countryName: "New Zealand", name: "Wellington", stateOrRegion: "North Island", tier: 1, population: "440K Metro", timezone: "NZST / NZDT", nearby: ["auckland", "christchurch"] },
-  { slug: "christchurch", countrySlug: "new-zealand", countryName: "New Zealand", name: "Christchurch", stateOrRegion: "South Island", tier: 2, population: "410K", timezone: "NZST / NZDT", nearby: ["wellington", "auckland"] },
+  { slug: "christchurch", countrySlug: "new-zealand", countryName: "New Zealand", name: "Christchurch", stateOrRegion: "Canterbury", tier: 1, population: "410K", timezone: "NZST / NZDT", nearby: ["wellington", "queenstown"] },
+  { slug: "hamilton", countrySlug: "new-zealand", countryName: "New Zealand", name: "Hamilton", stateOrRegion: "Waikato", tier: 2, population: "185K", timezone: "NZST / NZDT", nearby: ["auckland", "wellington"] },
+  { slug: "queenstown", countrySlug: "new-zealand", countryName: "New Zealand", name: "Queenstown", stateOrRegion: "Otago", tier: 2, population: "52K", timezone: "NZST / NZDT", nearby: ["christchurch", "wellington"] },
+
+  // France — Major Regions & Metropolitan Cities
+  { slug: "paris", countrySlug: "france", countryName: "France", name: "Paris", stateOrRegion: "Île-de-France", tier: 1, population: "11.2M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["lyon", "bordeaux"] },
+  { slug: "lyon", countrySlug: "france", countryName: "France", name: "Lyon", stateOrRegion: "Auvergne-Rhône-Alpes", tier: 1, population: "2.3M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["paris", "marseille"] },
+  { slug: "marseille", countrySlug: "france", countryName: "France", name: "Marseille", stateOrRegion: "Provence-Alpes-Côte d'Azur", tier: 1, population: "1.9M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["nice", "lyon"] },
+  { slug: "toulouse", countrySlug: "france", countryName: "France", name: "Toulouse", stateOrRegion: "Occitanie", tier: 2, population: "1.5M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["bordeaux", "marseille"] },
+  { slug: "nice", countrySlug: "france", countryName: "France", name: "Nice", stateOrRegion: "French Riviera", tier: 2, population: "1.0M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["marseille", "lyon"] },
+  { slug: "bordeaux", countrySlug: "france", countryName: "France", name: "Bordeaux", stateOrRegion: "Nouvelle-Aquitaine", tier: 2, population: "1.4M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["paris", "toulouse"] },
+
+  // Switzerland — Major Cantons & Cities
+  { slug: "zurich", countrySlug: "switzerland", countryName: "Switzerland", name: "Zurich", stateOrRegion: "Canton of Zurich", tier: 1, population: "1.4M Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["basel", "bern"] },
+  { slug: "geneva", countrySlug: "switzerland", countryName: "Switzerland", name: "Geneva", stateOrRegion: "Canton of Geneva", tier: 1, population: "620K Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["lausanne", "bern"] },
+  { slug: "basel", countrySlug: "switzerland", countryName: "Switzerland", name: "Basel", stateOrRegion: "Basel-Stadt", tier: 2, population: "560K Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["zurich", "bern"] },
+  { slug: "bern", countrySlug: "switzerland", countryName: "Switzerland", name: "Bern", stateOrRegion: "Canton of Bern", tier: 2, population: "420K Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["zurich", "lausanne"] },
+  { slug: "lausanne", countrySlug: "switzerland", countryName: "Switzerland", name: "Lausanne", stateOrRegion: "Vaud", tier: 2, population: "430K Metro", timezone: "CET / CEST (UTC+1/+2)", nearby: ["geneva", "bern"] },
+
+  // Malaysia — States & Major Cities
+  { slug: "kuala-lumpur", countrySlug: "malaysia", countryName: "Malaysia", name: "Kuala Lumpur", stateOrRegion: "Klang Valley / Federal Territory", tier: 1, population: "8.6M Metro", timezone: "MYT (UTC+8)", nearby: ["petaling-jaya", "shah-alam"] },
+  { slug: "george-town-penang", countrySlug: "malaysia", countryName: "Malaysia", name: "George Town (Penang)", stateOrRegion: "Penang", tier: 1, population: "1.8M State", timezone: "MYT (UTC+8)", nearby: ["kuala-lumpur", "petaling-jaya"] },
+  { slug: "johor-bahru", countrySlug: "malaysia", countryName: "Malaysia", name: "Johor Bahru", stateOrRegion: "Johor", tier: 1, population: "2.1M Metro", timezone: "MYT (UTC+8)", nearby: ["kuala-lumpur", "shah-alam"] },
+  { slug: "petaling-jaya", countrySlug: "malaysia", countryName: "Malaysia", name: "Petaling Jaya", stateOrRegion: "Selangor", tier: 2, population: "920K", timezone: "MYT (UTC+8)", nearby: ["kuala-lumpur", "shah-alam"] },
+  { slug: "shah-alam", countrySlug: "malaysia", countryName: "Malaysia", name: "Shah Alam & Subang Jaya", stateOrRegion: "Selangor", tier: 2, population: "1.2M", timezone: "MYT (UTC+8)", nearby: ["kuala-lumpur", "petaling-jaya"] },
+  { slug: "kota-kinabalu", countrySlug: "malaysia", countryName: "Malaysia", name: "Kota Kinabalu", stateOrRegion: "Sabah", tier: 2, population: "580K", timezone: "MYT (UTC+8)", nearby: ["kuala-lumpur", "johor-bahru"] },
+
+  // Japan — Prefectures & Major Cities
+  { slug: "tokyo", countrySlug: "japan", countryName: "Japan", name: "Tokyo", stateOrRegion: "Kanto Region", tier: 1, population: "37.1M Metro", timezone: "JST (UTC+9)", nearby: ["yokohama", "nagoya"] },
+  { slug: "osaka", countrySlug: "japan", countryName: "Japan", name: "Osaka", stateOrRegion: "Kansai Region", tier: 1, population: "19.0M Metro", timezone: "JST (UTC+9)", nearby: ["nagoya", "fukuoka"] },
+  { slug: "yokohama", countrySlug: "japan", countryName: "Japan", name: "Yokohama", stateOrRegion: "Kanagawa", tier: 1, population: "3.8M", timezone: "JST (UTC+9)", nearby: ["tokyo", "nagoya"] },
+  { slug: "nagoya", countrySlug: "japan", countryName: "Japan", name: "Nagoya", stateOrRegion: "Aichi / Chubu", tier: 2, population: "9.5M Metro", timezone: "JST (UTC+9)", nearby: ["tokyo", "osaka"] },
+  { slug: "sapporo", countrySlug: "japan", countryName: "Japan", name: "Sapporo", stateOrRegion: "Hokkaido", tier: 2, population: "2.0M", timezone: "JST (UTC+9)", nearby: ["tokyo", "yokohama"] },
+  { slug: "fukuoka", countrySlug: "japan", countryName: "Japan", name: "Fukuoka", stateOrRegion: "Kyushu", tier: 2, population: "2.6M Metro", timezone: "JST (UTC+9)", nearby: ["osaka", "nagoya"] },
+
+  // Philippines — Metro Manila, Visayas & Mindanao
+  { slug: "metro-manila", countrySlug: "philippines", countryName: "Philippines", name: "Metro Manila", stateOrRegion: "National Capital Region (NCR)", tier: 1, population: "14.6M Metro", timezone: "PHT (UTC+8)", nearby: ["makati-bgc", "quezon-city"] },
+  { slug: "makati-bgc", countrySlug: "philippines", countryName: "Philippines", name: "Makati & BGC Taguig", stateOrRegion: "NCR Business District", tier: 1, population: "1.6M", timezone: "PHT (UTC+8)", nearby: ["metro-manila", "quezon-city"] },
+  { slug: "quezon-city", countrySlug: "philippines", countryName: "Philippines", name: "Quezon City", stateOrRegion: "National Capital Region", tier: 1, population: "3.1M", timezone: "PHT (UTC+8)", nearby: ["metro-manila", "makati-bgc"] },
+  { slug: "cebu-city", countrySlug: "philippines", countryName: "Philippines", name: "Cebu City", stateOrRegion: "Central Visayas", tier: 2, population: "3.2M Metro", timezone: "PHT (UTC+8)", nearby: ["iloilo-city", "davao-city"] },
+  { slug: "davao-city", countrySlug: "philippines", countryName: "Philippines", name: "Davao City", stateOrRegion: "Davao Region", tier: 2, population: "1.9M", timezone: "PHT (UTC+8)", nearby: ["cebu-city", "metro-manila"] },
+  { slug: "iloilo-city", countrySlug: "philippines", countryName: "Philippines", name: "Iloilo City", stateOrRegion: "Western Visayas", tier: 2, population: "490K", timezone: "PHT (UTC+8)", nearby: ["cebu-city", "metro-manila"] },
+
+  // Saudi Arabia — Provinces & Major Cities
+  { slug: "riyadh", countrySlug: "saudi-arabia", countryName: "Saudi Arabia", name: "Riyadh", stateOrRegion: "Riyadh Province", tier: 1, population: "7.8M", timezone: "AST (UTC+3)", nearby: ["dammam", "al-khobar"] },
+  { slug: "jeddah", countrySlug: "saudi-arabia", countryName: "Saudi Arabia", name: "Jeddah", stateOrRegion: "Makkah Province", tier: 1, population: "4.8M", timezone: "AST (UTC+3)", nearby: ["makkah", "madinah"] },
+  { slug: "dammam", countrySlug: "saudi-arabia", countryName: "Saudi Arabia", name: "Dammam", stateOrRegion: "Eastern Province", tier: 2, population: "1.5M", timezone: "AST (UTC+3)", nearby: ["al-khobar", "riyadh"] },
+  { slug: "al-khobar", countrySlug: "saudi-arabia", countryName: "Saudi Arabia", name: "Al Khobar & Dhahran", stateOrRegion: "Eastern Province", tier: 2, population: "1.1M", timezone: "AST (UTC+3)", nearby: ["dammam", "riyadh"] },
+  { slug: "makkah", countrySlug: "saudi-arabia", countryName: "Saudi Arabia", name: "Makkah", stateOrRegion: "Makkah Province", tier: 2, population: "2.4M", timezone: "AST (UTC+3)", nearby: ["jeddah", "madinah"] },
+  { slug: "madinah", countrySlug: "saudi-arabia", countryName: "Saudi Arabia", name: "Madinah", stateOrRegion: "Madinah Province", tier: 2, population: "1.6M", timezone: "AST (UTC+3)", nearby: ["jeddah", "makkah"] },
+
+  // South Africa — Provinces & Major Cities
+  { slug: "johannesburg", countrySlug: "south-africa", countryName: "South Africa", name: "Johannesburg", stateOrRegion: "Gauteng", tier: 1, population: "6.3M Metro", timezone: "SAST (UTC+2)", nearby: ["pretoria", "durban"] },
+  { slug: "cape-town", countrySlug: "south-africa", countryName: "South Africa", name: "Cape Town", stateOrRegion: "Western Cape", tier: 1, population: "4.9M Metro", timezone: "SAST (UTC+2)", nearby: ["gqeberha", "johannesburg"] },
+  { slug: "durban", countrySlug: "south-africa", countryName: "South Africa", name: "Durban", stateOrRegion: "KwaZulu-Natal", tier: 2, population: "3.2M Metro", timezone: "SAST (UTC+2)", nearby: ["johannesburg", "pretoria"] },
+  { slug: "pretoria", countrySlug: "south-africa", countryName: "South Africa", name: "Pretoria", stateOrRegion: "Gauteng", tier: 2, population: "2.8M Metro", timezone: "SAST (UTC+2)", nearby: ["johannesburg", "durban"] },
+  { slug: "gqeberha", countrySlug: "south-africa", countryName: "South Africa", name: "Gqeberha (Port Elizabeth)", stateOrRegion: "Eastern Cape", tier: 2, population: "1.3M Metro", timezone: "SAST (UTC+2)", nearby: ["cape-town", "durban"] },
+
+  // Brazil — States & Major Cities
+  { slug: "sao-paulo", countrySlug: "brazil", countryName: "Brazil", name: "São Paulo", stateOrRegion: "State of São Paulo", tier: 1, population: "22.6M Metro", timezone: "BRT (UTC-3)", nearby: ["rio-de-janeiro", "curitiba"] },
+  { slug: "rio-de-janeiro", countrySlug: "brazil", countryName: "Brazil", name: "Rio de Janeiro", stateOrRegion: "State of Rio de Janeiro", tier: 1, population: "13.7M Metro", timezone: "BRT (UTC-3)", nearby: ["sao-paulo", "belo-horizonte"] },
+  { slug: "brasilia", countrySlug: "brazil", countryName: "Brazil", name: "Brasília", stateOrRegion: "Federal District", tier: 2, population: "4.8M Metro", timezone: "BRT (UTC-3)", nearby: ["belo-horizonte", "sao-paulo"] },
+  { slug: "belo-horizonte", countrySlug: "brazil", countryName: "Brazil", name: "Belo Horizonte", stateOrRegion: "Minas Gerais", tier: 2, population: "6.2M Metro", timezone: "BRT (UTC-3)", nearby: ["rio-de-janeiro", "sao-paulo"] },
+  { slug: "curitiba", countrySlug: "brazil", countryName: "Brazil", name: "Curitiba", stateOrRegion: "Paraná", tier: 2, population: "3.8M Metro", timezone: "BRT (UTC-3)", nearby: ["sao-paulo", "rio-de-janeiro"] },
+
+  // Mexico — States & Major Cities
+  { slug: "mexico-city", countrySlug: "mexico", countryName: "Mexico", name: "Mexico City (CDMX)", stateOrRegion: "Ciudad de México", tier: 1, population: "22.3M Metro", timezone: "CST (UTC-6)", nearby: ["puebla", "guadalajara"] },
+  { slug: "guadalajara", countrySlug: "mexico", countryName: "Mexico", name: "Guadalajara", stateOrRegion: "Jalisco", tier: 1, population: "5.4M Metro", timezone: "CST (UTC-6)", nearby: ["mexico-city", "monterrey"] },
+  { slug: "monterrey", countrySlug: "mexico", countryName: "Mexico", name: "Monterrey", stateOrRegion: "Nuevo León", tier: 1, population: "5.3M Metro", timezone: "CST (UTC-6)", nearby: ["guadalajara", "mexico-city"] },
+  { slug: "puebla", countrySlug: "mexico", countryName: "Mexico", name: "Puebla", stateOrRegion: "Puebla", tier: 2, population: "3.3M Metro", timezone: "CST (UTC-6)", nearby: ["mexico-city", "cancun"] },
+  { slug: "cancun", countrySlug: "mexico", countryName: "Mexico", name: "Cancún & Riviera Maya", stateOrRegion: "Quintana Roo", tier: 2, population: "1.0M", timezone: "EST (UTC-5)", nearby: ["mexico-city", "puebla"] },
 ];
 
 export const EXPANDED_GLOBAL_CITIES: CityData[] = SPECS.map(makeCity);

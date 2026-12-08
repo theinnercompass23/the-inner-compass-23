@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { normalizeCountryInput } from "@/data/pricing";
 
 export async function GET(req: NextRequest) {
-  // 1. Optional query override for testing (e.g. ?country=US or ?country=IN)
-  const queryCountry = req.nextUrl.searchParams.get("country");
-  if (queryCountry && /^[a-zA-Z]{2}$/.test(queryCountry)) {
+  // 1. Optional query override for testing (e.g. ?country=SG or ?country=singapore)
+  const rawQueryCountry = req.nextUrl.searchParams.get("country");
+  const normalizedQuery = normalizeCountryInput(rawQueryCountry);
+  if (normalizedQuery) {
     return NextResponse.json(
       {
-        countryCode: queryCountry.toUpperCase(),
+        countryCode: normalizedQuery,
         regionCode: null,
         city: null,
         source: "query",
@@ -16,14 +18,15 @@ export async function GET(req: NextRequest) {
   }
 
   // 2. Check Vercel / Cloudflare verified edge geolocation headers
-  const vercelCountry = req.headers.get("x-vercel-ip-country");
-  const cfCountry = req.headers.get("cf-ipcountry");
-  const headerCountry = vercelCountry || (cfCountry && cfCountry !== "XX" ? cfCountry : null);
+  const vercelCountry = normalizeCountryInput(req.headers.get("x-vercel-ip-country"));
+  const cfRaw = req.headers.get("cf-ipcountry");
+  const cfCountry = cfRaw && cfRaw !== "XX" ? normalizeCountryInput(cfRaw) : null;
+  const headerCountry = vercelCountry || cfCountry;
 
-  if (headerCountry && /^[a-zA-Z]{2}$/.test(headerCountry)) {
+  if (headerCountry) {
     return NextResponse.json(
       {
-        countryCode: headerCountry.toUpperCase(),
+        countryCode: headerCountry,
         regionCode: req.headers.get("x-vercel-ip-country-region") || null,
         city: req.headers.get("x-vercel-ip-city")
           ? decodeURIComponent(req.headers.get("x-vercel-ip-city") as string)
@@ -34,43 +37,47 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  // 3. Fallback: IP lookup via freeipapi.com if client IP is public
+  // 3. Fallback: IP lookup via freeipapi.com
+  // For public client IPs, query that IP; for localhost/private dev IPs, query outbound/VPN IP directly.
   const forwardedFor = req.headers.get("x-forwarded-for");
   const clientIp = forwardedFor ? forwardedFor.split(",")[0].trim() : null;
+  const isLocalOrPrivate =
+    !clientIp ||
+    clientIp.startsWith("127.") ||
+    clientIp.startsWith("192.168.") ||
+    clientIp.startsWith("10.") ||
+    clientIp === "::1";
 
-  if (
-    clientIp &&
-    !clientIp.startsWith("127.") &&
-    !clientIp.startsWith("192.168.") &&
-    !clientIp.startsWith("10.") &&
-    clientIp !== "::1"
-  ) {
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 2000);
-      const res = await fetch(`https://freeipapi.com/api/json/${encodeURIComponent(clientIp)}`, {
-        signal: controller.signal,
-        cache: "no-store",
-      });
-      clearTimeout(timeout);
+  const lookupUrl = isLocalOrPrivate
+    ? "https://freeipapi.com/api/json"
+    : `https://freeipapi.com/api/json/${encodeURIComponent(clientIp)}`;
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.countryCode && /^[a-zA-Z]{2}$/.test(data.countryCode)) {
-          return NextResponse.json(
-            {
-              countryCode: data.countryCode.toUpperCase(),
-              regionCode: data.regionName || null,
-              city: data.cityName || null,
-              source: "ip-lookup",
-            },
-            { headers: { "Cache-Control": "no-store" } }
-          );
-        }
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2200);
+    const res = await fetch(lookupUrl, {
+      signal: controller.signal,
+      cache: "no-store",
+    });
+    clearTimeout(timeout);
+
+    if (res.ok) {
+      const data = await res.json();
+      const ipCountry = normalizeCountryInput(data?.countryCode);
+      if (ipCountry) {
+        return NextResponse.json(
+          {
+            countryCode: ipCountry,
+            regionCode: data.regionName || null,
+            city: data.cityName || null,
+            source: "ip-lookup",
+          },
+          { headers: { "Cache-Control": "no-store" } }
+        );
       }
-    } catch {
-      // Ignore timeout or network errors
     }
+  } catch {
+    // Ignore timeout or network errors
   }
 
   // 4. Signal client to use timezone/locale fallback

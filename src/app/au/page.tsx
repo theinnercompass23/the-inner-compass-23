@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -258,6 +259,11 @@ export default function AustraliaPage() {
             The Inner Compass 23 does not provide clinical psychological therapy, mental health diagnoses, or medical treatment. We are a human peer listening service designed for everyday people who need someone attentive, understanding, and respectful to talk to about loneliness, heartbreak, or life stress without judgment.
           </p>
         </div>
+      </section>
+
+      {/* Australia Localized Pricing */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard variant="full" countryOverride="AU" title="Australia Programmes & Membership Pricing (AUD)" />
       </section>
 
       {/* Direct Booking Form Section */}

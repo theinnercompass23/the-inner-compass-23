@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -259,6 +260,11 @@ export default function UnitedKingdomPage() {
             We are not a substitute for clinical psychological care or emergency medical intervention. The Inner Compass 23 exists for the millions of people who are not in medical danger, but who feel desperately lonely, stuck after a heartbreak, overwhelmed by family friction, or in need of someone patient to listen. No paperwork, no clinical files, just pure human presence.
           </p>
         </div>
+      </section>
+
+      {/* UK Localized Pricing */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard variant="full" countryOverride="GB" title="United Kingdom Programmes & Membership Pricing (GBP)" />
       </section>
 
       {/* Direct Booking Form Section */}

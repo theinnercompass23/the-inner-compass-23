@@ -7,6 +7,7 @@ import VideoStoriesSection from "@/components/VideoStoriesSection";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import CityProgrammaticLinks from "@/components/CityProgrammaticLinks";
 import SpotifyPodcastSection from "@/components/SpotifyPodcastSection";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { AI_READY_FAQS } from "@/data/aiFaqs";
 import {
   CITIES_DATA,
@@ -544,6 +545,17 @@ export default async function CityPage({
             <strong>Clear Scope:</strong> The Inner Compass 23 is a peer listening service, not a psychiatric clinic or medical facility. We cannot promise absolute confidentiality in rare situations where there is immediate life-threatening danger, severe self-harm risk, or child abuse, in which case safeguarding authorities must be contacted.
           </p>
         </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 7B. COUNTRY-LOCKED LOCALIZED PRICING                      */}
+      {/* ========================================================= */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard
+          variant="full"
+          countryOverride={city.countrySlug}
+          title={`${city.name} (${city.countryName}) Programmes & Support Pricing`}
+        />
       </section>
 
       {/* ========================================================= */}

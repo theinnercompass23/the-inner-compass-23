@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { WHATSAPP_DISPLAY, buildDirectWhatsAppUrl } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -240,6 +241,11 @@ export default function UnitedArabEmiratesPage() {
             We understand that many professionals in the UAE hesitate to seek support because they worry about employer records or social gossip. The Inner Compass 23 is completely separate from your employer, insurance, or local clinics. We are non-clinical peer listeners. You can speak under a pseudonym or first name only. What you discuss is held with utmost dignity and privacy.
           </p>
         </div>
+      </section>
+
+      {/* UAE Localized Pricing */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard variant="full" countryOverride="AE" title="United Arab Emirates Programmes & Membership Pricing (AED)" />
       </section>
 
       {/* Direct Booking Form Section */}

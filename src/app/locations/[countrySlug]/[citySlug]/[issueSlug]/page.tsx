@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import SafeImage from "@/components/SafeImage";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import SpotifyPodcastSection from "@/components/SpotifyPodcastSection";
+import LocalizedPricingCard from "@/components/LocalizedPricingCard";
 import { CITIES_DATA, getCityBySlug, getCitiesByCountry } from "@/data/cities";
 import { getCountryBySlug } from "@/data/countries";
 import { CORE_ISSUES, getIssueBySlug, getRegionalModifiers, getDynamicFaqs } from "@/data/issues";
@@ -388,6 +389,17 @@ export default async function DynamicCityIssuePage({
             Not every emotional struggle is a psychiatric illness. Most of the time, what you need is simply a compassionate, non-judgmental human being who won&apos;t evaluate you, label you with clinical disorders, or give patronizing advice. The Inner Compass 23 listeners are trained to offer pure, patient, active listening from one human to another.
           </p>
         </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* 2B. COUNTRY-LOCKED LOCALIZED PRICING                      */}
+      {/* ========================================================= */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocalizedPricingCard
+          variant="full"
+          countryOverride={city.countrySlug}
+          title={`${city.name} (${city.countryName}) Programmes & Support Pricing`}
+        />
       </section>
 
       {/* ========================================================= */}

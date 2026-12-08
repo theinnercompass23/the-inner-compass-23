@@ -25,6 +25,7 @@ export interface AudiencePrices {
 
 export interface CountryPricingProfile {
   code: SupportedRegionCode;
+  isoCode: string;
   countryName: string;
   countrySlug: string;
   currency: string;
@@ -45,9 +46,8 @@ export interface CountryPricingProfile {
     private8Weeks: AudiencePrices;
     completeJourney: AudiencePrices;
   };
-  // C. The Growth Circle Monthly Membership
+  // C. The Growth Circle Monthly Membership (Basic removed — Plus & Premium only)
   membership: {
-    basic: string;
     plus: string; // Main / Recommended offering
     premium: string;
   };
@@ -64,6 +64,7 @@ export interface CountryPricingProfile {
 export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProfile> = {
   US: {
     code: "US",
+    isoCode: "US",
     countryName: "United States",
     countrySlug: "united-states",
     currency: "USD",
@@ -83,7 +84,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "$1,499", adult: "$1,799", child: "$1,599" },
     },
     membership: {
-      basic: "$19",
       plus: "$39",
       premium: "$79",
     },
@@ -97,6 +97,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   IN: {
     code: "IN",
+    isoCode: "IN",
     countryName: "India",
     countrySlug: "india",
     currency: "INR",
@@ -116,7 +117,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "₹42,999", adult: "₹51,999", child: "₹46,999" },
     },
     membership: {
-      basic: "₹499",
       plus: "₹999",
       premium: "₹1,999",
     },
@@ -130,6 +130,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   CA: {
     code: "CA",
+    isoCode: "CA",
     countryName: "Canada",
     countrySlug: "canada",
     currency: "CAD",
@@ -149,7 +150,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "C$1,999", adult: "C$2,399", child: "C$2,150" },
     },
     membership: {
-      basic: "C$25",
       plus: "C$52",
       premium: "C$105",
     },
@@ -163,6 +163,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   GB: {
     code: "GB",
+    isoCode: "GB",
     countryName: "United Kingdom",
     countrySlug: "united-kingdom",
     currency: "GBP",
@@ -182,7 +183,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "£1,149", adult: "£1,375", child: "£1,225" },
     },
     membership: {
-      basic: "£15",
       plus: "£29",
       premium: "£59",
     },
@@ -196,11 +196,12 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   EU: {
     code: "EU",
-    countryName: "Europe",
+    isoCode: "DE",
+    countryName: "Germany",
     countrySlug: "germany",
     currency: "EUR",
     symbol: "€",
-    flag: "🇪🇺",
+    flag: "🇩🇪",
     timezoneLabel: "CET / CEST",
     entry: {
       tic23Test: "€17",
@@ -215,7 +216,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "€1,299", adult: "€1,550", child: "€1,380" },
     },
     membership: {
-      basic: "€17",
       plus: "€34",
       premium: "€69",
     },
@@ -229,8 +229,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   CH: {
     code: "CH",
+    isoCode: "CH",
     countryName: "Switzerland",
-    countrySlug: "germany",
+    countrySlug: "switzerland",
     currency: "CHF",
     symbol: "CHF ",
     flag: "🇨🇭",
@@ -248,7 +249,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "CHF 1,240", adult: "CHF 1,490", child: "CHF 1,325" },
     },
     membership: {
-      basic: "CHF 16",
       plus: "CHF 31",
       premium: "CHF 63",
     },
@@ -262,6 +262,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   SG: {
     code: "SG",
+    isoCode: "SG",
     countryName: "Singapore",
     countrySlug: "singapore",
     currency: "SGD",
@@ -281,7 +282,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "S$1,799", adult: "S$2,159", child: "S$1,929" },
     },
     membership: {
-      basic: "S$25",
       plus: "S$49",
       premium: "S$99",
     },
@@ -295,8 +295,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   MY: {
     code: "MY",
+    isoCode: "MY",
     countryName: "Malaysia",
-    countrySlug: "singapore",
+    countrySlug: "malaysia",
     currency: "MYR",
     symbol: "RM ",
     flag: "🇲🇾",
@@ -314,7 +315,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "RM 4,799", adult: "RM 5,759", child: "RM 5,119" },
     },
     membership: {
-      basic: "RM 59",
       plus: "RM 99",
       premium: "RM 199",
     },
@@ -328,8 +328,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   JP: {
     code: "JP",
+    isoCode: "JP",
     countryName: "Japan",
-    countrySlug: "singapore",
+    countrySlug: "japan",
     currency: "JPY",
     symbol: "¥",
     flag: "🇯🇵",
@@ -347,7 +348,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "¥179,800", adult: "¥215,800", child: "¥191,800" },
     },
     membership: {
-      basic: "¥2,500",
       plus: "¥4,900",
       premium: "¥9,900",
     },
@@ -361,6 +361,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   AU: {
     code: "AU",
+    isoCode: "AU",
     countryName: "Australia",
     countrySlug: "australia",
     currency: "AUD",
@@ -380,7 +381,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "A$2,280", adult: "A$2,735", child: "A$2,430" },
     },
     membership: {
-      basic: "A$29",
       plus: "A$59",
       premium: "A$119",
     },
@@ -394,6 +394,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   NZ: {
     code: "NZ",
+    isoCode: "NZ",
     countryName: "New Zealand",
     countrySlug: "new-zealand",
     currency: "NZD",
@@ -413,7 +414,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "NZ$2,540", adult: "NZ$3,050", child: "NZ$2,710" },
     },
     membership: {
-      basic: "NZ$32",
       plus: "NZ$65",
       premium: "NZ$129",
     },
@@ -427,8 +427,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   PH: {
     code: "PH",
+    isoCode: "PH",
     countryName: "Philippines",
-    countrySlug: "singapore",
+    countrySlug: "philippines",
     currency: "PHP",
     symbol: "₱",
     flag: "🇵🇭",
@@ -446,7 +447,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "₱53,999", adult: "₱64,999", child: "₱57,999" },
     },
     membership: {
-      basic: "₱599",
       plus: "₱1,199",
       premium: "₱2,399",
     },
@@ -460,6 +460,7 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   AE: {
     code: "AE",
+    isoCode: "AE",
     countryName: "United Arab Emirates",
     countrySlug: "uae",
     currency: "AED",
@@ -479,7 +480,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "AED 5,399", adult: "AED 6,499", child: "AED 5,799" },
     },
     membership: {
-      basic: "AED 69",
       plus: "AED 139",
       premium: "AED 279",
     },
@@ -493,8 +493,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   SA: {
     code: "SA",
+    isoCode: "SA",
     countryName: "Saudi Arabia",
-    countrySlug: "uae",
+    countrySlug: "saudi-arabia",
     currency: "SAR",
     symbol: "SAR ",
     flag: "🇸🇦",
@@ -512,7 +513,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "SAR 5,399", adult: "SAR 6,499", child: "SAR 5,799" },
     },
     membership: {
-      basic: "SAR 69",
       plus: "SAR 139",
       premium: "SAR 279",
     },
@@ -526,8 +526,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   ZA: {
     code: "ZA",
+    isoCode: "ZA",
     countryName: "South Africa",
-    countrySlug: "united-kingdom",
+    countrySlug: "south-africa",
     currency: "ZAR",
     symbol: "R",
     flag: "🇿🇦",
@@ -545,7 +546,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "R14,999", adult: "R17,999", child: "R15,999" },
     },
     membership: {
-      basic: "R199",
       plus: "R399",
       premium: "R799",
     },
@@ -559,8 +559,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   BR: {
     code: "BR",
+    isoCode: "BR",
     countryName: "Brazil",
-    countrySlug: "united-states",
+    countrySlug: "brazil",
     currency: "BRL",
     symbol: "R$",
     flag: "🇧🇷",
@@ -578,7 +579,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "R$5,999", adult: "R$7,199", child: "R$6,399" },
     },
     membership: {
-      basic: "R$99",
       plus: "R$199",
       premium: "R$399",
     },
@@ -592,8 +592,9 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
   },
   MX: {
     code: "MX",
+    isoCode: "MX",
     countryName: "Mexico",
-    countrySlug: "united-states",
+    countrySlug: "mexico",
     currency: "MXN",
     symbol: "MXN ",
     flag: "🇲🇽",
@@ -611,7 +612,6 @@ export const COUNTRY_PRICING_MAP: Record<SupportedRegionCode, CountryPricingProf
       completeJourney: { teen: "MXN 14,999", adult: "MXN 17,999", child: "MXN 15,999" },
     },
     membership: {
-      basic: "MXN 199",
       plus: "MXN 399",
       premium: "MXN 799",
     },
@@ -631,38 +631,178 @@ const EUROZONE_ISO_CODES = new Set([
 
 const EU_COUNTRY_SLUG_MAP: Record<string, { name: string; slug: string; flag: string }> = {
   DE: { name: "Germany", slug: "germany", flag: "🇩🇪" },
-  FR: { name: "France", slug: "germany", flag: "🇫🇷" },
+  FR: { name: "France", slug: "france", flag: "🇫🇷" },
   NL: { name: "Netherlands", slug: "netherlands", flag: "🇳🇱" },
   IE: { name: "Ireland", slug: "ireland", flag: "🇮🇪" },
 };
 
-export function resolveRegionPricing(isoCountryCode?: string | null): CountryPricingProfile {
-  const code = (isoCountryCode || "US").toUpperCase().trim();
+const SLUG_OR_NAME_TO_ISO: Record<string, string> = {
+  us: "US",
+  usa: "US",
+  "united-states": "US",
+  "united states": "US",
+  in: "IN",
+  ind: "IN",
+  india: "IN",
+  ca: "CA",
+  can: "CA",
+  canada: "CA",
+  gb: "GB",
+  uk: "GB",
+  gbr: "GB",
+  "united-kingdom": "GB",
+  "united kingdom": "GB",
+  sg: "SG",
+  sgp: "SG",
+  singapore: "SG",
+  ae: "AE",
+  uae: "AE",
+  are: "AE",
+  "united-arab-emirates": "AE",
+  "united arab emirates": "AE",
+  au: "AU",
+  aus: "AU",
+  australia: "AU",
+  nz: "NZ",
+  nzl: "NZ",
+  "new-zealand": "NZ",
+  "new zealand": "NZ",
+  de: "DE",
+  deu: "DE",
+  germany: "DE",
+  fr: "FR",
+  fra: "FR",
+  france: "FR",
+  nl: "NL",
+  nld: "NL",
+  netherlands: "NL",
+  ie: "IE",
+  irl: "IE",
+  ireland: "IE",
+  ch: "CH",
+  che: "CH",
+  switzerland: "CH",
+  my: "MY",
+  mys: "MY",
+  malaysia: "MY",
+  jp: "JP",
+  jpn: "JP",
+  japan: "JP",
+  ph: "PH",
+  phl: "PH",
+  philippines: "PH",
+  sa: "SA",
+  sau: "SA",
+  "saudi-arabia": "SA",
+  "saudi arabia": "SA",
+  za: "ZA",
+  zaf: "ZA",
+  "south-africa": "ZA",
+  "south africa": "ZA",
+  br: "BR",
+  bra: "BR",
+  brazil: "BR",
+  mx: "MX",
+  mex: "MX",
+  mexico: "MX",
+};
 
-  if (EUROZONE_ISO_CODES.has(code)) {
+export function normalizeCountryInput(input?: string | null): string | null {
+  if (!input) return null;
+  const cleaned = input.trim().toLowerCase();
+  if (!cleaned) return null;
+  if (SLUG_OR_NAME_TO_ISO[cleaned]) return SLUG_OR_NAME_TO_ISO[cleaned];
+  if (/^[a-z]{2}$/.test(cleaned)) return cleaned.toUpperCase();
+  return null;
+}
+
+export function resolveRegionPricing(isoOrSlug?: string | null): CountryPricingProfile {
+  const normalized = normalizeCountryInput(isoOrSlug) || "US";
+
+  if (EUROZONE_ISO_CODES.has(normalized)) {
     const baseEu = COUNTRY_PRICING_MAP.EU;
-    const override = EU_COUNTRY_SLUG_MAP[code];
+    const override = EU_COUNTRY_SLUG_MAP[normalized];
     if (override) {
       return {
         ...baseEu,
+        isoCode: normalized,
         countryName: override.name,
         countrySlug: override.slug,
         flag: override.flag,
       };
     }
-    return baseEu;
+    return { ...baseEu, isoCode: normalized };
   }
 
-  if (code === "UK") return COUNTRY_PRICING_MAP.GB;
-  if (code in COUNTRY_PRICING_MAP) {
-    return COUNTRY_PRICING_MAP[code as SupportedRegionCode];
+  if (normalized in COUNTRY_PRICING_MAP) {
+    return COUNTRY_PRICING_MAP[normalized as SupportedRegionCode];
   }
 
   return COUNTRY_PRICING_MAP.US;
 }
 
+function formatIndianNumber(num: number): string {
+  return num.toLocaleString("en-IN");
+}
+
 /**
- * Synchronous browser timezone fallback so first render matches the visitor's region without flicker.
+ * Computes a realistic crossed-out regular / MRP price while keeping the main selling price unchanged.
+ * - For INR (< ₹1,500): adds ₹300 (e.g. ₹499 -> ₹799, ₹699 -> ₹999, ₹999 -> ₹1,299, ₹1,299 -> ₹1,599)
+ * - For higher INR & all 17 global currencies: adds a clean, rounded local regular price (~20-30% higher).
+ */
+export function getStrikethroughPrice(priceStr: string): string {
+  const match = priceStr.match(/^([^\d]*)([\d,]+)(\+?)$/);
+  if (!match) return priceStr;
+
+  const [, prefix, numPart, plusSuffix] = match;
+  const val = parseInt(numPart.replace(/,/g, ""), 10);
+  if (isNaN(val) || val <= 0) return priceStr;
+
+  const isInr = prefix.includes("₹");
+  let higher: number;
+
+  if (isInr) {
+    if (val < 1500) {
+      higher = val + 300;
+    } else if (val < 5000) {
+      higher = val + 500;
+    } else if (val < 15000) {
+      higher = val + 1500;
+    } else if (val < 35000) {
+      higher = val + 3000;
+    } else if (val < 70000) {
+      higher = val + 6000;
+    } else if (val < 120000) {
+      higher = val + 15000;
+    } else {
+      higher = Math.round((val * 1.2) / 5000) * 5000;
+    }
+    return `${prefix}${formatIndianNumber(higher)}${plusSuffix}`;
+  }
+
+  // Global currencies ($, S$, £, €, C$, A$, NZ$, CHF, AED, SAR, RM, ¥, ₱, R, R$, MXN)
+  if (val < 35) {
+    higher = val + 10;
+  } else if (val < 90) {
+    higher = val + 20;
+  } else if (val < 200) {
+    higher = val + 40;
+  } else if (val < 500) {
+    const raw = val * 1.22;
+    higher = val % 10 === 9 ? Math.ceil(raw / 10) * 10 - 1 : Math.ceil(raw / 10) * 10;
+  } else if (val < 3000) {
+    const raw = val * 1.2;
+    higher = val % 10 === 9 ? Math.ceil(raw / 50) * 50 - 1 : Math.ceil(raw / 50) * 50;
+  } else {
+    const raw = val * 1.2;
+    higher = val % 10 === 9 ? Math.ceil(raw / 500) * 500 - 1 : Math.ceil(raw / 500) * 500;
+  }
+
+  return `${prefix}${higher.toLocaleString("en-US")}${plusSuffix}`;
+}
+
+/**
+ * Synchronous browser timezone fallback (used ONLY when IP geolocation is unavailable).
  */
 export function detectIsoCountryFromTimezone(): string {
   if (typeof Intl === "undefined") return "US";

@@ -272,7 +272,7 @@ export const COUNTRIES_DATA: CountryData[] = [
       "Relocation challenges for expats living in the Randstad"
     ],
     tier1CitySlugs: ["amsterdam", "rotterdam"],
-    tier2CitySlugs: ["utrecht", "the-hague"],
+    tier2CitySlugs: ["utrecht", "the-hague", "eindhoven"],
     tier3CitySlugs: [],
     faqs: [
       {
@@ -295,20 +295,20 @@ export const COUNTRIES_DATA: CountryData[] = [
     metaTitle: "Someone to Talk to Online Singapore — Confidential Human Support | The Inner Compass 23",
     metaDescription: "Feeling stressed, lonely, or overwhelmed in Singapore? Connect with an attentive human listener. Real people, real conversations, no judgment. Private 1-on-1 support via WhatsApp.",
     intro: "Singapore's intense work tempo and societal expectations often make it hard to pause and admit when you are struggling. Behind professional success, many individuals carry silent heartbreak, family expectations, and personal loneliness. The Inner Compass 23 offers a gentle, judgment-free space to speak your mind.",
-    listeningExplanation: "We provide accessible human peer listening. Completely private, separate from work and local institutions, allowing you to unburden your mind in total comfort.",
+    listeningExplanation: "We provide accessible human peer listening priced transparently in Singapore Dollars (S$). Completely private, separate from work and local institutions, allowing you to unburden your mind in total comfort.",
     situations: [
       "High workplace stress, long hours, and burnout",
       "Family pressure and traditional generational expectations",
       "Relationship breakup grief and emotional isolation",
       "Late-night overthinking after long workdays"
     ],
-    tier1CitySlugs: ["singapore-city", "orchard-river-valley"],
-    tier2CitySlugs: ["jurong-east", "tampines", "woodlands"],
+    tier1CitySlugs: ["singapore-city", "orchard-river-valley", "marina-bay"],
+    tier2CitySlugs: ["jurong-east", "tampines", "woodlands", "punggol-sengkang", "bishan-toa-payoh", "bukit-timah"],
     tier3CitySlugs: [],
     faqs: [
       {
         q: "How does booking work in Singapore?",
-        a: "Choose your preferred Singapore Time (SGT) slot in our form, and our coordinator will confirm on WhatsApp."
+        a: "Choose your preferred Singapore Time (SGT) slot in our form or chat directly on WhatsApp, with all programmes priced transparently in SGD (S$)."
       }
     ],
     emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. For crisis intervention in Singapore, contact SOS at 1-767 or emergency 995."
@@ -333,13 +333,13 @@ export const COUNTRIES_DATA: CountryData[] = [
       "Career stress in high-tempo tech and corporate sectors",
       "Late-night loneliness and personal anxiety"
     ],
-    tier1CitySlugs: ["dublin"],
-    tier2CitySlugs: ["cork", "galway"],
-    tier3CitySlugs: [],
+    tier1CitySlugs: ["dublin", "cork"],
+    tier2CitySlugs: ["galway", "limerick"],
+    tier3CitySlugs: ["waterford"],
     faqs: [
       {
         q: "Is The Inner Compass 23 available across all Irish counties?",
-        a: "Yes, our service is completely online via WhatsApp and accessible from Dublin, Cork, Galway, Limerick, and everywhere in Ireland."
+        a: "Yes, our service is completely online via WhatsApp and accessible from Dublin, Cork, Galway, Limerick, Waterford, and everywhere in Ireland."
       }
     ],
     emergencyDisclaimer: "The Inner Compass 23 is non-clinical listening. For crisis support in Ireland, call Samaritans at 116 123 or emergency 999/112."
@@ -364,8 +364,8 @@ export const COUNTRIES_DATA: CountryData[] = [
       "Relationship heartbreak, divorce, and family stress",
       "Nighttime overthinking and personal loneliness"
     ],
-    tier1CitySlugs: ["auckland"],
-    tier2CitySlugs: ["wellington", "christchurch"],
+    tier1CitySlugs: ["auckland", "wellington", "christchurch"],
+    tier2CitySlugs: ["hamilton", "queenstown"],
     tier3CitySlugs: [],
     faqs: [
       {
@@ -374,6 +374,285 @@ export const COUNTRIES_DATA: CountryData[] = [
       }
     ],
     emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. In a crisis in New Zealand, call or text 1737 or dial 111."
+  },
+  {
+    slug: "france",
+    shortCode: "fr",
+    name: "France",
+    flag: "🇫🇷",
+    currency: "EUR",
+    symbol: "€",
+    timezones: ["CET / CEST (UTC+1 / UTC+2)"],
+    heroImage: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Confidential Human Listening & Emotional Support Across France",
+    metaTitle: "Someone to Talk to Online France — Confidential Human Support | The Inner Compass 23",
+    metaDescription: "Feeling lonely, heartbroken, or overwhelmed in Paris, Lyon, or Marseille? Connect privately 1-on-1 with a compassionate human listener in Euro (€) pricing via WhatsApp.",
+    intro: "From busy apartments in Paris to dynamic communities in Lyon, Marseille, and Bordeaux, silent loneliness, relocation fatigue, and relationship heartbreak affect residents and international expats alike. The Inner Compass 23 offers a warm, private human listener without judgment.",
+    listeningExplanation: "We provide non-clinical human emotional listening and structured personal-growth pathways in transparent Euro (€) pricing—with zero clinical waitlists or paperwork.",
+    situations: [
+      "Metropolitan loneliness and expat isolation in Paris and Lyon",
+      "Heartbreak, separation, and relationship transitions",
+      "Workplace burnout and late-night overthinking",
+      "Feeling unheard without a neutral person to confide in"
+    ],
+    tier1CitySlugs: ["paris", "lyon", "marseille"],
+    tier2CitySlugs: ["toulouse", "nice", "bordeaux"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "How do sessions work across France?",
+        a: "All sessions are coordinated in Central European Time (CET/CEST) via private 1-on-1 WhatsApp chat or call, with transparent EUR (€) pricing."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical listening. In a crisis in France, dial 3114 (Numéro national de prévention du suicide) or 112."
+  },
+  {
+    slug: "switzerland",
+    shortCode: "ch",
+    name: "Switzerland",
+    flag: "🇨🇭",
+    currency: "CHF",
+    symbol: "CHF",
+    timezones: ["CET / CEST (UTC+1 / UTC+2)"],
+    heroImage: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Discreet Human Listening & Emotional Support Across Switzerland",
+    metaTitle: "Someone to Talk to Online Switzerland — Private Human Listening | The Inner Compass 23",
+    metaDescription: "Feeling isolated, stressed, or heartbroken in Zurich, Geneva, or Basel? Connect privately with an empathetic human listener in CHF pricing via WhatsApp.",
+    intro: "Switzerland offers extraordinary quality of life, yet high professional standards and reserved social circles in Zurich, Geneva, and Basel can make loneliness and relationship stress feel deeply isolating. The Inner Compass 23 provides a confidential, non-judgmental space to be heard.",
+    listeningExplanation: "Discreet, non-clinical 1-on-1 human listening and personal-growth programmes priced transparently in Swiss Francs (CHF), with zero medical records or insurance disclosures.",
+    situations: [
+      "Expat and relocation loneliness in Zurich, Geneva, and Basel",
+      "High-pressure finance, pharma, and corporate burnout",
+      "Marital tension, separation, and quiet heartbreak",
+      "Late-night overthinking with total discretion"
+    ],
+    tier1CitySlugs: ["zurich", "geneva"],
+    tier2CitySlugs: ["basel", "bern", "lausanne"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Are prices in Switzerland billed in CHF?",
+        a: "Yes. Every assessment, workshop, signature pathway, and Growth Circle plan in Switzerland is displayed transparently in Swiss Francs (CHF)."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical listening. In an acute crisis in Switzerland, call Die Dargebotene Hand at 143 or emergency 112."
+  },
+  {
+    slug: "malaysia",
+    shortCode: "my",
+    name: "Malaysia",
+    flag: "🇲🇾",
+    currency: "MYR",
+    symbol: "RM",
+    timezones: ["MYT (UTC+8)"],
+    heroImage: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Compassionate Human Listening & Emotional Support Across Malaysia",
+    metaTitle: "Someone to Talk to Online Malaysia — Private Human Support | The Inner Compass 23",
+    metaDescription: "Feeling stressed, lonely, or heartbroken in Kuala Lumpur, Penang, or Johor Bahru? Connect privately 1-on-1 with an empathetic listener in RM pricing.",
+    intro: "Across Kuala Lumpur, Selangor, Penang, and Johor Bahru, fast-moving career pressures, family expectations, and silent relationship struggles often leave little room to speak openly. The Inner Compass 23 gives you a calm, confidential listener whenever life feels heavy.",
+    listeningExplanation: "Accessible, judgment-free human peer listening and personal-development programmes priced locally in Malaysian Ringgit (RM), delivered privately over WhatsApp in MYT (UTC+8).",
+    situations: [
+      "Corporate burnout and long commuting hours in Klang Valley",
+      "Family expectations, relationship stress, and heartbreak",
+      "Urban loneliness and late-night overthinking",
+      "Building confidence and communication skills"
+    ],
+    tier1CitySlugs: ["kuala-lumpur", "george-town-penang", "johor-bahru"],
+    tier2CitySlugs: ["petaling-jaya", "shah-alam", "kota-kinabalu"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Is pricing localized in Malaysian Ringgit (RM)?",
+        a: "Yes. All programmes and Growth Circle memberships for Malaysian residents are priced directly in RM (MYR) and scheduled in Malaysia Time (MYT)."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. For crisis assistance in Malaysia, contact Befrienders KL at 03-7627 2929 or Talian Kasih 15999."
+  },
+  {
+    slug: "japan",
+    shortCode: "jp",
+    name: "Japan",
+    flag: "🇯🇵",
+    currency: "JPY",
+    symbol: "¥",
+    timezones: ["JST (UTC+9)"],
+    heroImage: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Private Human Listening & Emotional Support Across Japan",
+    metaTitle: "Someone to Talk to Online Japan — Confidential Human Support | The Inner Compass 23",
+    metaDescription: "Feeling isolated, burned out, or heartbroken in Tokyo, Osaka, or Yokohama? Connect privately 1-on-1 with a compassionate listener in JPY (¥) pricing.",
+    intro: "Living in bustling metropolitan centers like Tokyo, Osaka, and Yokohama can feel extraordinarily lonely—especially when intense work schedules or expat life make vulnerable conversations difficult. The Inner Compass 23 offers a private, empathetic human space to unburden your thoughts.",
+    listeningExplanation: "Confidential 1-on-1 human listening and personal-growth pathways scheduled in Japan Standard Time (JST) with transparent Japanese Yen (¥) pricing.",
+    situations: [
+      "Urban solitude and work burnout in Tokyo and Osaka",
+      "Expat and international resident isolation in Japan",
+      "Heartbreak, relationship distance, and silent stress",
+      "Late-night overthinking with zero judgment"
+    ],
+    tier1CitySlugs: ["tokyo", "osaka", "yokohama"],
+    tier2CitySlugs: ["nagoya", "sapporo", "fukuoka"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Are sessions available in Japan Standard Time (JST)?",
+        a: "Yes. All sessions are coordinated in JST (UTC+9) via private WhatsApp messaging or voice, with local JPY (¥) pricing."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer listening. In an emergency in Japan, contact TELL Lifeline at 03-5774-0992 or dial 119."
+  },
+  {
+    slug: "philippines",
+    shortCode: "ph",
+    name: "Philippines",
+    flag: "🇵🇭",
+    currency: "PHP",
+    symbol: "₱",
+    timezones: ["PHT (UTC+8)"],
+    heroImage: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Warm, Confidential Human Listening Across the Philippines",
+    metaTitle: "Someone to Talk to Online Philippines — Human Emotional Support | The Inner Compass 23",
+    metaDescription: "Feeling overwhelmed, lonely, or heartbroken in Metro Manila, Cebu, or Davao? Connect 1-on-1 with an empathetic human listener in PHP (₱) pricing.",
+    intro: "Even in close-knit Filipino communities across Metro Manila, Cebu, and Davao, breadwinner pressure, night-shift burnout, and quiet heartbreak are often carried alone so you don't worry family. The Inner Compass 23 gives you a safe, judgment-free listener who truly hears you.",
+    listeningExplanation: "Non-clinical human emotional support and confidence-building pathways priced affordably in Philippine Pesos (₱), coordinated in PHT (UTC+8) via WhatsApp.",
+    situations: [
+      "Breadwinner stress, BPO/remote career burnout, and fatigue",
+      "Heartbreak, long-distance relationship strain, and separation",
+      "Quiet loneliness when you feel unable to burden family",
+      "Late-night overthinking and self-doubt"
+    ],
+    tier1CitySlugs: ["metro-manila", "makati-bgc", "quezon-city"],
+    tier2CitySlugs: ["cebu-city", "davao-city", "iloilo-city"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Are programmes priced in Philippine Pesos (₱)?",
+        a: "Yes. Every entry assessment, workshop, pathway, and Growth Circle plan in the Philippines is priced locally in PHP (₱)."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. For crisis assistance in the Philippines, call the NCMH Crisis Hotline at 1553 or 911."
+  },
+  {
+    slug: "saudi-arabia",
+    shortCode: "sa",
+    name: "Saudi Arabia",
+    flag: "🇸🇦",
+    currency: "SAR",
+    symbol: "SAR",
+    timezones: ["AST (UTC+3)"],
+    heroImage: "https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Discreet Human Listening & Emotional Support Across Saudi Arabia",
+    metaTitle: "Someone to Talk to Online Saudi Arabia — Private Human Support | The Inner Compass 23",
+    metaDescription: "Feeling stressed, isolated, or overwhelmed in Riyadh, Jeddah, or Dammam? Connect privately 1-on-1 with a compassionate human listener in SAR pricing.",
+    intro: "Across fast-growing cities like Riyadh, Jeddah, and Al Khobar, professionals, families, and expatriates often carry intense career pressure, relocation loneliness, and personal relationship strain in private. The Inner Compass 23 offers complete discretion and genuine human understanding.",
+    listeningExplanation: "100% private, culturally respectful non-clinical peer listening and personal-growth programmes priced in Saudi Riyals (SAR) and scheduled in Arabia Standard Time (AST).",
+    situations: [
+      "Professional and expat isolation in Riyadh, Jeddah, and Eastern Province",
+      "High career pressure and emotional exhaustion",
+      "Marriage stress, family expectations, and heartbreak",
+      "Seeking a 100% discreet, confidential conversation"
+    ],
+    tier1CitySlugs: ["riyadh", "jeddah"],
+    tier2CitySlugs: ["dammam", "al-khobar", "makkah", "madinah"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Is pricing displayed in Saudi Riyals (SAR)?",
+        a: "Yes. All programmes and memberships in Saudi Arabia are displayed in SAR with full privacy over WhatsApp."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer listening. For mental health crisis assistance in Saudi Arabia, call 920033360 or emergency 999."
+  },
+  {
+    slug: "south-africa",
+    shortCode: "za",
+    name: "South Africa",
+    flag: "🇿🇦",
+    currency: "ZAR",
+    symbol: "R",
+    timezones: ["SAST (UTC+2)"],
+    heroImage: "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Empathetic Human Listening & Emotional Support Across South Africa",
+    metaTitle: "Someone to Talk to Online South Africa — Human Peer Support | The Inner Compass 23",
+    metaDescription: "Feeling lonely, stressed, or heartbroken in Johannesburg, Cape Town, or Durban? Connect privately 1-on-1 with a caring human listener in ZAR (R) pricing.",
+    intro: "Whether navigating daily pressures in Johannesburg and Pretoria or quiet isolation in Cape Town and Durban, carrying emotional stress, financial strain, or heartbreak alone takes a heavy toll. The Inner Compass 23 gives you a compassionate listener without clinical hurdles.",
+    listeningExplanation: "Confidential 1-on-1 human peer listening and personal-growth programmes priced locally in South African Rand (R) and coordinated in SAST (UTC+2).",
+    situations: [
+      "Work stress, financial pressure, and emotional fatigue",
+      "Heartbreak, divorce recovery, and relationship tension",
+      "Loneliness when friends or family have emigrated abroad",
+      "Late-night overthinking and needing an impartial ear"
+    ],
+    tier1CitySlugs: ["johannesburg", "cape-town"],
+    tier2CitySlugs: ["durban", "pretoria", "gqeberha"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Are prices in South Africa shown in Rand (ZAR)?",
+        a: "Yes. All programmes, assessments, and Growth Circle memberships in South Africa are priced locally in ZAR (R)."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. In a crisis in South Africa, contact SADAG at 0800 567 567 or emergency 10111."
+  },
+  {
+    slug: "brazil",
+    shortCode: "br",
+    name: "Brazil",
+    flag: "🇧🇷",
+    currency: "BRL",
+    symbol: "R$",
+    timezones: ["BRT (UTC-3)"],
+    heroImage: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Human Emotional Listening & Personal Growth Support Across Brazil",
+    metaTitle: "Someone to Talk to Online Brazil — Confidential Human Support | The Inner Compass 23",
+    metaDescription: "Feeling overwhelmed, lonely, or heartbroken in São Paulo, Rio de Janeiro, or Brasília? Connect privately 1-on-1 via WhatsApp with local BRL (R$) pricing.",
+    intro: "Even in vibrant metropolitan cities like São Paulo, Rio de Janeiro, and Belo Horizonte, urban stress, career demands, and painful relationship transitions can make you feel deeply alone. The Inner Compass 23 provides a private, empathetic human listener on WhatsApp.",
+    listeningExplanation: "Accessible non-clinical human peer listening and structured growth programmes priced transparently in Brazilian Reais (R$) across BRT (UTC-3).",
+    situations: [
+      "Metropolitan burnout and urban loneliness in São Paulo and Rio",
+      "Heartbreak, separation, and relationship stress",
+      "Late-night anxiety and overthinking",
+      "Personal confidence and communication growth"
+    ],
+    tier1CitySlugs: ["sao-paulo", "rio-de-janeiro"],
+    tier2CitySlugs: ["brasilia", "belo-horizonte", "curitiba"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Is pricing localized in Brazilian Reais (R$)?",
+        a: "Yes. Every assessment, workshop, pathway, and Growth Circle plan in Brazil is priced directly in BRL (R$)."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer listening. In a crisis in Brazil, call CVV (Centro de Valorização da Vida) at 188 or SAMU 192."
+  },
+  {
+    slug: "mexico",
+    shortCode: "mx",
+    name: "Mexico",
+    flag: "🇲🇽",
+    currency: "MXN",
+    symbol: "MXN",
+    timezones: ["CST (UTC-6)", "EST (UTC-5)"],
+    heroImage: "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&q=80&w=1200",
+    tagline: "Confidential Human Listening & Emotional Support Across Mexico",
+    metaTitle: "Someone to Talk to Online Mexico — Private Human Support | The Inner Compass 23",
+    metaDescription: "Feeling lonely, stressed, or heartbroken in Mexico City, Guadalajara, or Monterrey? Connect privately 1-on-1 via WhatsApp with local MXN pricing.",
+    intro: "Across dynamic cities like Mexico City (CDMX), Guadalajara, Monterrey, and Cancún, both local professionals and remote expats experience intense work pressure, relationship heartbreak, and quiet loneliness. The Inner Compass 23 offers a warm, private space to speak freely.",
+    listeningExplanation: "Non-clinical 1-on-1 human listening and personal-growth programmes priced locally in Mexican Pesos (MXN) and delivered directly over WhatsApp.",
+    situations: [
+      "Fast-paced urban stress and loneliness in CDMX and Monterrey",
+      "Heartbreak, divorce, and family tension",
+      "Remote-work isolation and relocation fatigue",
+      "Late-night overthinking without judgment"
+    ],
+    tier1CitySlugs: ["mexico-city", "guadalajara", "monterrey"],
+    tier2CitySlugs: ["puebla", "cancun"],
+    tier3CitySlugs: [],
+    faqs: [
+      {
+        q: "Are prices displayed in Mexican Pesos (MXN)?",
+        a: "Yes. All programmes, assessments, and Growth Circle memberships in Mexico are priced transparently in MXN."
+      }
+    ],
+    emergencyDisclaimer: "The Inner Compass 23 is non-clinical peer support. In a crisis in Mexico, call Línea de la Vida at 800 911 2000 or emergency 911."
   },
   {
     slug: "india",
