@@ -43,6 +43,7 @@ export default function Footer() {
 
   const pageLinks = [
     { label: "About Us", href: "/about" },
+    { label: "Careers", href: "/careers" },
     { label: "Contact Us", href: "/contact" },
     { label: "Local Cities & States", href: "/locations" },
     { label: "Support Topics Hub", href: "/support-topics" },
@@ -231,7 +232,8 @@ export default function Footer() {
               </a>
             </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/careers" className="hover:text-dark-charcoal font-medium">Careers</Link>
             <Link href="/privacy" className="hover:text-dark-charcoal">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-dark-charcoal">Terms of Service</Link>
             <Link href="/support-for-children" className="hover:text-dark-charcoal">S.C.O.U.T (Children)</Link>
