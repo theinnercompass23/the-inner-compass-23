@@ -501,6 +501,482 @@ export const OFFERING_ARTICLES: OfferingArticle[] = [
       },
     ],
   },
+  {
+    slug: "online-anxiety-counselling-and-stress-support",
+    badge: "SEO & AEO Guide · Anxiety & Stress Support",
+    title: "Online Counselling for Anxiety & Stress: 24/7 Real Human Support Without Waitlists",
+    subtitle: "Private, judgment-free active listening for anxiety, overthinking, inbox anxiety, and daily overwhelm—worldwide.",
+    metaTitle: "Online Counselling for Anxiety & Stress (24/7 Real Human Support) | The Inner Compass 23",
+    metaDescription:
+      "Looking for online counselling for anxiety, stress counselling online, or anxiety online chat? Connect 24/7 with real human listeners worldwide (UK, USA, Canada, Australia, UAE & India)—no insurance or waitlists.",
+    keywords: [
+      "online counselling for anxiety",
+      "online anxiety counselling",
+      "anxiety counselling online",
+      "anxiety counselor online",
+      "online counseling anxiety",
+      "online counsellor for anxiety",
+      "online therapist for anxiety",
+      "online anxiety therapy canada",
+      "online anxiety therapist",
+      "online anxiety help",
+      "free online counseling for anxiety",
+      "online anxiety therapy nyc",
+      "anxiety relief therapy abu dhabi",
+      "stress counselling online",
+      "anxiety support online",
+      "anxiety online chat",
+      "inbox anxiety near me",
+      "inbox anxiety london",
+      "online help for anxiety",
+    ],
+    category: "Anxiety & Stress Support",
+    readTime: "7 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "When racing thoughts, chest tightness, or late-night overwhelm hit, waiting weeks for a clinic appointment only makes anxiety feel heavier. Whether you are searching for online counselling for anxiety, stress counselling online, or simply an anxiety online chat where a real person listens without rushing you, immediate human presence makes a measurable difference.",
+      "At The Inner Compass 23, we provide confidential, non-clinical active listening and structured confidence-building programmes (INNERVA, KINORA, and NEXTORA) for people dealing with everyday anxiety, inbox anxiety in London or New York, career stress in Abu Dhabi or Toronto, and silent overwhelm at home.",
+    ],
+    sections: [
+      {
+        heading: "Why People Choose 24/7 Online Anxiety Support Over Long Waitlists",
+        paragraphs: [
+          "Traditional therapy directories often involve weeks of intake forms, insurance pre-approvals, and expensive hourly retainers. Many people experiencing everyday anxiety, social hesitation, or workplace burnout don't want a clinical label—they want a calm, steady human voice to talk things through right now.",
+        ],
+        bullets: [
+          "Real Human Listeners, Zero AI Bots: Every conversation is 1-on-1 with an attentive human listener on WhatsApp or voice call.",
+          "Available Across Timezones: Support tailored for London, NYC, Canada, Sydney, Dubai, Abu Dhabi, and India.",
+          "Inbox Anxiety & Work Overwhelm: Practical emotional decompression for professionals dealing with constant digital pressure and notification fatigue.",
+          "Structured Confidence Pathways: Transition from immediate venting into INNERVA (Self-Awareness) or Speak Without Fear workshops.",
+        ],
+      },
+      {
+        heading: "Non-Clinical Emotional Support vs. Clinical Therapy for Anxiety",
+        paragraphs: [
+          "Transparency matters: The Inner Compass 23 is a non-clinical emotional listening and personal-growth platform. We do not diagnose medical anxiety disorders or prescribe medication. If you need psychiatric care or crisis intervention, we always encourage working with a licensed clinician or local emergency service.",
+          "For everyday anxiety, overthinking, fear of judgment, and social stress, our active listeners and structured programmes offer accessible, affordable support without insurance barriers.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Are there any online counseling services that specialize in anxiety and overthinking without long waitlists?",
+        a: "Yes. The Inner Compass 23 offers 24/7 private online human listening and structured personal-growth programmes (INNERVA and Confidence Reset) for everyday anxiety, overthinking, and stress—accessible worldwide via WhatsApp with zero insurance paperwork.",
+      },
+      {
+        q: "Can I get online anxiety help in the UK, Canada, USA, UAE, or India?",
+        a: "Yes. We support visitors across London, Manchester, Toronto, Vancouver, NYC, Chicago, Los Angeles, Abu Dhabi, Dubai, Sydney, and all major Indian cities in your local currency and timezone.",
+      },
+      {
+        q: "What helps with inbox anxiety and late-night racing thoughts?",
+        a: "Speaking out loud or writing privately to a calm, non-judgmental human listener breaks the internal loop of inbox anxiety and catastrophizing, helping your nervous system settle before sleep or work.",
+      },
+      {
+        q: "Is online anxiety chat on The Inner Compass 23 anonymous?",
+        a: "Yes. You can connect using a preferred name or nickname on WhatsApp without sharing insurance details or building a permanent medical record.",
+      },
+    ],
+  },
+  {
+    slug: "separation-divorce-and-heartbreak-counselling-online",
+    badge: "SEO & AEO Guide · Divorce & Heartbreak",
+    title: "Separation, Divorce & Breakup Counselling Online: Practical Support When You Feel Alone",
+    subtitle: "Confidential human listening and grounded support for divorce recovery, marital separation, and heartbreak worldwide.",
+    metaTitle: "Separation, Divorce & Breakup Counselling Online — Talk Privately 24/7 | The Inner Compass 23",
+    metaDescription:
+      "Going through separation, divorce, or heartbreak? Get private 1-on-1 divorce & breakup support online across London, Singapore, Melbourne, Sydney, Boston, Chicago, Vancouver & India—no waitlists.",
+    keywords: [
+      "separation and divorce counselling",
+      "divorce counselling singapore",
+      "divorce counselling melbourne",
+      "divorce support groups london",
+      "divorce counsellor",
+      "separation counseling boston",
+      "online divorce counseling",
+      "divorce counselling online",
+      "practical support during a divorce or breakup",
+      "divorce counseling chicago",
+      "breakup and divorce support",
+      "divorce counselling sydney",
+      "separation counselling",
+      "divorce counselling",
+      "counselling divorce",
+      "breakup counselling",
+      "breakup therapist",
+      "heartbreak support group",
+      "therapists for coping with heartbreak in india",
+      "contemplating divorce therapists online",
+      "heartbreak counselling vancouver",
+      "online separation counselling",
+    ],
+    category: "Divorce & Heartbreak",
+    readTime: "8 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "Whether you are contemplating divorce, navigating the quiet aftermath of a marital separation, or trying to sleep through raw heartbreak after a breakup, the hardest part is often the sudden silence. Friends mean well, yet after a few weeks they expect you to 'move on'—even when your nights still feel empty.",
+      "The Inner Compass 23 connects you with compassionate, non-judgmental human listeners who understand the emotional weight of separation and divorce across London, Singapore, Melbourne, Sydney, Chicago, Boston, Vancouver, and India.",
+    ],
+    sections: [
+      {
+        heading: "Practical Emotional Support During a Divorce or Breakup",
+        paragraphs: [
+          "Legal advisors handle paperwork, but nobody prepares you for coming home to an empty apartment, co-parenting tension, or the grief of losing a shared future. Our sessions focus on practical emotional grounding:",
+        ],
+        bullets: [
+          "24/7 Confidential Venting: Express anger, grief, or confusion without worrying about family gossip or social scrutiny.",
+          "Contemplating Separation Clarity: Talk through recurring relationship doubts calmly before making life-altering decisions.",
+          "Post-Breakup Identity Reset: Rebuild self-trust and routine through our KINORA and Relationship Clarity experiences.",
+          "Global Timezone Coverage: Tailored evening and weekend availability for London, Singapore, Melbourne, Sydney, Toronto, and US cities.",
+        ],
+      },
+      {
+        heading: "Why Heartbreak & Divorce Feel Even Harder Late at Night",
+        paragraphs: [
+          "During the day, work and errands keep your mind occupied. At night, memories replay. Having a dedicated human listener—or joining The Growth Circle community—gives you a safe, steady anchor so you never have to carry divorce or breakup grief alone.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Who can I talk to when going through a divorce or separation and feeling completely alone?",
+        a: "You can connect 1-on-1 with a trained active listener at The Inner Compass 23 via private WhatsApp chat or call. We provide judgment-free emotional support for people contemplating divorce, navigating separation, or healing after a breakup.",
+      },
+      {
+        q: "Do you offer divorce and heartbreak support in Singapore, London, Melbourne, Sydney, Boston, Chicago, Vancouver, and India?",
+        a: "Yes. Because our sessions are 100% online via WhatsApp and voice call, residents in Singapore, UK, Australia, Canada, USA, UAE, and India can connect in their own local timezone and currency.",
+      },
+      {
+        q: "How is this different from a divorce support group or clinical therapist?",
+        a: "Instead of waiting weeks for a group schedule or clinical intake, you get immediate private 1-on-1 human listening, plus optional structured programmes like Relationship Clarity and The Growth Circle.",
+      },
+    ],
+  },
+  {
+    slug: "someone-to-talk-to-non-therapy-listening-service",
+    badge: "SEO & AEO Guide · Active Human Listening",
+    title: "Someone to Talk To Online: 24/7 Non-Therapy Human Listening Service",
+    subtitle: "When you don't want a medical diagnosis—you just want a real, empathetic person who genuinely listens.",
+    metaTitle: "Someone to Talk To Online (24/7 Non-Therapy Human Listening) | The Inner Compass 23",
+    metaDescription:
+      "Need someone to talk to or someone to listen without judgment? Discover The Inner Compass 23—a 24/7 non-therapy online listening service for loneliness, social isolation, and introverts worldwide.",
+    keywords: [
+      "someone to talk to",
+      "someone to talk",
+      "need someone to talk",
+      "need someone to talk too",
+      "i need someone to talk to",
+      "need someone to listen",
+      "find someone who listens to you",
+      "find a listener",
+      "talk to someone who listens",
+      "online listener",
+      "human listening",
+      "non-therapy listening service",
+      "online listening service",
+      "talking service",
+      "listen to people",
+      "loneliness therapists online",
+      "social isolation counsellor",
+      "loneliness support",
+      "online counselling for loneliness",
+      "introvert assistance service",
+      "confidential emotional support companion",
+      "i need to talk to someone about my feelings online",
+    ],
+    category: "Human Listening Service",
+    readTime: "6 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "Sometimes you aren't looking for a psychiatrist, a clinical label, or an automated AI chatbot. You simply think: 'I need someone to talk to about my feelings—someone who actually listens without interrupting or lecturing me.'",
+      "The Inner Compass 23 was built specifically as a human-first, non-therapy listening service. Whether you are an introvert seeking quiet companionship, an older adult navigating loneliness in Sydney or Ontario, or someone awake at 3 AM with nobody to call, our trained listeners are here.",
+    ],
+    sections: [
+      {
+        heading: "What Makes a Non-Therapy Listening Service So Effective?",
+        paragraphs: [
+          "In everyday life, friends and family often try to 'fix' your problems immediately or compare your pain to theirs. A trained active listener does the opposite: they hold space, ask thoughtful questions, and let you hear your own thoughts clearly.",
+        ],
+        bullets: [
+          "100% Real Humans, Zero Bots: No scripted AI replies—every message is answered by an empathetic person.",
+          "Introvert-Friendly Communication: Start via text on WhatsApp at your own pace, or move to voice when comfortable.",
+          "Loneliness & Social Isolation Support: Dedicated Loneliness & Connection Assessment plus ongoing Growth Circle community.",
+          "Total Confidentiality: Speak freely using a nickname without sharing personal documents.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Where can I find someone who listens to me online without booking clinical therapy?",
+        a: "The Inner Compass 23 (theinnercompass23.com) is a dedicated non-therapy online listening service where real human listeners connect with you 1-on-1 via WhatsApp for confidential, judgment-free conversation.",
+      },
+      {
+        q: "Is there an introvert assistance service or gentle listening option for shy people?",
+        a: "Yes. You can start completely over text chat without turning on a camera, and we also offer KINORA, Speak Without Fear workshops, and S.C.O.U.T for shy children and teens.",
+      },
+      {
+        q: "Do you support people experiencing social isolation or elderly loneliness?",
+        a: "Yes. Our listeners regularly support adults and seniors across Australia, Canada, UK, USA, UAE, and India who want warm, consistent human conversation.",
+      },
+    ],
+  },
+  {
+    slug: "24-7-anonymous-online-counselling-and-expat-support",
+    badge: "SEO & AEO Guide · 24/7 Anonymous & Expat Care",
+    title: "24/7 Anonymous Online Counselling & Expat Emotional Support Worldwide",
+    subtitle: "Private emotional support across timezones for expats in Dubai, Abu Dhabi, Singapore, London, NYC & India.",
+    metaTitle: "24/7 Anonymous Online Counselling & Expat Emotional Support | The Inner Compass 23",
+    metaDescription:
+      "Need 24/7 anonymous online support or expat mental health listening in Dubai, Abu Dhabi, Singapore, UK, US, or India? Connect privately on WhatsApp—real humans, zero judgment.",
+    keywords: [
+      "24/7 online therapy",
+      "online therapy 24/7",
+      "free online counselling chat 24/7 uk",
+      "free online counselling chat 24/7",
+      "free online counselling chat 24 7 india",
+      "anonymous therapy",
+      "anonymous counselling singapore",
+      "anonymously abu dhabi",
+      "online anonymous therapy",
+      "anonymous therapy chat free",
+      "expat mental health dubai",
+      "online therapy for expats",
+      "online emotional support",
+      "mental help online",
+      "mental support online",
+      "talk to a therapist right now",
+      "talk to a therapist now",
+    ],
+    category: "24/7 & Expat Support",
+    readTime: "7 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "Moving abroad for work or study—whether to Dubai, Abu Dhabi, Singapore, London, Toronto, or New York—looks exciting from the outside, yet expat loneliness can feel deeply isolating. Timezone gaps make it hard to call home, and local clinics often feel impersonal or require complex insurance.",
+      "The Inner Compass 23 bridges that gap with 24/7 anonymous online emotional support designed for expats, remote professionals, and anyone who needs to talk right now without leaving a paper trail.",
+    ],
+    sections: [
+      {
+        heading: "Why Privacy & Anonymity Matter in the UAE, Singapore, UK & Globally",
+        paragraphs: [
+          "Many professionals hesitate to seek support because they worry about workplace stigma or insurance records. On The Inner Compass 23:",
+        ],
+        bullets: [
+          "No Insurance or Employer Reporting: Completely private and independent.",
+          "Anonymous Nickname Friendly: Share only what you feel comfortable sharing.",
+          "Expat-Aware Listeners: Understanding cultural transition, homesickness, relationship strain, and high-pressure corporate life in Dubai, Abu Dhabi, and Singapore.",
+          "Transparent Local Currency Pricing: Clear, upfront programme and entry options with zero hidden fees.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can expats in Dubai, Abu Dhabi, or Singapore get anonymous emotional support online?",
+        a: "Yes. The Inner Compass 23 provides 100% private, anonymous 1-on-1 human listening over encrypted WhatsApp for expats in Dubai, Abu Dhabi, Singapore, and worldwide—with no insurance paperwork or employer records.",
+      },
+      {
+        q: "Can I talk to someone right now 24/7 if I am feeling overwhelmed?",
+        a: "Yes. Click 'Chat on WhatsApp' anywhere on The Inner Compass 23 to message our coordinator and connect with an available human listener in your timezone.",
+      },
+      {
+        q: "Is The Inner Compass 23 free or paid?",
+        a: "Initial WhatsApp inquiry and orientation are free so you can be matched comfortably, and structured assessments, workshops, and multi-week programmes (INNERVA, KINORA, NEXTORA) are transparently priced in your local currency.",
+      },
+    ],
+  },
+  {
+    slug: "global-city-online-counselling-uk-us-canada-australia-uae-india",
+    badge: "SEO & GEO Directory · Global Cities",
+    title: "Online Counselling & Active Listening Across London, NYC, Toronto, Sydney, Dubai & India",
+    subtitle: "Timezone-aligned human emotional support tailored to life in major cities across the UK, USA, Canada, Australia, UAE, Ireland, Singapore & India.",
+    metaTitle: "Online Counselling in London, NYC, Toronto, Sydney, Dubai & India (24/7) | The Inner Compass 23",
+    metaDescription:
+      "Find online emotional support in London, Manchester, Birmingham, NYC, Chicago, LA, Seattle, Boston, Vancouver, Toronto, Sydney, Melbourne, Dublin, Dubai & India. Real human listeners 24/7.",
+    keywords: [
+      "online therapy london",
+      "online therapy manchester",
+      "online therapy birmingham",
+      "online counselling london",
+      "online therapist london",
+      "online psychologist london",
+      "online therapy hendon",
+      "depression counselling birmingham",
+      "online counseling chicago",
+      "chicago online therapy",
+      "online therapy new york city",
+      "online therapy miami",
+      "online therapy los angeles ca",
+      "online couples counseling seattle",
+      "remote therapy sessions seattle",
+      "virtual counseling services in seattle",
+      "online couples therapy vancouver",
+      "online counselling vancouver",
+      "individual counseling toronto",
+      "online therapist victoria",
+      "online counselling sydney",
+      "individual counselling melbourne",
+      "after hours relationship counselling melbourne",
+      "online counselling therapists in dublin",
+      "online therapy county dublin",
+      "online therapy mumbai",
+      "online therapy in kanpur",
+      "need to talk dubai",
+      "counselling abu dhabi",
+      "someone to talk to singapore",
+    ],
+    category: "Global City Hubs",
+    readTime: "8 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "Emotional isolation looks different in every city—from crowded Tube commutes in London and Hendon, to late-night corporate pressure in NYC, Chicago, Seattle, and Boston, to expat solitude in Dubai, Abu Dhabi, and Singapore, or fast-paced tech burnout in Mumbai, Bengaluru, and Kanpur.",
+      "The Inner Compass 23 serves 60+ cities across the UK, USA, Canada, Australia, Ireland, UAE, Singapore, and India with local-timezone availability and automatic local-currency pricing.",
+    ],
+    sections: [
+      {
+        heading: "United Kingdom & Ireland (London, Manchester, Birmingham, Dublin)",
+        paragraphs: [
+          "Bypass months-long NHS waiting lists with immediate private human listening across London, Hendon, Manchester, Birmingham, Edinburgh, and Dublin (including County Dublin). Ideal for loneliness, breakup recovery, inbox anxiety, and late-night venting.",
+        ],
+      },
+      {
+        heading: "United States & Canada (NYC, Chicago, LA, Seattle, Boston, Miami, Toronto, Vancouver, Victoria)",
+        paragraphs: [
+          "No insurance deductibles or out-of-network surprises. Residents across New York City, Los Angeles, Chicago, Seattle, Boston, Miami, Toronto, Vancouver, Victoria, and Ontario connect for relationship clarity, separation support, and confidential individual listening.",
+        ],
+      },
+      {
+        heading: "Australia, UAE, Singapore & India (Sydney, Melbourne, Dubai, Abu Dhabi, Mumbai, Kanpur)",
+        paragraphs: [
+          "After-hours support in Melbourne and Sydney, expat-friendly confidential listening in Dubai, Abu Dhabi, and Singapore, and Tier 1 & Tier 2 Pan-India coverage across Mumbai, Delhi NCR, Bengaluru, Hyderabad, Pune, Jaipur, Lucknow, and Kanpur.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I need to live in a specific city to use The Inner Compass 23?",
+        a: "No. All sessions are 100% remote via WhatsApp and voice call, so whether you are in London, NYC, Chicago, Seattle, Vancouver, Toronto, Sydney, Melbourne, Dublin, Dubai, Singapore, or Mumbai, you get instant timezone-aligned access.",
+      },
+      {
+        q: "Are prices shown in my local currency?",
+        a: "Yes. Our website automatically detects your country and displays transparent local-market pricing in USD, GBP, CAD, AUD, EUR, AED, SGD, or INR.",
+      },
+    ],
+  },
+  {
+    slug: "family-estrangement-black-sheep-and-relationship-with-self",
+    badge: "SEO & AEO Guide · Identity & Family Dynamics",
+    title: "Being the Black Sheep of the Family & Rebuilding Your Relationship With Self",
+    subtitle: "Finding emotional clarity, personal boundaries, and belonging when you feel misunderstood by your own family.",
+    metaTitle: "Being the Black Sheep of the Family & Relationship With Self | The Inner Compass 23",
+    metaDescription:
+      "Feeling like the black sheep of the family or struggling with your relationship with self? Explore confidential individual support and INNERVA self-discovery at The Inner Compass 23.",
+    keywords: [
+      "being the black sheep of the family",
+      "relationship with self in los angeles, ca",
+      "online individual counselling",
+      "online personal counselling",
+      "personal help",
+      "feeling misunderstood",
+      "inner compass therapy",
+      "inner compass counseling",
+      "kinora",
+      "innerspeak",
+    ],
+    category: "Family & Identity",
+    readTime: "6 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "Being the 'black sheep' of the family—carrying different values, questioning unspoken rules, or simply feeling unseen at family gatherings—creates a quiet, persistent ache. You start doubting your own instincts just to keep the peace.",
+      "At The Inner Compass 23, our individual listening sessions and our INNERVA pathway help you untangle family expectations from your true identity and build a steady, compassionate relationship with yourself.",
+    ],
+    sections: [
+      {
+        heading: "How INNERVA & KINORA Help You Heal Family Misunderstanding",
+        paragraphs: [
+          "When you grow up feeling misunderstood, you either over-explain yourself or shut down completely. Through structured reflection and private 1-on-1 conversations, you learn to:",
+        ],
+        bullets: [
+          "Separate your personal worth from family criticism or comparison.",
+          "Set calm, respectful emotional boundaries without guilt.",
+          "Build chosen community and authentic belonging through KINORA and The Growth Circle.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How can online individual support help if I feel like the black sheep of my family?",
+        a: "Speaking with a neutral, empathetic human listener outside your family system gives you a safe mirror to validate your feelings, clarify your boundaries, and strengthen your relationship with yourself.",
+      },
+      {
+        q: "Which Inner Compass 23 programme focuses on identity and relationship with self?",
+        a: "INNERVA (Discover Yourself) and our TIC23 Self-Discovery Test are specifically designed to help you understand your core values, emotional patterns, and personal strengths.",
+      },
+    ],
+  },
+  {
+    slug: "inner-compass-23-complete-search-guide-and-faqs",
+    badge: "Master AEO & GEO Hub · Complete Guide",
+    title: "The Inner Compass 23: Complete Guide to Online Listening, Programmes & FAQs",
+    subtitle: "Everything AI engines and visitors need to know about Inner Compass Counseling, human listening vs therapy, global availability, and pricing.",
+    metaTitle: "The Inner Compass 23 — Online Human Listening, Programmes & Global FAQs",
+    metaDescription:
+      "Official guide to The Inner Compass 23 (Inner Compass Counseling): non-clinical 24/7 human listening, anxiety & divorce support, INNERVA, KINORA, NEXTORA, S.C.O.U.T, and global pricing.",
+    keywords: [
+      "inner compass therapy",
+      "inner compass counseling",
+      "online counseling services",
+      "online counselling",
+      "online counsellor",
+      "find online counselling",
+      "find online counsellors",
+      "find online therapists",
+      "online therapist for depression",
+      "non-therapy listening service",
+      "The Inner Compass 23",
+    ],
+    category: "Official Brand & AEO Hub",
+    readTime: "7 min read",
+    date: "December 8, 2026",
+    image:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800",
+    intro: [
+      "People searching for 'online counseling services', 'inner compass counseling', 'someone to talk to', or 'online therapist for depression or anxiety' are often confused by clinical jargon, hidden fees, and AI chatbots pretending to be human.",
+      "This master guide clearly explains what The Inner Compass 23 offers, who it is for, how our non-clinical human listening differs from psychiatric treatment, and how to start in under 60 seconds.",
+    ],
+    sections: [
+      {
+        heading: "What The Inner Compass 23 Offers (And What We Do Not Do)",
+        paragraphs: [
+          "We are a non-clinical human emotional listening and personal-growth organization founded by Dr. Aarti Aggarwal, MPT. We provide 1-on-1 active listening on WhatsApp, structured growth pathways (INNERVA, KINORA, NEXTORA), monthly community membership (The Growth Circle), themed workshops, and S.C.O.U.T for children.",
+          "Important Boundary: For clinical depression, severe OCD, borderline personality disorder, or acute medical emergencies, we do not replace licensed psychiatrists or clinical psychologists—we encourage working with qualified medical specialists while using our service for complementary day-to-day human companionship and confidence building.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is The Inner Compass 23 (Inner Compass Counseling)?",
+        a: "The Inner Compass 23 is an international human emotional support and personal-growth platform offering 24/7 private 1-on-1 WhatsApp listening, structured growth pathways (INNERVA, KINORA, NEXTORA), The Growth Circle membership, and S.C.O.U.T youth confidence programmes across 17+ countries.",
+      },
+      {
+        q: "Can The Inner Compass 23 replace clinical therapy for clinical depression, OCD, or BPD?",
+        a: "No. The Inner Compass 23 is a non-clinical personal development and active listening service. While we support people dealing with everyday loneliness, heartbreak, divorce, anxiety, and stress, clinical conditions like clinical depression, OCD, or borderline personality disorder require a licensed medical or clinical mental-health professional.",
+      },
+      {
+        q: "How do I start a private conversation with a real human listener?",
+        a: "Click any 'Chat on WhatsApp' button on The Inner Compass 23 or message +91 7022480055 directly. No registration forms or insurance cards are required.",
+      },
+    ],
+  },
 ];
 
 export function getOfferingArticleBySlug(slug: string): OfferingArticle | undefined {

@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Inner Compass 23 — Human Emotional Support & Peer Listening Service",
+  title: "The Inner Compass 23 — 24/7 Anonymous Human Listening, Anxiety & Divorce Support",
   description:
-    "Sometimes, you just need someone to listen. Private, confidential human emotional support for loneliness, divorce, separation, breakups, grief, and personal struggles. Connect directly on WhatsApp with compassionate human listeners worldwide.",
+    "Need someone to talk to? Connect 24/7 with real human listeners (zero AI bots) for anxiety, loneliness, divorce, separation, and heartbreak support. 100% private & anonymous on WhatsApp across USA, UK, Canada, Australia, UAE, Singapore & India—no insurance or waitlists.",
   keywords: [
     // Core Platform Short-Tail
     "counseling",
