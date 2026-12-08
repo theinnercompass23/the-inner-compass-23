@@ -27,9 +27,6 @@ const GeoContext = createContext<GeoContextValue>({
   isReady: false,
 });
 
-const STORAGE_ACTIVE_COUNTRY = "tic23_active_country";
-const STORAGE_LAST_IP_COUNTRY = "tic23_last_ip_country";
-
 export function inferCountryFromPath(pathname: string | null): string | null {
   if (!pathname) return null;
   if (pathname === "/us") return "US";
@@ -52,73 +49,43 @@ export function GeoProvider({ children }: { children: React.ReactNode }) {
   const pathCountry = useMemo(() => inferCountryFromPath(pathname), [pathname]);
 
   const [detectedCountryCode, setDetectedCountryCode] = useState<string>("US");
-  const [explicitCountryCode, setExplicitCountryCode] = useState<string | null>(null);
+  const [queryOverrideCode, setQueryOverrideCode] = useState<string | null>(null);
   const [regionCode, setRegionCode] = useState<string | null>(null);
   const [city, setCity] = useState<string | null>(null);
   const [isReady, setIsReady] = useState<boolean>(false);
 
-  // Persist explicit country navigation within current tab session so clicking Home/Locations/Articles
-  // after visiting /countries/singapore keeps Singapore's S$ pricing and Singapore cities active.
-  useEffect(() => {
-    if (!pathCountry) return;
-    setExplicitCountryCode(pathCountry);
-    try {
-      sessionStorage.setItem(STORAGE_ACTIVE_COUNTRY, pathCountry);
-      sessionStorage.removeItem("tic23_preview_country");
-    } catch {
-      // ignore storage errors
-    }
-  }, [pathCountry]);
-
   useEffect(() => {
     let active = true;
 
-    // 1. Check URL query parameter (?country=SG / ?country=singapore / ?country=auto)
-    const params = new URLSearchParams(window.location.search);
-    const rawQueryCountry = params.get("country");
-
-    if (rawQueryCountry?.trim().toLowerCase() === "auto") {
-      try {
-        sessionStorage.removeItem(STORAGE_ACTIVE_COUNTRY);
-        sessionStorage.removeItem("tic23_preview_country");
-      } catch {
-        // ignore
-      }
-      setExplicitCountryCode(null);
-    } else if (rawQueryCountry) {
-      const normalizedQuery = normalizeCountryInput(rawQueryCountry);
-      if (normalizedQuery) {
-        try {
-          sessionStorage.setItem(STORAGE_ACTIVE_COUNTRY, normalizedQuery);
-          sessionStorage.removeItem("tic23_preview_country");
-        } catch {
-          // ignore
-        }
-        setExplicitCountryCode(normalizedQuery);
-        setDetectedCountryCode(normalizedQuery);
-        setIsReady(true);
-        return;
-      }
-    }
-
-    // 2. Restore any explicit country visited earlier in this tab session
+    // Clear any legacy sessionStorage overrides so returning from /countries/singapore to /
+    // always reflects the visitor's real live IP / VPN location.
     try {
-      const savedActive = normalizeCountryInput(
-        sessionStorage.getItem(STORAGE_ACTIVE_COUNTRY) ||
-          sessionStorage.getItem("tic23_preview_country")
-      );
-      if (savedActive) {
-        setExplicitCountryCode(savedActive);
-      }
+      sessionStorage.removeItem("tic23_active_country");
+      sessionStorage.removeItem("tic23_preview_country");
     } catch {
       // ignore
     }
 
-    // 3. Synchronous timezone detection as initial fallback until IP geolocation resolves
+    // 1. Optional explicit URL query override for testing (?country=SG or ?country=IN)
+    const params = new URLSearchParams(window.location.search);
+    const rawQueryCountry = params.get("country");
+    if (rawQueryCountry && rawQueryCountry.trim().toLowerCase() !== "auto") {
+      const normalizedQuery = normalizeCountryInput(rawQueryCountry);
+      if (normalizedQuery) {
+        setQueryOverrideCode(normalizedQuery);
+        setDetectedCountryCode(normalizedQuery);
+        setIsReady(true);
+        return;
+      }
+    } else {
+      setQueryOverrideCode(null);
+    }
+
+    // 2. Synchronous timezone detection as initial fallback until IP geolocation resolves
     const tzCountry = detectIsoCountryFromTimezone();
     setDetectedCountryCode(tzCountry);
 
-    // 4. Always verify real visitor IP with Vercel/Edge geolocation endpoint (so VPN switches work immediately)
+    // 3. Verify real visitor IP with Vercel/Edge geolocation endpoint
     fetch("/api/geo", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -126,20 +93,6 @@ export function GeoProvider({ children }: { children: React.ReactNode }) {
         const ipCountry = normalizeCountryInput(data.countryCode);
         if (ipCountry) {
           setDetectedCountryCode(ipCountry);
-
-          // If the visitor's actual IP country changed (e.g. switched VPN from IN -> SG),
-          // clear any old session override unless currently on a country-specific URL.
-          try {
-            const prevIpCountry = sessionStorage.getItem(STORAGE_LAST_IP_COUNTRY);
-            sessionStorage.setItem(STORAGE_LAST_IP_COUNTRY, ipCountry);
-            if (prevIpCountry && prevIpCountry !== ipCountry && !inferCountryFromPath(window.location.pathname)) {
-              sessionStorage.removeItem(STORAGE_ACTIVE_COUNTRY);
-              sessionStorage.removeItem("tic23_preview_country");
-              setExplicitCountryCode(null);
-            }
-          } catch {
-            // ignore
-          }
         }
         if (data.regionCode) setRegionCode(data.regionCode);
         if (data.city) setCity(data.city);
@@ -156,7 +109,10 @@ export function GeoProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const countryCode = pathCountry || explicitCountryCode || detectedCountryCode;
+  // Country-specific routes (/countries/singapore, /locations/singapore/..., /us, etc.)
+  // lock to that route's country; all general pages (/, /locations, /articles, /contact)
+  // always use the visitor's real detected IP/VPN location.
+  const countryCode = pathCountry || queryOverrideCode || detectedCountryCode;
   const pricing = useMemo(() => resolveRegionPricing(countryCode), [countryCode]);
 
   const value = useMemo(
