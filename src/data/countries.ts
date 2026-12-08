@@ -200,9 +200,9 @@ export const COUNTRIES_DATA: CountryData[] = [
       "Family separation and feeling misunderstood across borders",
       "Seeking a confidential, discreet outlet without local gossip"
     ],
-    tier1CitySlugs: ["dubai", "abu-dhabi"],
-    tier2CitySlugs: ["sharjah"],
-    tier3CitySlugs: [],
+    tier1CitySlugs: ["dubai", "abu-dhabi", "sharjah"],
+    tier2CitySlugs: ["ajman", "al-ain", "ras-al-khaimah", "fujairah"],
+    tier3CitySlugs: ["umm-al-quwain"],
     faqs: [
       {
         q: "Why is The Inner Compass 23 particularly suited for UAE expats?",
@@ -302,8 +302,8 @@ export const COUNTRIES_DATA: CountryData[] = [
       "Relationship breakup grief and emotional isolation",
       "Late-night overthinking after long workdays"
     ],
-    tier1CitySlugs: ["singapore-city"],
-    tier2CitySlugs: [],
+    tier1CitySlugs: ["singapore-city", "orchard-river-valley"],
+    tier2CitySlugs: ["jurong-east", "tampines", "woodlands"],
     tier3CitySlugs: [],
     faqs: [
       {

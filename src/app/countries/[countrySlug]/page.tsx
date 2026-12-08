@@ -450,7 +450,7 @@ export default async function CountryPage({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <VideoStoriesSection
           layout="carousel"
-          title={`Real Stories from ${country.name} & Worldwide`}
+          title={`Real Stories from ${country.name}`}
           subtitle="Listen to what everyday people say about finding a safe space to speak freely."
         />
       </section>
@@ -559,24 +559,7 @@ export default async function CountryPage({
         </div>
       </section>
 
-      {/* 11. Related Countries Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 border-t border-soft-sage/30">
-        <h3 className="font-serif font-bold text-base text-dark-charcoal mb-4">
-          Other Supported Countries
-        </h3>
-        <div className="flex flex-wrap gap-2 text-xs">
-          {otherCountries.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/countries/${c.slug}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-soft-sage/40 text-dark-charcoal transition-all shadow-xs"
-            >
-              <span>{c.flag}</span>
-              <span>{c.name}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* End of Country Page */}
     </div>
   );
 }

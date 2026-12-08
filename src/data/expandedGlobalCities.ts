@@ -1,0 +1,128 @@
+import type { CityData } from "./cities";
+
+interface QuickCitySpec {
+  slug: string;
+  countrySlug: string;
+  countryName: string;
+  name: string;
+  stateOrRegion: string;
+  tier: 1 | 2 | 3;
+  population: string;
+  timezone: string;
+  nearby: string[];
+}
+
+const DEFAULT_HERO =
+  "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=1200";
+
+function makeCity(spec: QuickCitySpec): CityData {
+  return {
+    slug: spec.slug,
+    countrySlug: spec.countrySlug,
+    countryName: spec.countryName,
+    name: spec.name,
+    stateOrRegion: spec.stateOrRegion,
+    tier: spec.tier,
+    population: spec.population,
+    timezone: spec.timezone,
+    heroImage: DEFAULT_HERO,
+    tagline: `Someone to Talk to in ${spec.name}, ${spec.stateOrRegion} — Confidential Human Listening`,
+    metaTitle: `Someone to Talk to in ${spec.name} (${spec.stateOrRegion}) — Human Emotional Support | The Inner Compass 23`,
+    metaDescription: `Feeling lonely, heartbroken, or overwhelmed in ${spec.name}, ${spec.stateOrRegion}? Connect privately 1-on-1 with a compassionate human listener in your local timezone.`,
+    intro: `Life in ${spec.name} (${spec.stateOrRegion}) moves quickly, and even surrounded by busy neighborhoods and career demands, quiet loneliness, relationship stress, or late-night overthinking can feel heavy. The Inner Compass 23 offers a calm, confidential space to speak with a real human listener without judgment.`,
+    localContext: `Residents across ${spec.name} and ${spec.stateOrRegion} connect remotely in ${spec.timezone} via private encrypted WhatsApp chat or voice call—with zero waitlists, zero clinical labels, and transparent local pricing.`,
+    situations: [
+      `Feeling lonely or isolated in ${spec.name} and needing someone to listen`,
+      `Navigating heartbreak, separation, or divorce recovery in ${spec.stateOrRegion}`,
+      "Late-night overthinking, work burnout, and silent emotional fatigue",
+      "Family tension, relocation stress, and feeling misunderstood",
+    ],
+    faqs: [
+      {
+        q: `Can I connect with a human listener from ${spec.name}, ${spec.stateOrRegion} in my timezone?`,
+        a: `Yes. Sessions are scheduled across ${spec.timezone} via private 1-on-1 WhatsApp chat or call—completely remote, confidential, and nickname-friendly.`,
+      },
+      {
+        q: `Do I need health insurance or a clinical referral in ${spec.stateOrRegion}?`,
+        a: "No. The Inner Compass 23 provides non-clinical human emotional listening and personal-growth programmes with transparent local pricing and zero insurance paperwork.",
+      },
+    ],
+    nearbyCitySlugs: spec.nearby,
+  };
+}
+
+const SPECS: QuickCitySpec[] = [
+  // United States — Additional States & Major Cities
+  { slug: "houston", countrySlug: "united-states", countryName: "United States", name: "Houston", stateOrRegion: "Texas", tier: 1, population: "7.3M Metro", timezone: "CST (UTC-6)", nearby: ["austin", "dallas", "miami"] },
+  { slug: "austin", countrySlug: "united-states", countryName: "United States", name: "Austin", stateOrRegion: "Texas", tier: 1, population: "2.4M Metro", timezone: "CST (UTC-6)", nearby: ["houston", "dallas", "denver"] },
+  { slug: "dallas", countrySlug: "united-states", countryName: "United States", name: "Dallas", stateOrRegion: "Texas", tier: 1, population: "8.1M Metro", timezone: "CST (UTC-6)", nearby: ["austin", "houston", "atlanta"] },
+  { slug: "denver", countrySlug: "united-states", countryName: "United States", name: "Denver", stateOrRegion: "Colorado", tier: 2, population: "3.0M Metro", timezone: "MST (UTC-7)", nearby: ["austin", "chicago", "seattle"] },
+  { slug: "atlanta", countrySlug: "united-states", countryName: "United States", name: "Atlanta", stateOrRegion: "Georgia", tier: 1, population: "6.3M Metro", timezone: "EST (UTC-5)", nearby: ["miami", "nashville", "raleigh"] },
+  { slug: "phoenix", countrySlug: "united-states", countryName: "United States", name: "Phoenix", stateOrRegion: "Arizona", tier: 2, population: "5.0M Metro", timezone: "MST (UTC-7)", nearby: ["los-angeles", "denver", "dallas"] },
+  { slug: "philadelphia", countrySlug: "united-states", countryName: "United States", name: "Philadelphia", stateOrRegion: "Pennsylvania", tier: 2, population: "6.2M Metro", timezone: "EST (UTC-5)", nearby: ["new-york", "boston", "washington-dc"] },
+  { slug: "washington-dc", countrySlug: "united-states", countryName: "United States", name: "Washington, D.C.", stateOrRegion: "D.C. / Virginia / Maryland", tier: 1, population: "6.4M Metro", timezone: "EST (UTC-5)", nearby: ["new-york", "philadelphia", "raleigh"] },
+  { slug: "portland", countrySlug: "united-states", countryName: "United States", name: "Portland", stateOrRegion: "Oregon", tier: 3, population: "2.5M Metro", timezone: "PST (UTC-8)", nearby: ["seattle", "san-francisco"] },
+  { slug: "raleigh", countrySlug: "united-states", countryName: "United States", name: "Raleigh", stateOrRegion: "North Carolina", tier: 3, population: "1.5M Metro", timezone: "EST (UTC-5)", nearby: ["atlanta", "washington-dc"] },
+  { slug: "nashville", countrySlug: "united-states", countryName: "United States", name: "Nashville", stateOrRegion: "Tennessee", tier: 3, population: "2.1M Metro", timezone: "CST (UTC-6)", nearby: ["atlanta", "chicago"] },
+
+  // United Arab Emirates — All Emirates & Major Cities
+  { slug: "sharjah", countrySlug: "uae", countryName: "United Arab Emirates", name: "Sharjah", stateOrRegion: "Emirate of Sharjah", tier: 1, population: "1.8M", timezone: "GST (UTC+4)", nearby: ["dubai", "ajman"] },
+  { slug: "ajman", countrySlug: "uae", countryName: "United Arab Emirates", name: "Ajman", stateOrRegion: "Emirate of Ajman", tier: 2, population: "540K", timezone: "GST (UTC+4)", nearby: ["sharjah", "dubai"] },
+  { slug: "al-ain", countrySlug: "uae", countryName: "United Arab Emirates", name: "Al Ain", stateOrRegion: "Abu Dhabi Region", tier: 2, population: "850K", timezone: "GST (UTC+4)", nearby: ["abu-dhabi", "dubai"] },
+  { slug: "ras-al-khaimah", countrySlug: "uae", countryName: "United Arab Emirates", name: "Ras Al Khaimah", stateOrRegion: "Emirate of RAK", tier: 2, population: "400K", timezone: "GST (UTC+4)", nearby: ["dubai", "sharjah"] },
+  { slug: "fujairah", countrySlug: "uae", countryName: "United Arab Emirates", name: "Fujairah", stateOrRegion: "Emirate of Fujairah", tier: 2, population: "310K", timezone: "GST (UTC+4)", nearby: ["dubai", "sharjah"] },
+  { slug: "umm-al-quwain", countrySlug: "uae", countryName: "United Arab Emirates", name: "Umm Al Quwain", stateOrRegion: "Emirate of UAQ", tier: 3, population: "110K", timezone: "GST (UTC+4)", nearby: ["ajman", "ras-al-khaimah"] },
+
+  // United Kingdom — Regions & Cities
+  { slug: "edinburgh", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Edinburgh", stateOrRegion: "Scotland", tier: 1, population: "550K", timezone: "GMT / BST", nearby: ["glasgow", "manchester"] },
+  { slug: "glasgow", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Glasgow", stateOrRegion: "Scotland", tier: 2, population: "1.7M Metro", timezone: "GMT / BST", nearby: ["edinburgh", "manchester"] },
+  { slug: "bristol", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Bristol", stateOrRegion: "South West England", tier: 2, population: "700K", timezone: "GMT / BST", nearby: ["london", "cardiff"] },
+  { slug: "leeds", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Leeds", stateOrRegion: "West Yorkshire", tier: 2, population: "820K", timezone: "GMT / BST", nearby: ["manchester", "sheffield"] },
+  { slug: "liverpool", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Liverpool", stateOrRegion: "Merseyside", tier: 2, population: "910K", timezone: "GMT / BST", nearby: ["manchester", "birmingham"] },
+  { slug: "cardiff", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Cardiff", stateOrRegion: "Wales", tier: 2, population: "480K", timezone: "GMT / BST", nearby: ["bristol", "birmingham"] },
+  { slug: "nottingham", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Nottingham", stateOrRegion: "East Midlands", tier: 3, population: "800K Metro", timezone: "GMT / BST", nearby: ["birmingham", "sheffield"] },
+  { slug: "sheffield", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Sheffield", stateOrRegion: "South Yorkshire", tier: 3, population: "590K", timezone: "GMT / BST", nearby: ["leeds", "manchester"] },
+  { slug: "belfast", countrySlug: "united-kingdom", countryName: "United Kingdom", name: "Belfast", stateOrRegion: "Northern Ireland", tier: 2, population: "630K Metro", timezone: "GMT / BST", nearby: ["glasgow", "london"] },
+
+  // Canada — Provinces & Major Cities
+  { slug: "montreal", countrySlug: "canada", countryName: "Canada", name: "Montreal", stateOrRegion: "Quebec", tier: 1, population: "4.3M Metro", timezone: "EST (UTC-5)", nearby: ["toronto", "ottawa"] },
+  { slug: "calgary", countrySlug: "canada", countryName: "Canada", name: "Calgary", stateOrRegion: "Alberta", tier: 1, population: "1.6M Metro", timezone: "MST (UTC-7)", nearby: ["edmonton", "vancouver"] },
+  { slug: "ottawa", countrySlug: "canada", countryName: "Canada", name: "Ottawa", stateOrRegion: "Ontario", tier: 2, population: "1.5M Metro", timezone: "EST (UTC-5)", nearby: ["toronto", "montreal"] },
+  { slug: "edmonton", countrySlug: "canada", countryName: "Canada", name: "Edmonton", stateOrRegion: "Alberta", tier: 2, population: "1.5M Metro", timezone: "MST (UTC-7)", nearby: ["calgary", "vancouver"] },
+  { slug: "halifax", countrySlug: "canada", countryName: "Canada", name: "Halifax", stateOrRegion: "Nova Scotia", tier: 3, population: "480K", timezone: "AST (UTC-4)", nearby: ["montreal", "toronto"] },
+  { slug: "victoria", countrySlug: "canada", countryName: "Canada", name: "Victoria", stateOrRegion: "British Columbia", tier: 3, population: "400K", timezone: "PST (UTC-8)", nearby: ["vancouver", "calgary"] },
+  { slug: "saskatoon", countrySlug: "canada", countryName: "Canada", name: "Saskatoon", stateOrRegion: "Saskatchewan", tier: 3, population: "340K", timezone: "CST (UTC-6)", nearby: ["calgary", "edmonton"] },
+
+  // Australia — States & Territories
+  { slug: "brisbane", countrySlug: "australia", countryName: "Australia", name: "Brisbane", stateOrRegion: "Queensland", tier: 1, population: "2.6M", timezone: "AEST (UTC+10)", nearby: ["gold-coast", "sydney"] },
+  { slug: "perth", countrySlug: "australia", countryName: "Australia", name: "Perth", stateOrRegion: "Western Australia", tier: 1, population: "2.2M", timezone: "AWST (UTC+8)", nearby: ["adelaide", "melbourne"] },
+  { slug: "adelaide", countrySlug: "australia", countryName: "Australia", name: "Adelaide", stateOrRegion: "South Australia", tier: 2, population: "1.4M", timezone: "ACST (UTC+9:30)", nearby: ["melbourne", "perth"] },
+  { slug: "canberra", countrySlug: "australia", countryName: "Australia", name: "Canberra", stateOrRegion: "ACT", tier: 2, population: "470K", timezone: "AEST / AEDT", nearby: ["sydney", "melbourne"] },
+  { slug: "gold-coast", countrySlug: "australia", countryName: "Australia", name: "Gold Coast", stateOrRegion: "Queensland", tier: 2, population: "730K", timezone: "AEST (UTC+10)", nearby: ["brisbane", "sydney"] },
+  { slug: "newcastle", countrySlug: "australia", countryName: "Australia", name: "Newcastle", stateOrRegion: "New South Wales", tier: 3, population: "510K", timezone: "AEST / AEDT", nearby: ["sydney", "canberra"] },
+  { slug: "hobart", countrySlug: "australia", countryName: "Australia", name: "Hobart", stateOrRegion: "Tasmania", tier: 3, population: "250K", timezone: "AEST / AEDT", nearby: ["melbourne", "adelaide"] },
+
+  // Germany, Netherlands, Singapore, Ireland, New Zealand
+  { slug: "munich", countrySlug: "germany", countryName: "Germany", name: "Munich", stateOrRegion: "Bavaria", tier: 1, population: "1.5M", timezone: "CET / CEST", nearby: ["berlin", "frankfurt"] },
+  { slug: "frankfurt", countrySlug: "germany", countryName: "Germany", name: "Frankfurt", stateOrRegion: "Hesse", tier: 1, population: "775K", timezone: "CET / CEST", nearby: ["munich", "cologne"] },
+  { slug: "hamburg", countrySlug: "germany", countryName: "Germany", name: "Hamburg", stateOrRegion: "Hamburg", tier: 2, population: "1.9M", timezone: "CET / CEST", nearby: ["berlin", "dusseldorf"] },
+  { slug: "cologne", countrySlug: "germany", countryName: "Germany", name: "Cologne", stateOrRegion: "North Rhine-Westphalia", tier: 2, population: "1.1M", timezone: "CET / CEST", nearby: ["dusseldorf", "frankfurt"] },
+  { slug: "dusseldorf", countrySlug: "germany", countryName: "Germany", name: "Düsseldorf", stateOrRegion: "North Rhine-Westphalia", tier: 2, population: "630K", timezone: "CET / CEST", nearby: ["cologne", "frankfurt"] },
+
+  { slug: "rotterdam", countrySlug: "netherlands", countryName: "Netherlands", name: "Rotterdam", stateOrRegion: "South Holland", tier: 1, population: "660K", timezone: "CET / CEST", nearby: ["amsterdam", "the-hague"] },
+  { slug: "the-hague", countrySlug: "netherlands", countryName: "Netherlands", name: "The Hague", stateOrRegion: "South Holland", tier: 2, population: "560K", timezone: "CET / CEST", nearby: ["rotterdam", "amsterdam"] },
+  { slug: "utrecht", countrySlug: "netherlands", countryName: "Netherlands", name: "Utrecht", stateOrRegion: "Utrecht", tier: 2, population: "370K", timezone: "CET / CEST", nearby: ["amsterdam", "rotterdam"] },
+
+  { slug: "orchard-river-valley", countrySlug: "singapore", countryName: "Singapore", name: "Orchard & River Valley", stateOrRegion: "Central Region", tier: 1, population: "Central Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
+  { slug: "jurong-east", countrySlug: "singapore", countryName: "Singapore", name: "Jurong & West Hub", stateOrRegion: "West Region", tier: 2, population: "West Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
+  { slug: "tampines", countrySlug: "singapore", countryName: "Singapore", name: "Tampines & East Coast", stateOrRegion: "East Region", tier: 2, population: "East Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
+  { slug: "woodlands", countrySlug: "singapore", countryName: "Singapore", name: "Woodlands & North", stateOrRegion: "North Region", tier: 2, population: "North Hub", timezone: "SGT (UTC+8)", nearby: ["singapore-city"] },
+
+  { slug: "cork", countrySlug: "ireland", countryName: "Ireland", name: "Cork", stateOrRegion: "Munster", tier: 2, population: "225K", timezone: "GMT / IST", nearby: ["dublin", "galway"] },
+  { slug: "galway", countrySlug: "ireland", countryName: "Ireland", name: "Galway", stateOrRegion: "Connacht", tier: 2, population: "85K", timezone: "GMT / IST", nearby: ["dublin", "cork"] },
+
+  { slug: "wellington", countrySlug: "new-zealand", countryName: "New Zealand", name: "Wellington", stateOrRegion: "North Island", tier: 1, population: "440K Metro", timezone: "NZST / NZDT", nearby: ["auckland", "christchurch"] },
+  { slug: "christchurch", countrySlug: "new-zealand", countryName: "New Zealand", name: "Christchurch", stateOrRegion: "South Island", tier: 2, population: "410K", timezone: "NZST / NZDT", nearby: ["wellington", "auckland"] },
+];
+
+export const EXPANDED_GLOBAL_CITIES: CityData[] = SPECS.map(makeCity);

@@ -20,8 +20,7 @@ export default function CountriesSection({
 
   const sortedCountries = React.useMemo(() => {
     const matched = COUNTRIES_DATA.find((c) => c.slug === pricing.countrySlug);
-    if (!matched) return COUNTRIES_DATA;
-    return [matched, ...COUNTRIES_DATA.filter((c) => c.slug !== pricing.countrySlug)];
+    return matched ? [matched] : [COUNTRIES_DATA[0]];
   }, [pricing.countrySlug]);
 
   return (

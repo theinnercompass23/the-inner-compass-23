@@ -39,20 +39,25 @@ export default function HomePage() {
   const { pricing } = useGeo();
 
   const localCities = React.useMemo(() => {
-    const matched = CITIES_DATA.filter((c) => c.countrySlug === pricing.countrySlug);
-    if (matched.length >= 8) {
-      return matched.slice(0, 12);
-    }
-    const others = CITIES_DATA.filter((c) => c.countrySlug !== pricing.countrySlug);
-    return [...matched, ...others].slice(0, 12);
+    return CITIES_DATA.filter((c) => c.countrySlug === pricing.countrySlug)
+      .sort((a, b) => a.tier - b.tier)
+      .slice(0, 12);
   }, [pricing.countrySlug]);
 
   const locationHeading =
     pricing.code === "US"
       ? "Available Across US States & Major Cities"
       : pricing.code === "IN"
-      ? "Available in 50+ Cities Across India"
-      : `Available Across ${pricing.countryName} & Worldwide`;
+      ? "Available Across Indian States & 50+ Cities"
+      : pricing.code === "AE"
+      ? "Available Across All Emirates & Major Cities in UAE"
+      : pricing.code === "GB"
+      ? "Available Across Major Cities & Regions in the UK"
+      : pricing.code === "CA"
+      ? "Available Across Canadian Provinces & Major Cities"
+      : pricing.code === "AU"
+      ? "Available Across Australian States & Major Cities"
+      : `Available Across ${pricing.countryName}`;
 
   return (
     <div className="bg-warm-white text-dark-charcoal w-full max-w-full overflow-x-hidden">
@@ -170,7 +175,7 @@ export default function HomePage() {
                 </span>
                 <span>&bull;</span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <Globe className="w-3.5 h-3.5 text-muted-green shrink-0" /> Global Timezones
+                  <Globe className="w-3.5 h-3.5 text-muted-green shrink-0" /> {pricing.timezoneLabel}
                 </span>
               </div>
             </div>
@@ -228,8 +233,8 @@ export default function HomePage() {
               <div className="text-[11px] sm:text-xs text-dark-charcoal/70">Avg Response Time</div>
             </div>
             <div className="space-y-1 p-2 sm:p-0">
-              <div className="text-xl sm:text-3xl font-serif font-bold text-dark-charcoal">50+ Cities</div>
-              <div className="text-[11px] sm:text-xs text-dark-charcoal/70">Global Timezones</div>
+              <div className="text-xl sm:text-3xl font-serif font-bold text-dark-charcoal">{pricing.countryName}</div>
+              <div className="text-[11px] sm:text-xs text-dark-charcoal/70">{pricing.timezoneLabel}</div>
             </div>
           </div>
         </div>
@@ -286,7 +291,7 @@ export default function HomePage() {
               </p>
             </div>
             <Link
-              href={`/countries/${pricing.countrySlug}#cities-section`}
+              href="/locations"
               className="text-xs font-semibold text-muted-green hover:underline inline-flex items-center gap-1 shrink-0"
             >
               <span>Explore All {pricing.countryName} Cities</span>

@@ -25,7 +25,7 @@ export default function Navbar() {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Counseling", href: "/counseling" },
-    { label: "Countries", href: "/countries" },
+    { label: "Locations", href: "/locations" },
     { label: "Support Topics", href: "/support-topics" },
     { label: "Articles", href: "/articles" },
     { label: "About Us", href: "/about" },

@@ -44,8 +44,7 @@ export default function Footer() {
   const pageLinks = [
     { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
-    { label: "Global Locations", href: "/locations" },
-    { label: "Countries Directory", href: "/countries" },
+    { label: "Local Cities & States", href: "/locations" },
     { label: "Support Topics Hub", href: "/support-topics" },
     { label: "Articles & Perspectives", href: "/articles" },
     { label: "S.C.O.U.T (Children Support)", href: "/support-for-children" },

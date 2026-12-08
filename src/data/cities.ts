@@ -19,9 +19,11 @@ export interface CityData {
 }
 
 import { INDIAN_CITIES_DATA } from "./indianCities";
+import { EXPANDED_GLOBAL_CITIES } from "./expandedGlobalCities";
 
 export const CITIES_DATA: CityData[] = [
   ...INDIAN_CITIES_DATA,
+  ...EXPANDED_GLOBAL_CITIES,
   // ================= UNITED STATES =================
   {
     slug: "new-york",
