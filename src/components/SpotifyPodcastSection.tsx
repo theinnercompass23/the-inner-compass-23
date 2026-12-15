@@ -196,7 +196,7 @@ export default function SpotifyPodcastSection({
               </div>
 
               <a
-                href="https://open.spotify.com/episode/3Ard2e43YuXqp0Vk4UXBs7?si=jMSJUoP-SMuZIG14iqD5vQ&utm_source=whatsapp"
+                href="https://open.spotify.com/show/18LayUgusKxEn1RsXqvJ1O"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1DB954] hover:bg-[#1aa34a] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer shrink-0"
@@ -241,7 +241,7 @@ export default function SpotifyPodcastSection({
 
             <div className="pt-2 sm:hidden text-center">
               <a
-                href="https://open.spotify.com/episode/3Ard2e43YuXqp0Vk4UXBs7?si=jMSJUoP-SMuZIG14iqD5vQ&utm_source=whatsapp"
+                href="https://open.spotify.com/show/18LayUgusKxEn1RsXqvJ1O"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1DB954] text-white text-xs font-semibold shadow-xs"

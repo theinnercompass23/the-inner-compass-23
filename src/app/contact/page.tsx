@@ -4,6 +4,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/constants";
 import SupportRequestForm from "@/components/SupportRequestForm";
 import InnerCompassSection from "@/components/InnerCompassSection";
+import SocialConnectSection from "@/components/SocialConnectSection";
 
 export const metadata: Metadata = {
   title: "Contact Us – Connect With The Inner Compass 23 | Human Emotional Support",
@@ -94,6 +95,9 @@ export default function ContactPage() {
 
       {/* The Inner Compass 23 Reflection Section */}
       <InnerCompassSection className="border-t border-soft-sage/20 bg-warm-white/60 -mt-4 pb-0" />
+
+      {/* Official Social & Podcast Channels */}
+      <SocialConnectSection />
 
       {/* Embedded Support Form */}
       <div className="pb-16">

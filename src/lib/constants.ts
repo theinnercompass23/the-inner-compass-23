@@ -4,6 +4,12 @@ export const CALL_NUMBER = "+917022480055";
 export const CALL_DISPLAY = "+91 7022480055";
 export const buildDirectCallUrl = () => `tel:${CALL_NUMBER}`;
 
+export const SOCIAL_LINKS = {
+  youtube: "https://www.youtube.com/channel/UCyeeBhRwRiF3FHqWI5xZknQ",
+  spotify: "https://open.spotify.com/show/18LayUgusKxEn1RsXqvJ1O",
+  instagram: "https://www.instagram.com/theinnercompass23/",
+} as const;
+
 export interface CategoryDefinition {
   id: string;
   label: string;

@@ -180,6 +180,9 @@ const jsonLd = {
         ]
       },
       "sameAs": [
+        "https://www.youtube.com/channel/UCyeeBhRwRiF3FHqWI5xZknQ",
+        "https://open.spotify.com/show/18LayUgusKxEn1RsXqvJ1O",
+        "https://www.instagram.com/theinnercompass23/",
         "https://open.spotify.com/episode/3Ard2e43YuXqp0Vk4UXBs7"
       ]
     },
