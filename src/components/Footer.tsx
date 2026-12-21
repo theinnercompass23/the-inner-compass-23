@@ -277,6 +277,7 @@ export default function Footer() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/careers" className="hover:text-dark-charcoal font-medium">Careers</Link>
+            <Link href="/test-payment" className="hover:text-dark-charcoal font-medium">₹1 Test Pay</Link>
             <Link href="/privacy" className="hover:text-dark-charcoal">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-dark-charcoal">Terms of Service</Link>
             <Link href="/support-for-children" className="hover:text-dark-charcoal">S.C.O.U.T (Children)</Link>

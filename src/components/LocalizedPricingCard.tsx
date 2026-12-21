@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, CheckCircle2, Sparkles, Tag } from "lucide-react";
+import { ArrowRight, CheckCircle2, CreditCard, Sparkles, Tag } from "lucide-react";
 import { useGeo } from "@/context/GeoContext";
+import { useLeads } from "@/context/LeadContext";
 import { getStrikethroughPrice, resolveRegionPricing } from "@/data/pricing";
 import { buildDirectWhatsAppUrl } from "@/lib/constants";
 
@@ -68,6 +69,7 @@ export default function LocalizedPricingCard({
   countryOverride?: string;
 }) {
   const { pricing: geoPricing } = useGeo();
+  const { openQuickPay } = useLeads();
   const pricing = countryOverride ? resolveRegionPricing(countryOverride) : geoPricing;
   const resolvedVariant: PricingVariant = variant ?? (slug ? getPricingVariantForSlug(slug) : "full");
 
@@ -96,7 +98,11 @@ export default function LocalizedPricingCard({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-2xl bg-white/95 border border-amber-200 p-5 space-y-2">
+          <button
+            type="button"
+            onClick={() => openQuickPay("group-8w-child", countryOverride)}
+            className="text-left rounded-2xl bg-white/95 border border-amber-200 hover:border-amber-500 p-5 space-y-2 shadow-2xs hover:shadow-md transition-all cursor-pointer group"
+          >
             <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
               Group Interaction &middot; 8 Weeks
             </div>
@@ -111,9 +117,16 @@ export default function LocalizedPricingCard({
             <p className="text-xs text-[#4E3424]/80">
               Small supportive peer cohort for shy, introverted, single, and specially-abled children.
             </p>
-          </div>
+            <div className="pt-1 text-xs font-bold text-amber-700 group-hover:underline">
+              Pay &amp; Book via Cashfree &rarr;
+            </div>
+          </button>
 
-          <div className="rounded-2xl bg-white/95 border-2 border-amber-500 p-5 space-y-2 shadow-xs">
+          <button
+            type="button"
+            onClick={() => openQuickPay("private-8w-child", countryOverride)}
+            className="text-left rounded-2xl bg-white/95 border-2 border-amber-500 hover:border-amber-600 p-5 space-y-2 shadow-xs hover:shadow-md transition-all cursor-pointer group"
+          >
             <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
               Private 1-to-1 &middot; 8 Weeks
             </div>
@@ -128,9 +141,16 @@ export default function LocalizedPricingCard({
             <p className="text-xs text-[#4E3424]/80">
               Dedicated personal mentor pacing tailored to your child&apos;s comfort and voice.
             </p>
-          </div>
+            <div className="pt-1 text-xs font-bold text-[#B45309] group-hover:underline">
+              Pay &amp; Book via Cashfree &rarr;
+            </div>
+          </button>
 
-          <div className="rounded-2xl bg-white/95 border border-amber-200 p-5 space-y-2">
+          <button
+            type="button"
+            onClick={() => openQuickPay("complete-journey-child", countryOverride)}
+            className="text-left rounded-2xl bg-white/95 border border-amber-200 hover:border-amber-500 p-5 space-y-2 shadow-2xs hover:shadow-md transition-all cursor-pointer group"
+          >
             <div className="text-xs font-bold uppercase tracking-wider text-amber-700">
               Complete Journey &middot; 16&ndash;24 Weeks
             </div>
@@ -145,7 +165,10 @@ export default function LocalizedPricingCard({
             <p className="text-xs text-[#4E3424]/80">
               Full structured transformation with parent progress reviews and completion report.
             </p>
-          </div>
+            <div className="pt-1 text-xs font-bold text-amber-700 group-hover:underline">
+              Pay &amp; Book via Cashfree &rarr;
+            </div>
+          </button>
         </div>
       </div>
     );
@@ -170,15 +193,14 @@ export default function LocalizedPricingCard({
               {title ? `${title} Programme Pricing` : "Programme Format Pricing"}
             </h3>
           </div>
-          <a
-            href={buildDirectWhatsAppUrl(`Hello, I would like to enrol in ${title || "this programme"} (${pricing.countryName} pricing).`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark-charcoal hover:bg-black text-white text-xs font-semibold transition-colors shrink-0"
+          <button
+            type="button"
+            onClick={() => openQuickPay("group-8w-adult", countryOverride)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-dark-charcoal hover:bg-muted-green text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
           >
-            <span>Enquire on WhatsApp</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>Pay &amp; Enrol Now</span>
+          </button>
         </div>
 
         <div className="overflow-x-auto">
@@ -198,13 +220,34 @@ export default function LocalizedPricingCard({
                   <div className="text-[11px] text-dark-charcoal/60">8 Weeks</div>
                 </td>
                 <td className="py-3 px-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.group8Weeks.teen} />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("group-8w-teen", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.group8Weeks.teen} />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
                 <td className="py-3 px-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.group8Weeks.adult} />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("group-8w-adult", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.group8Weeks.adult} />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
                 <td className="py-3 pl-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.group8Weeks.child} />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("group-8w-child", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.group8Weeks.child} />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
               </tr>
               <tr>
@@ -213,13 +256,34 @@ export default function LocalizedPricingCard({
                   <div className="text-[11px] text-dark-charcoal/60">8 Weeks</div>
                 </td>
                 <td className="py-3 px-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.private8Weeks.teen} />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("private-8w-teen", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.private8Weeks.teen} />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
                 <td className="py-3 px-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.private8Weeks.adult} />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("private-8w-adult", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.private8Weeks.adult} />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
                 <td className="py-3 pl-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.private8Weeks.child} />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("private-8w-child", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.private8Weeks.child} />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
               </tr>
               <tr>
@@ -228,13 +292,34 @@ export default function LocalizedPricingCard({
                   <div className="text-[11px] text-dark-charcoal/60">16&ndash;24 Weeks &middot; Progress reviews &amp; report</div>
                 </td>
                 <td className="py-3 px-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.completeJourney.teen} highlight />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("complete-journey-teen", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.completeJourney.teen} highlight />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
                 <td className="py-3 px-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.completeJourney.adult} highlight />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("complete-journey-adult", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.completeJourney.adult} highlight />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
                 <td className="py-3 pl-3 text-center">
-                  <TableDiscountPrice price={pricing.programmes.completeJourney.child} highlight />
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("complete-journey-child", countryOverride)}
+                    className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                  >
+                    <TableDiscountPrice price={pricing.programmes.completeJourney.child} highlight />
+                    <span className="block text-[9px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -264,7 +349,11 @@ export default function LocalizedPricingCard({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="rounded-2xl bg-white border-2 border-muted-green p-6 space-y-2.5 shadow-sm">
+          <button
+            type="button"
+            onClick={() => openQuickPay("growth-circle-plus", countryOverride)}
+            className="text-left rounded-2xl bg-white border-2 border-muted-green hover:shadow-md p-6 space-y-2.5 shadow-sm transition-all cursor-pointer group"
+          >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-green">Plus</span>
               <span className="px-2.5 py-0.5 rounded-full bg-muted-green text-white text-[10px] font-bold uppercase">
@@ -283,9 +372,16 @@ export default function LocalizedPricingCard({
             <p className="text-xs text-dark-charcoal/80 leading-relaxed">
               Full community access, live facilitated group sessions, guided discussions, and monthly growth challenges.
             </p>
-          </div>
+            <div className="pt-1 text-xs font-bold text-muted-green group-hover:underline">
+              Pay &amp; Join Plus via Cashfree &rarr;
+            </div>
+          </button>
 
-          <div className="rounded-2xl bg-warm-white border border-soft-sage/45 p-6 space-y-2.5">
+          <button
+            type="button"
+            onClick={() => openQuickPay("growth-circle-premium", countryOverride)}
+            className="text-left rounded-2xl bg-warm-white border border-soft-sage/45 hover:border-muted-green hover:shadow-md p-6 space-y-2.5 transition-all cursor-pointer group"
+          >
             <div className="text-xs font-bold uppercase tracking-wider text-dark-charcoal/70">Premium</div>
             <div>
               <div className="text-sm text-dark-charcoal/45 line-through">
@@ -299,7 +395,10 @@ export default function LocalizedPricingCard({
             <p className="text-xs text-dark-charcoal/75 leading-relaxed">
               Everything in Plus, additional facilitated growth activities, and dedicated individual progress reviews.
             </p>
-          </div>
+            <div className="pt-1 text-xs font-bold text-muted-green group-hover:underline">
+              Pay &amp; Join Premium via Cashfree &rarr;
+            </div>
+          </button>
         </div>
       </div>
     );
@@ -327,20 +426,34 @@ export default function LocalizedPricingCard({
           </p>
         </div>
         <div className="flex items-center gap-4 shrink-0">
-          <div className="text-center px-4 py-3 rounded-2xl bg-warm-white border border-soft-sage/40">
+          <button
+            type="button"
+            onClick={() => openQuickPay("single-workshop", countryOverride)}
+            className="text-center px-4 py-3 rounded-2xl bg-warm-white border border-soft-sage/40 hover:border-muted-green hover:shadow-sm transition-all cursor-pointer group"
+          >
             <div className="text-[11px] text-dark-charcoal/65 font-semibold">Single Workshop</div>
             <div className="text-xs text-dark-charcoal/45 line-through">
               {getStrikethroughPrice(pricing.entry.singleWorkshop)}
             </div>
             <div className="text-2xl font-serif font-bold text-dark-charcoal">{pricing.entry.singleWorkshop}</div>
-          </div>
-          <div className="text-center px-4 py-3 rounded-2xl bg-soft-sage/20 border-2 border-muted-green/50">
+            <span className="block text-[10px] font-bold text-muted-green group-hover:underline mt-0.5">
+              Pay Now &rarr;
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openQuickPay("three-workshop-bundle", countryOverride)}
+            className="text-center px-4 py-3 rounded-2xl bg-soft-sage/20 border-2 border-muted-green/50 hover:border-muted-green hover:shadow-sm transition-all cursor-pointer group"
+          >
             <div className="text-[11px] text-muted-green font-bold">Any 3 Bundle</div>
             <div className="text-xs text-dark-charcoal/45 line-through">
               {getStrikethroughPrice(pricing.entry.threeWorkshopBundle)}
             </div>
             <div className="text-2xl font-serif font-bold text-muted-green">{pricing.entry.threeWorkshopBundle}</div>
-          </div>
+            <span className="block text-[10px] font-bold text-muted-green group-hover:underline mt-0.5">
+              Pay Bundle &rarr;
+            </span>
+          </button>
         </div>
       </div>
     );
@@ -390,15 +503,14 @@ export default function LocalizedPricingCard({
             </div>
             <div className="text-3xl font-serif font-bold text-muted-green">{price}</div>
           </div>
-          <a
-            href={buildDirectWhatsAppUrl(`Hello, I would like to book the ${label} (${price} - ${pricing.countryName}).`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-dark-charcoal hover:bg-black text-white text-xs font-semibold transition-colors"
+          <button
+            type="button"
+            onClick={() => openQuickPay(resolvedVariant, countryOverride)}
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-dark-charcoal hover:bg-muted-green text-white text-xs font-semibold transition-colors cursor-pointer"
           >
-            <span>Book Now</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+            <CreditCard className="w-3.5 h-3.5" />
+            <span>Pay {price} &amp; Book</span>
+          </button>
         </div>
       </div>
     );
@@ -426,54 +538,78 @@ export default function LocalizedPricingCard({
             All sessions &amp; programmes tailored to {pricing.countryName} ({pricing.timezoneLabel}) &middot; Zero insurance paperwork.
           </p>
         </div>
-        <a
-          href={buildDirectWhatsAppUrl(`Hello The Inner Compass 23 Team, I am reaching out from ${pricing.countryName} and would like to enquire about ${pricing.currency} programmes and listening sessions.`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-dark-charcoal hover:bg-black text-white text-xs font-semibold transition-colors shrink-0"
+        <button
+          type="button"
+          onClick={() => openQuickPay("growth-circle-plus", countryOverride)}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-dark-charcoal hover:bg-muted-green text-white text-xs font-semibold transition-colors shrink-0 cursor-pointer"
         >
-          <span>Enquire in {pricing.currency}</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </a>
+          <CreditCard className="w-3.5 h-3.5" />
+          <span>Book &amp; Pay ({pricing.currency})</span>
+        </button>
       </div>
 
       {/* Entry Assessments & Workshops */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-        <div className="p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 space-y-1">
+        <button
+          type="button"
+          onClick={() => openQuickPay("tic23-test", countryOverride)}
+          className="text-left p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 hover:border-muted-green hover:shadow-xs space-y-1 transition-all cursor-pointer group"
+        >
           <div className="text-dark-charcoal/65 font-semibold">TIC23 Self-Discovery Test</div>
           <div className="text-xs text-dark-charcoal/45 line-through">
             {getStrikethroughPrice(pricing.entry.tic23Test)}
           </div>
           <div className="text-xl font-serif font-bold text-dark-charcoal">{pricing.entry.tic23Test}</div>
-        </div>
-        <div className="p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 space-y-1">
+          <span className="block text-[10px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => openQuickPay("loneliness-assessment", countryOverride)}
+          className="text-left p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 hover:border-muted-green hover:shadow-xs space-y-1 transition-all cursor-pointer group"
+        >
           <div className="text-dark-charcoal/65 font-semibold">Loneliness Assessment</div>
           <div className="text-xs text-dark-charcoal/45 line-through">
             {getStrikethroughPrice(pricing.entry.lonelinessAssessment)}
           </div>
           <div className="text-xl font-serif font-bold text-dark-charcoal">{pricing.entry.lonelinessAssessment}</div>
-        </div>
-        <div className="p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 space-y-1">
+          <span className="block text-[10px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => openQuickPay("discovery-experience", countryOverride)}
+          className="text-left p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 hover:border-muted-green hover:shadow-xs space-y-1 transition-all cursor-pointer group"
+        >
           <div className="text-dark-charcoal/65 font-semibold">Discovery Experience</div>
           <div className="text-xs text-dark-charcoal/45 line-through">
             {getStrikethroughPrice(pricing.entry.discoveryExperience)}
           </div>
           <div className="text-xl font-serif font-bold text-dark-charcoal">{pricing.entry.discoveryExperience}</div>
-        </div>
-        <div className="p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 space-y-1">
+          <span className="block text-[10px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => openQuickPay("single-workshop", countryOverride)}
+          className="text-left p-3.5 rounded-2xl bg-warm-white border border-soft-sage/35 hover:border-muted-green hover:shadow-xs space-y-1 transition-all cursor-pointer group"
+        >
           <div className="text-dark-charcoal/65 font-semibold">Single Workshop</div>
           <div className="text-xs text-dark-charcoal/45 line-through">
             {getStrikethroughPrice(pricing.entry.singleWorkshop)}
           </div>
           <div className="text-xl font-serif font-bold text-dark-charcoal">{pricing.entry.singleWorkshop}</div>
-        </div>
-        <div className="p-3.5 rounded-2xl bg-soft-sage/20 border border-muted-green/40 space-y-1">
+          <span className="block text-[10px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => openQuickPay("three-workshop-bundle", countryOverride)}
+          className="text-left p-3.5 rounded-2xl bg-soft-sage/20 border border-muted-green/40 hover:border-muted-green hover:shadow-xs space-y-1 transition-all cursor-pointer group"
+        >
           <div className="text-muted-green font-bold">Any 3 Workshops Bundle</div>
           <div className="text-xs text-dark-charcoal/45 line-through">
             {getStrikethroughPrice(pricing.entry.threeWorkshopBundle)}
           </div>
           <div className="text-xl font-serif font-bold text-muted-green">{pricing.entry.threeWorkshopBundle}</div>
-        </div>
+          <span className="block text-[10px] font-semibold text-muted-green group-hover:underline">Pay &rarr;</span>
+        </button>
       </div>
 
       {/* Programmes & Growth Circle Matrix */}
@@ -498,21 +634,57 @@ export default function LocalizedPricingCard({
               <tbody className="divide-y divide-soft-sage/20">
                 <tr>
                   <td className="py-2 pr-2 font-semibold text-dark-charcoal">Group (8 Wks)</td>
-                  <td className="py-2 px-2 text-center"><TableDiscountPrice price={pricing.programmes.group8Weeks.teen} /></td>
-                  <td className="py-2 px-2 text-center"><TableDiscountPrice price={pricing.programmes.group8Weeks.adult} /></td>
-                  <td className="py-2 pl-2 text-center"><TableDiscountPrice price={pricing.programmes.group8Weeks.child} /></td>
+                  <td className="py-2 px-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("group-8w-teen", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.group8Weeks.teen} />
+                    </button>
+                  </td>
+                  <td className="py-2 px-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("group-8w-adult", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.group8Weeks.adult} />
+                    </button>
+                  </td>
+                  <td className="py-2 pl-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("group-8w-child", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.group8Weeks.child} />
+                    </button>
+                  </td>
                 </tr>
                 <tr>
                   <td className="py-2 pr-2 font-semibold text-dark-charcoal">Private 1-to-1</td>
-                  <td className="py-2 px-2 text-center"><TableDiscountPrice price={pricing.programmes.private8Weeks.teen} /></td>
-                  <td className="py-2 px-2 text-center"><TableDiscountPrice price={pricing.programmes.private8Weeks.adult} /></td>
-                  <td className="py-2 pl-2 text-center"><TableDiscountPrice price={pricing.programmes.private8Weeks.child} /></td>
+                  <td className="py-2 px-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("private-8w-teen", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.private8Weeks.teen} />
+                    </button>
+                  </td>
+                  <td className="py-2 px-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("private-8w-adult", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.private8Weeks.adult} />
+                    </button>
+                  </td>
+                  <td className="py-2 pl-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("private-8w-child", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.private8Weeks.child} />
+                    </button>
+                  </td>
                 </tr>
                 <tr>
                   <td className="py-2 pr-2 font-semibold text-dark-charcoal">Complete Journey</td>
-                  <td className="py-2 px-2 text-center"><TableDiscountPrice price={pricing.programmes.completeJourney.teen} highlight /></td>
-                  <td className="py-2 px-2 text-center"><TableDiscountPrice price={pricing.programmes.completeJourney.adult} highlight /></td>
-                  <td className="py-2 pl-2 text-center"><TableDiscountPrice price={pricing.programmes.completeJourney.child} highlight /></td>
+                  <td className="py-2 px-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("complete-journey-teen", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.completeJourney.teen} highlight />
+                    </button>
+                  </td>
+                  <td className="py-2 px-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("complete-journey-adult", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.completeJourney.adult} highlight />
+                    </button>
+                  </td>
+                  <td className="py-2 pl-2 text-center">
+                    <button type="button" onClick={() => openQuickPay("complete-journey-child", countryOverride)} className="w-full rounded hover:bg-soft-sage/20 py-0.5 cursor-pointer">
+                      <TableDiscountPrice price={pricing.programmes.completeJourney.child} highlight />
+                    </button>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -529,7 +701,11 @@ export default function LocalizedPricingCard({
             </span>
           </div>
           <div className="space-y-2">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-white border-2 border-muted-green/65 text-xs">
+            <button
+              type="button"
+              onClick={() => openQuickPay("growth-circle-plus", countryOverride)}
+              className="w-full text-left flex items-center justify-between p-3 rounded-xl bg-white border-2 border-muted-green/65 hover:border-muted-green text-xs transition-all cursor-pointer group"
+            >
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-dark-charcoal">Plus</span>
@@ -537,7 +713,7 @@ export default function LocalizedPricingCard({
                     Most Popular
                   </span>
                 </div>
-                <div className="text-[10px] text-dark-charcoal/70">Community &amp; live guided sessions</div>
+                <div className="text-[10px] text-dark-charcoal/70">Community &amp; live guided sessions &middot; <span className="text-muted-green font-semibold group-hover:underline">Pay &rarr;</span></div>
               </div>
               <div className="text-right">
                 <div className="text-[10px] text-dark-charcoal/45 line-through">
@@ -547,12 +723,16 @@ export default function LocalizedPricingCard({
                   {pricing.membership.plus}/mo
                 </div>
               </div>
-            </div>
+            </button>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-soft-sage/35 text-xs">
+            <button
+              type="button"
+              onClick={() => openQuickPay("growth-circle-premium", countryOverride)}
+              className="w-full text-left flex items-center justify-between p-3 rounded-xl bg-white border border-soft-sage/35 hover:border-muted-green text-xs transition-all cursor-pointer group"
+            >
               <div>
                 <div className="font-bold text-dark-charcoal">Premium</div>
-                <div className="text-[10px] text-dark-charcoal/65">Extra activities &amp; 1-on-1 reviews</div>
+                <div className="text-[10px] text-dark-charcoal/65">Extra activities &amp; 1-on-1 reviews &middot; <span className="text-muted-green font-semibold group-hover:underline">Pay &rarr;</span></div>
               </div>
               <div className="text-right">
                 <div className="text-[10px] text-dark-charcoal/45 line-through">
@@ -562,7 +742,7 @@ export default function LocalizedPricingCard({
                   {pricing.membership.premium}/mo
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>

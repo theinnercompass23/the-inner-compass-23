@@ -1,6 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import {
+  CreditCard as CfCreditCard,
+  ShieldCheck as CfShieldCheck,
+  Loader2 as CfLoader2,
+  AlertCircle as CfAlertCircle,
+  Zap as CfZap,
+} from "lucide-react";
+import { useGeo } from "@/context/GeoContext";
+import { getAdultBookingPlans } from "@/data/checkoutPlans";
+import { getStrikethroughPrice } from "@/data/pricing";
+import { startFastCashfreePayment, launchWhatsAppUrl } from "@/lib/cashfreeClient";
 import { useLeads } from "@/context/LeadContext";
 import {
   SUPPORT_CATEGORIES,
@@ -60,8 +71,28 @@ export default function SupportRequestForm() {
   const [consent, setConsent] = useState(true);
 
   // Status & Submission states
+  const { pricing } = useGeo();
+  const adultPlans = getAdultBookingPlans(pricing);
+  const [selectedPlanId, setSelectedPlanId] = useState<string>("growth-circle-plus");
+  const selectedPlan =
+    adultPlans.find((p) => p.id === selectedPlanId) ||
+    (selectedPlanId === "test-1-inr"
+      ? {
+          id: "test-1-inr",
+          label: "₹1 Live Cashfree Verification Test",
+          shortLabel: "₹1 Test Payment",
+          group: "Assessments & Workshops" as const,
+          description: "Live ₹1 gateway test with instant WhatsApp confirmation",
+          displayPrice: "₹1",
+          amount: 1,
+          currency: "INR",
+          inrAmount: 1,
+        }
+      : adultPlans[0]);
+
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const [submittedLead, setSubmittedLead] = useState<{
     id: string;
     fullName: string;
@@ -125,6 +156,88 @@ export default function SupportRequestForm() {
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
+  };
+
+  const handleCashfreeCheckout = async () => {
+    setPaymentError(null);
+    const cleanPhone = phone.replace(/\D/g, "");
+    const nextErrors: FormErrors = {};
+    if (fullName.trim().length < 2) {
+      nextErrors.fullName = "Please enter your full name (minimum 2 characters).";
+    }
+    if (cleanPhone.length < 6 || cleanPhone.length > 15) {
+      nextErrors.phone = "Please enter a valid 6–15 digit WhatsApp number.";
+    }
+    if (selectedCategories.length === 0) {
+      nextErrors.categories = "Please select at least one support topic above.";
+    }
+    if (!consent) {
+      nextErrors.consent = "Please accept the privacy terms to continue.";
+    }
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setPaymentError("Please fill in your name, WhatsApp number, and support area before paying.");
+      return;
+    }
+
+    setErrors({});
+    setIsSubmitting(true);
+    try {
+      const numericAge = Number(age) || 26;
+      const isTest = selectedPlan.id === "test-1-inr";
+
+      // Capture lead non-blocking so checkout opens immediately
+      submitRequest({
+        fullName: fullName.trim(),
+        age: numericAge,
+        phone: cleanPhone,
+        countryCode,
+        email: email.trim(),
+        categories: selectedCategories,
+        additionalMessage: `Cashfree Payment Selected: ${selectedPlan.label} (${selectedPlan.displayPrice}). ${additionalMessage.trim()}`.trim(),
+        consent,
+      }).catch(() => {});
+
+      const outcome = await startFastCashfreePayment({
+        fullName: fullName.trim(),
+        phone: cleanPhone,
+        countryCode,
+        email: email.trim(),
+        categories: selectedCategories,
+        planId: selectedPlan.id,
+        planLabel: selectedPlan.label,
+        amount: selectedPlan.amount,
+        currency: selectedPlan.currency,
+        inrAmount: selectedPlan.inrAmount,
+        additionalMessage: additionalMessage.trim(),
+        age: numericAge,
+        isTest,
+      });
+
+      if (outcome.status === "PAID") {
+        setSubmittedLead({
+          id: outcome.orderId,
+          fullName: fullName.trim(),
+          whatsappUrl: outcome.whatsappUrl,
+        });
+        setTimeout(() => {
+          launchWhatsAppUrl(outcome.whatsappUrl);
+        }, 650);
+      } else if (outcome.status === "FAILED" || outcome.status === "CLOSED") {
+        setPaymentError(
+          outcome.error ||
+            "Payment window closed before completion. Click Pay again or use WhatsApp below."
+        );
+      }
+    } catch (err) {
+      setPaymentError(
+        err instanceof Error
+          ? err.message
+          : "Unable to start Cashfree checkout. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -680,13 +793,97 @@ export default function SupportRequestForm() {
             </div>
 
             {/* ========================================================= */}
+            {/* SECTION D.5: Programme Selection & Instant Cashfree Pay    */}
+            {/* ========================================================= */}
+            <div className="rounded-2xl bg-cream-bg/70 border border-soft-sage/45 p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-green">
+                    <CfZap className="w-3.5 h-3.5" />
+                    <span>Select Programme / Session to Pay ({pricing.countryName})</span>
+                  </div>
+                  <p className="text-xs text-dark-charcoal/70 mt-0.5">
+                    Amount updates automatically as per your selection &amp; pays via Cashfree
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {selectedPlan.id !== "test-1-inr" && (
+                    <span className="text-xs text-dark-charcoal/40 line-through">
+                      {getStrikethroughPrice(selectedPlan.displayPrice)}
+                    </span>
+                  )}
+                  <span className="text-lg sm:text-xl font-serif font-bold text-muted-green">
+                    {selectedPlan.displayPrice}
+                  </span>
+                </div>
+              </div>
+
+              <select
+                aria-label="Select Programme or Session"
+                value={selectedPlanId}
+                onChange={(e) => setSelectedPlanId(e.target.value)}
+                className="w-full px-3.5 py-3 rounded-xl bg-white border border-soft-sage/50 text-xs sm:text-sm font-medium text-dark-charcoal focus:outline-none focus:ring-2 focus:ring-muted-green/40"
+              >
+                {adultPlans.map((plan) => (
+                  <option key={plan.id} value={plan.id}>
+                    {plan.label} &mdash; {plan.displayPrice}
+                  </option>
+                ))}
+                <option value="test-1-inr">
+                  ₹1 Live Cashfree Verification Test &mdash; ₹1
+                </option>
+              </select>
+
+              {paymentError && (
+                <div className="p-3 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2 text-xs text-red-800">
+                  <CfAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                  <span>{paymentError}</span>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleCashfreeCheckout}
+                disabled={isSubmitting}
+                className="w-full py-4 px-6 bg-dark-charcoal hover:bg-muted-green text-white rounded-full font-semibold text-base sm:text-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <>
+                    <CfLoader2 className="w-5 h-5 animate-spin" />
+                    <span>Opening Cashfree Checkout...</span>
+                  </>
+                ) : (
+                  <>
+                    <CfCreditCard className="w-5 h-5" />
+                    <span>
+                      Pay {selectedPlan.displayPrice} &amp; Send Confirmation on WhatsApp
+                    </span>
+                  </>
+                )}
+              </button>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-dark-charcoal/65 px-1">
+                <span className="inline-flex items-center gap-1">
+                  <CfShieldCheck className="w-3.5 h-3.5 text-muted-green" />
+                  Instant UPI / Cards / NetBanking &bull; Auto-WhatsApp Confirmation
+                </span>
+                <a
+                  href="/test-payment"
+                  className="font-semibold text-muted-green hover:underline"
+                >
+                  Run ₹1 Live Test &rarr;
+                </a>
+              </div>
+            </div>
+
+            {/* ========================================================= */}
             {/* SECTION E: Submit Button with WhatsApp Brand Icon         */}
             {/* ========================================================= */}
             <div>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 px-6 bg-[#25D366] hover:bg-[#20bd5a] active:bg-[#1da850] text-white rounded-full font-semibold text-base sm:text-lg shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed group cursor-pointer"
+                className="w-full py-3.5 px-6 bg-[#25D366]/10 hover:bg-[#25D366] text-dark-charcoal hover:text-white border border-[#25D366]/45 rounded-full font-semibold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed group cursor-pointer"
               >
                 {isSubmitting ? (
                   <div className="flex items-center gap-2">

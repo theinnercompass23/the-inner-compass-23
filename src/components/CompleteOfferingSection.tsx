@@ -16,6 +16,7 @@ import {
   Tag,
 } from "lucide-react";
 import { useGeo } from "@/context/GeoContext";
+import { useLeads } from "@/context/LeadContext";
 import { getStrikethroughPrice, resolveRegionPricing } from "@/data/pricing";
 import { buildDirectWhatsAppUrl } from "@/lib/constants";
 
@@ -165,6 +166,7 @@ export default function CompleteOfferingSection({
   countryOverride?: string;
 } = {}) {
   const { pricing: geoPricing } = useGeo();
+  const { openQuickPay } = useLeads();
   const pricing = countryOverride ? resolveRegionPricing(countryOverride) : geoPricing;
 
   const pathwayPriceMap: Record<
@@ -498,13 +500,43 @@ export default function CompleteOfferingSection({
                         <div className="text-[10px] text-dark-charcoal/60">8 Weeks</div>
                       </td>
                       <td className="py-2.5 px-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.group8Weeks.teen} />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("group-8w-teen", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.group8Weeks.teen} />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                       <td className="py-2.5 px-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.group8Weeks.adult} />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("group-8w-adult", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.group8Weeks.adult} />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                       <td className="py-2.5 pl-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.group8Weeks.child} />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("group-8w-child", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.group8Weeks.child} />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                     </tr>
                     <tr>
@@ -513,13 +545,43 @@ export default function CompleteOfferingSection({
                         <div className="text-[10px] text-dark-charcoal/60">8 Weeks</div>
                       </td>
                       <td className="py-2.5 px-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.private8Weeks.teen} />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("private-8w-teen", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.private8Weeks.teen} />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                       <td className="py-2.5 px-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.private8Weeks.adult} />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("private-8w-adult", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.private8Weeks.adult} />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                       <td className="py-2.5 pl-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.private8Weeks.child} />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("private-8w-child", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.private8Weeks.child} />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                     </tr>
                     <tr>
@@ -528,13 +590,43 @@ export default function CompleteOfferingSection({
                         <div className="text-[10px] text-dark-charcoal/60">16&ndash;24 Weeks</div>
                       </td>
                       <td className="py-2.5 px-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.completeJourney.teen} highlight />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("complete-journey-teen", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.completeJourney.teen} highlight />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                       <td className="py-2.5 px-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.completeJourney.adult} highlight />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("complete-journey-adult", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.completeJourney.adult} highlight />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                       <td className="py-2.5 pl-2 text-center">
-                        <DiscountPriceCell price={pricing.programmes.completeJourney.child} highlight />
+                        <button
+                          type="button"
+                          onClick={() => openQuickPay("complete-journey-child", countryOverride)}
+                          className="w-full rounded-lg p-1 hover:bg-soft-sage/15 transition-colors cursor-pointer group"
+                          title="Book & Pay via Cashfree"
+                        >
+                          <DiscountPriceCell price={pricing.programmes.completeJourney.child} highlight />
+                          <span className="block text-[9px] font-semibold text-muted-green opacity-80 group-hover:underline mt-0.5">
+                            Pay &rarr;
+                          </span>
+                        </button>
                       </td>
                     </tr>
                   </tbody>
@@ -555,7 +647,11 @@ export default function CompleteOfferingSection({
                 </div>
 
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border-2 border-muted-green/65 shadow-2xs text-xs">
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("growth-circle-plus", countryOverride)}
+                    className="w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-white border-2 border-muted-green/65 hover:border-muted-green shadow-2xs hover:shadow-sm text-xs transition-all cursor-pointer group"
+                  >
                     <div className="pr-2">
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-dark-charcoal text-sm">Plus</span>
@@ -566,6 +662,9 @@ export default function CompleteOfferingSection({
                       <div className="text-[11px] text-dark-charcoal/70 mt-0.5">
                         Live guided sessions, community &amp; monthly growth challenges
                       </div>
+                      <span className="inline-block text-[10px] font-semibold text-muted-green group-hover:underline mt-1">
+                        Pay &amp; Join via Cashfree &rarr;
+                      </span>
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-[11px] text-dark-charcoal/45 line-through">
@@ -575,14 +674,21 @@ export default function CompleteOfferingSection({
                         {pricing.membership.plus}/mo
                       </div>
                     </div>
-                  </div>
+                  </button>
 
-                  <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-soft-sage/35 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => openQuickPay("growth-circle-premium", countryOverride)}
+                    className="w-full text-left flex items-center justify-between p-3.5 rounded-xl bg-white border border-soft-sage/35 hover:border-muted-green/60 hover:shadow-sm text-xs transition-all cursor-pointer group"
+                  >
                     <div className="pr-2">
                       <div className="font-bold text-dark-charcoal text-sm">Premium</div>
                       <div className="text-[11px] text-dark-charcoal/65 mt-0.5">
                         All Plus benefits, extra facilitated activities &amp; 1-on-1 progress reviews
                       </div>
+                      <span className="inline-block text-[10px] font-semibold text-muted-green group-hover:underline mt-1">
+                        Pay &amp; Join via Cashfree &rarr;
+                      </span>
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-[11px] text-dark-charcoal/45 line-through">
@@ -592,7 +698,7 @@ export default function CompleteOfferingSection({
                         {pricing.membership.premium}/mo
                       </div>
                     </div>
-                  </div>
+                  </button>
                 </div>
               </div>
 

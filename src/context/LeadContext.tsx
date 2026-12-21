@@ -1,6 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { CashfreeQuickPayModal } from "@/components/CashfreeQuickPayModal";
+import { preloadCashfree } from "@/lib/cashfreeClient";
 import { SupportRequest } from "@/types";
 import { INITIAL_LEADS, saveLeadToSupabase } from "@/lib/leadStore";
 import { buildWhatsAppUrl } from "@/lib/constants";
@@ -36,6 +38,11 @@ interface LeadContextType {
   toggleCategory: (category: string) => void;
   selectSingleCategoryAndScroll: (category: string) => void;
   clearCategories: () => void;
+
+  // Cashfree Instant Checkout & Selected Plan state
+  selectedPlanId: string;
+  setSelectedPlanId: (planId: string) => void;
+  openQuickPay: (planId?: string, countryOverride?: string | null) => void;
 }
 
 const LeadContext = createContext<LeadContextType | undefined>(undefined);
@@ -148,6 +155,26 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
     };
   };
 
+  const [selectedPlanId, setSelectedPlanId] = useState<string>("growth-circle-plus");
+  const [quickPayState, setQuickPayState] = useState<{
+    isOpen: boolean;
+    planId?: string;
+    countryOverride?: string | null;
+  }>({ isOpen: false });
+
+  useEffect(() => {
+    preloadCashfree().catch(() => {});
+  }, []);
+
+  const openQuickPay = (planId?: string, countryOverride?: string | null) => {
+    if (planId) setSelectedPlanId(planId);
+    setQuickPayState({
+      isOpen: true,
+      planId: planId || selectedPlanId,
+      countryOverride: countryOverride ?? null,
+    });
+  };
+
   return (
     <LeadContext.Provider
       value={{
@@ -157,9 +184,19 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         toggleCategory,
         selectSingleCategoryAndScroll,
         clearCategories,
+        selectedPlanId,
+        setSelectedPlanId,
+        openQuickPay,
       }}
     >
       {children}
+      <CashfreeQuickPayModal
+        isOpen={quickPayState.isOpen}
+        onClose={() => setQuickPayState((prev) => ({ ...prev, isOpen: false }))}
+        initialPlanId={quickPayState.planId}
+        countryOverride={quickPayState.countryOverride}
+        initialCategories={selectedCategories}
+      />
     </LeadContext.Provider>
   );
 }

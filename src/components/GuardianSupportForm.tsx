@@ -1,6 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
+import {
+  CreditCard as CfCreditCard,
+  Loader2 as CfLoader2,
+  AlertCircle as CfAlertCircle,
+  ShieldCheck as CfShieldCheck,
+  Zap as CfZap,
+} from "lucide-react";
+import { useGeo } from "@/context/GeoContext";
+import { getChildBookingPlans } from "@/data/checkoutPlans";
+import { getStrikethroughPrice } from "@/data/pricing";
+import { startFastCashfreePayment, launchWhatsAppUrl } from "@/lib/cashfreeClient";
 import { useLeads } from "@/context/LeadContext";
 import {
   COUNTRY_CODES,
@@ -26,6 +37,27 @@ export default function GuardianSupportForm() {
   const [countryCode, setCountryCode] = useState("+91");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const { pricing } = useGeo();
+  const childPlans = getChildBookingPlans(pricing);
+  const [selectedPlanId, setSelectedPlanId] = useState<string>(
+    childPlans[0]?.id || "group-8w-child"
+  );
+  const selectedPlan =
+    childPlans.find((p) => p.id === selectedPlanId) ||
+    (selectedPlanId === "test-1-inr"
+      ? {
+          id: "test-1-inr",
+          label: "₹1 Live Cashfree Verification Test (S.C.O.U.T)",
+          shortLabel: "₹1 Test Payment",
+          group: "S.C.O.U.T (Children & Youth)" as const,
+          description: "Live ₹1 gateway test with instant WhatsApp confirmation",
+          displayPrice: "₹1",
+          amount: 1,
+          currency: "INR",
+          inrAmount: 1,
+        }
+      : childPlans[0]);
+
   const [concern, setConcern] = useState("Feeling Shy (Introvert)");
   const [additionalMessage, setAdditionalMessage] = useState("");
   const [consent, setConsent] = useState(true);
@@ -33,6 +65,7 @@ export default function GuardianSupportForm() {
   // States
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const [submittedLead, setSubmittedLead] = useState<{
     guardianName: string;
     whatsappUrl: string;
@@ -328,12 +361,169 @@ export default function GuardianSupportForm() {
           )}
         </div>
 
+        {/* Programme Selector & Instant Cashfree Pay */}
+        <div className="rounded-2xl bg-amber-50/60 border border-amber-200/80 p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                <CfZap className="w-3.5 h-3.5 text-amber-700" />
+                <span>S.C.O.U.T Plan &bull; Cashfree Instant Checkout ({pricing.countryName})</span>
+              </div>
+              <p className="text-[11px] text-dark-charcoal/70 mt-0.5">
+                Select child programme to pay now and send instant WhatsApp confirmation
+              </p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {selectedPlan.id !== "test-1-inr" && (
+                <span className="text-xs text-dark-charcoal/40 line-through">
+                  {getStrikethroughPrice(selectedPlan.displayPrice)}
+                </span>
+              )}
+              <span className="text-lg font-serif font-bold text-amber-900">
+                {selectedPlan.displayPrice}
+              </span>
+            </div>
+          </div>
+
+          <select
+            aria-label="Select S.C.O.U.T Child Programme"
+            value={selectedPlanId}
+            onChange={(e) => setSelectedPlanId(e.target.value)}
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300/60 text-xs sm:text-sm font-medium text-dark-charcoal focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+          >
+            {childPlans.map((plan) => (
+              <option key={plan.id} value={plan.id}>
+                {plan.label} &mdash; {plan.displayPrice}
+              </option>
+            ))}
+            <option value="test-1-inr">
+              ₹1 Live Cashfree Verification Test &mdash; ₹1
+            </option>
+          </select>
+
+          {paymentError && (
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2 text-xs text-red-800">
+              <CfAlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+              <span>{paymentError}</span>
+            </div>
+          )}
+
+          <button
+            type="button"
+            disabled={isSubmitting}
+            onClick={async () => {
+              setPaymentError(null);
+              const cleanPhone = phone.replace(/\D/g, "");
+              const nextErr: Record<string, string> = {};
+              if (guardianName.trim().length < 2) {
+                nextErr.guardianName = "Please enter parent/guardian name.";
+              }
+              if (childName.trim().length < 1) {
+                nextErr.childName = "Please enter your child's name.";
+              }
+              if (cleanPhone.length < 6 || cleanPhone.length > 15) {
+                nextErr.phone = "Please enter a valid 6–15 digit WhatsApp number.";
+              }
+              if (!consent) {
+                nextErr.consent = "Please confirm consent.";
+              }
+              if (Object.keys(nextErr).length > 0) {
+                setErrors(nextErr);
+                setPaymentError("Please fill in Guardian Name, Child Name, and WhatsApp Number.");
+                return;
+              }
+
+              setErrors({});
+              setIsSubmitting(true);
+              try {
+                const numericAge = Number(childAge) || 10;
+                const isTest = selectedPlan.id === "test-1-inr";
+
+                submitRequest({
+                  fullName: `${childName.trim()} (Child, Age ${numericAge}) - Parent: ${guardianName.trim()}`,
+                  age: numericAge,
+                  phone: cleanPhone,
+                  countryCode,
+                  email: email.trim(),
+                  categories: [concern, "Children Support (S.C.O.U.T)"],
+                  additionalMessage: `S.C.O.U.T Cashfree Selected: ${selectedPlan.label} (${selectedPlan.displayPrice}). ${additionalMessage.trim()}`.trim(),
+                  consent,
+                }).catch(() => {});
+
+                const outcome = await startFastCashfreePayment({
+                  fullName: childName.trim(),
+                  guardianName: guardianName.trim(),
+                  age: numericAge,
+                  phone: cleanPhone,
+                  countryCode,
+                  email: email.trim(),
+                  categories: [concern, "Children Support (S.C.O.U.T)"],
+                  planId: selectedPlan.id,
+                  planLabel: selectedPlan.label,
+                  amount: selectedPlan.amount,
+                  currency: selectedPlan.currency,
+                  inrAmount: selectedPlan.inrAmount,
+                  additionalMessage: additionalMessage.trim(),
+                  isChildRequest: true,
+                  isTest,
+                });
+
+                if (outcome.status === "PAID") {
+                  setSubmittedLead({
+                    guardianName: guardianName.trim(),
+                    whatsappUrl: outcome.whatsappUrl,
+                  });
+                  setTimeout(() => {
+                    launchWhatsAppUrl(outcome.whatsappUrl);
+                  }, 650);
+                } else if (outcome.status === "FAILED" || outcome.status === "CLOSED") {
+                  setPaymentError(
+                    outcome.error ||
+                      "Checkout closed before completion. Click Pay again or use WhatsApp below."
+                  );
+                }
+              } catch (err) {
+                setPaymentError(
+                  err instanceof Error
+                    ? err.message
+                    : "Unable to launch Cashfree checkout. Please try again."
+                );
+              } finally {
+                setIsSubmitting(false);
+              }
+            }}
+            className="w-full py-4 px-6 bg-dark-charcoal hover:bg-muted-green text-white rounded-2xl font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 cursor-pointer"
+          >
+            {isSubmitting ? (
+              <>
+                <CfLoader2 className="w-4 h-4 animate-spin" />
+                <span>Opening Cashfree Checkout...</span>
+              </>
+            ) : (
+              <>
+                <CfCreditCard className="w-4 h-4" />
+                <span>Pay {selectedPlan.displayPrice} &amp; Book S.C.O.U.T</span>
+              </>
+            )}
+          </button>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-dark-charcoal/65 px-1">
+            <span className="inline-flex items-center gap-1">
+              <CfShieldCheck className="w-3.5 h-3.5 text-amber-700" />
+              Cashfree Secure &bull; Redirects to WhatsApp After Payment
+            </span>
+            <a href="/test-payment" className="font-semibold text-amber-800 hover:underline">
+              ₹1 Test Pay &rarr;
+            </a>
+          </div>
+        </div>
+
         {/* Submit Button */}
         <div>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-4 px-6 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-2xl font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 cursor-pointer"
+            className="w-full py-3.5 px-6 bg-[#25D366]/10 hover:bg-[#25D366] text-dark-charcoal hover:text-white border border-[#25D366]/45 rounded-2xl font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 cursor-pointer"
           >
             <WhatsAppIcon className="w-5 h-5" color="#FFFFFF" />
             <span>{isSubmitting ? "Saving Request..." : "Continue on WhatsApp"}</span>
